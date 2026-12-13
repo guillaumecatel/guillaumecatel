@@ -9,6 +9,15 @@ import { LANGUAGES } from './messages'
 import { home } from './screens/home'
 import { THEMES } from './skin'
 
+// The form starts with the author of Git, which a CI machine does not have.
+Object.assign(process.env, {
+  GIT_CONFIG_COUNT: '2',
+  GIT_CONFIG_KEY_0: 'user.name',
+  GIT_CONFIG_VALUE_0: 'Ada Lovelace',
+  GIT_CONFIG_KEY_1: 'user.email',
+  GIT_CONFIG_VALUE_1: 'ada@example.com',
+})
+
 let setup: TestRendererSetup
 afterEach(() => setup.renderer.destroy())
 
