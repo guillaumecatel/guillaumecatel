@@ -449,7 +449,7 @@
     "tailwindcss": "^4.3.5"
   },
   "dependencies": {
-    "@ark-ui/svelte": "5.25.2",
+    "@ark-ui/svelte": "5.25.3",
     "@guillaumecatel/design-tokens": "workspace:*",
     "tailwind-variants": "4.1.0"
   },

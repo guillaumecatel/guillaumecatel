@@ -20,7 +20,7 @@
     "@guillaumecatel/design-tokens": "workspace:*",
     "@guillaumecatel/fonts": "workspace:*",
     "@guillaumecatel/svelte": "workspace:*",
-    "@lucide/svelte": "1.87.0",
+    "@lucide/svelte": "1.89.0",
     "astro": "7.5.0",
     "compression": "1.8.2",
     "nanostores": "1.5.5",
@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@inlang/paraglide-js": "3.5.0",
+    "@inlang/paraglide-js": "3.5.1",
     "@playwright/test": "1.65.2",
     "@sveltejs/vite-devtools-svelte": "0.11.1",
     "@tailwindcss/vite": "4.3.5",
