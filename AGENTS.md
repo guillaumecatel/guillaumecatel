@@ -1,0 +1,159 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this repository. Humans: see
+[README.md](./README.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Project
+
+`guillaumecatel` is the repository Guillaume starts projects from (experiments and
+client work) and a public portfolio. At its center is a token-driven design
+system that each project rebrands. It is a Bun + Turborepo monorepo; what comes
+next is in [ROADMAP.md](./ROADMAP.md):
+
+| Workspace                          | What it is                                                                          |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS |
+| `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with tokens                        |
+| `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                 |
+| `packages/tsconfigs`               | Shared TypeScript presets                                                           |
+| `apps/storybook`                   | Storybook 11: docs, tests in 6 schemes and 3 variants, visual baselines, i18n       |
+| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components   |
+| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components   |
+| `turbo/generators`                 | `typescript-package` and `svelte-component` generators                              |
+
+Each workspace has a README with the details: read it before changing that
+workspace.
+
+## Commands
+
+Run from the root unless stated otherwise. Bun is the only package manager
+(`npm`, `yarn` and `pnpm` fail on purpose).
+
+| Command                                             | Use                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------- |
+| `bun install`                                       | Install, build the tokens and fonts, set up the git hooks     |
+| `bun run typecheck`                                 | Every workspace, then the root configs and generators         |
+| `bun run test`                                      | Unit tests, token and style checks, stories in every variant  |
+| `bun run build`                                     | Build every workspace                                         |
+| `bun biome ci .`                                    | Lint and format check (as in the CI)                          |
+| `bun run check:i18n`                                | Lint the translations                                         |
+| `bun run gen`                                       | Scaffold a package or an Ark UI component                     |
+| `bun run changeset`                                 | Describe a package change                                     |
+| `apps/storybook`: `bun run test:visual:docker [-u]` | Visual tests in the CI's Linux image (`-u` updates baselines) |
+
+Before handing work back, run the checks the CI runs: `bun biome ci .`,
+`bun syncpack format --check && bun syncpack lint`, `bun run typecheck`,
+`bun run test`, `bun run build`, and the visual tests when the rendering may
+have changed.
+
+## Rules
+
+### Design tokens and styles
+
+- Components are styled with design tokens only: semantic utilities
+  (`bg-surface`, `text-fg-muted`, `p-md`, `text-label-md`) and `--ds-*` CSS
+  variables. No raw colors, lengths, numeric utilities or Tailwind palette;
+  `packages/svelte`: `bun run check:styles` enforces it.
+- A `text-<style>` utility sets the font family of its typography style: do not
+  pair it with `font-sans`, `font-mono` or `font-display`.
+- A theme is an identity (`data-theme`: `bauhaus`, `cherry-blossom`,
+  `mondrian`), one folder of
+  `packages/design-tokens/src/themes`. It has modes (`data-mode`: `light`,
+  `dark`), and each mode has contrasts (`data-contrast`: `standard`, `high`,
+  `low`). A mode in one contrast is a scheme (`dark-high`). Never call light or
+  dark a theme.
+- The default theme, `bauhaus`, is about 80% monochrome. `action` (buttons,
+  navigation, selected rows) is the ink each theme sets; `accent` is a touch of
+  color for states (checked, in progress, unread, focus), never a button.
+- Titles: `display-lg` for a page whose subject is its title (album, article),
+  `heading-2xl` for a tool (settings, search, lists), `heading-lg` for a section.
+  Labels of fields use `text-action-*`; the uppercase `text-label-*` is for
+  metadata.
+- Corners follow the role of the element: `rounded-control` (buttons, one-line
+  fields), `rounded-surface` (cards, dialogs, menus), `rounded-element` and
+  `rounded-element-sm` (rows, covers, multi-line fields; checkboxes, tooltips),
+  `rounded-full` (avatars, dots, switches). Each theme sets the roles; never use
+  the radius scale (`rounded-md`).
+- `border`, `border-t`, `divide-y`… take the line width of the theme
+  (`surface.border-width`), buttons and fields `control.border-width`.
+- Each theme also sets its spacing and control sizes (`rhythm.tokens.json`), its
+  pace and easings (`motion.tokens.json`), the tint of its shadows and its focus
+  ring. Components use `control.*`, `inset.*` and `duration.*`, never `rhythm.*`
+  or `motion.*`: density and reduced motion always have the last word.
+- Change the look through tokens, not component classes. Removing or renaming
+  a token is a breaking change.
+- Accessibility target: WCAG 2.2 AA in every scheme, low contrast included, and
+  7:1 for text (AAA) in high contrast. New color pairs go in
+  `packages/design-tokens/contrast.config.ts`.
+
+### Components
+
+- Follow the wrapper conventions of `packages/svelte/README.md` (props
+  extending Ark UI, bindable `ref` and state, `styles.ts` slots, context,
+  `data-component="<Name>.<Part>"` on the element of every part).
+  Create new components with `bun run gen` → `svelte-component`.
+- Components are icon-agnostic: they never import an icon set. Stories and
+  examples use Lucide (`@lucide/svelte`).
+- Modules live in the folder of their group (`src/components/<name>`,
+  `src/layout/<name>`, `src/utilities/<name>`) and are imported by that path
+  (`@guillaumecatel/svelte/components/button`).
+
+### Storybook
+
+- One stories file per module, titled and filed after its group
+  (`Layout/<Name>`, `Components/<Name>`, `Utilities/<Name>`, like the
+  `src/<group>/` folders of the library): never group components in one story. Compositions go to `src/stories/examples`
+  (`Examples/<Name>`).
+- Story text comes from the Paraglide messages (`translations/<locale>.json`,
+  `import { m } from '…/translations/messages.js'`): flat snake_case keys
+  prefixed by the story (`button_save_changes`), `common_*` when shared. Add
+  every message in `en`, `fr` and `ar`. English is the reference: tests run in
+  `en` and once more in `ar`, so play functions query elements by message
+  (`{ name: m.key() }`).
+- Story names, controls and API descriptions stay in English.
+- `src/translations` is generated (`bun run i18n`): never edit or commit it.
+- After an intended visual change, update the baselines with
+  `bun run test:visual:docker -u`, never with a host-OS run.
+
+### Astro app
+
+- `examples/music-streaming-service` pages are written with design system
+  components only: no HTML markup nor Tailwind classes outside the document
+  shell (`src/layouts/Document.astro`).
+- Every island (`client:*`) wraps its content in `AppLocale`, which gives its
+  components the language and the direction of the page.
+- An `.astro` file renders each component on its own: a part never sees its
+  root's context. Compose context-based components (Ark UI, compound
+  components) in a Svelte island (`client:*`).
+
+### Fonts
+
+- One sans typeface per theme, for text and labels: Instrument Sans (`bauhaus`,
+  `mondrian`), Geist (`cherry-blossom`). Titles use it too, except in `mondrian`:
+  Instrument Serif, for titles only. Geist Mono is for code only: figures
+  use a sans style with `tabular-nums`.
+- Only add families whose license allows redistribution (SIL OFL).
+- Add a family by following "Adding a family" in `packages/fonts/README.md`.
+
+### Git and releases
+
+- Commit or push only when asked. Commits follow Conventional Commits
+  (enforced by commitlint); never add AI attribution (`Co-Authored-By`,
+  "Generated with…") to commits or pull requests.
+- Every package change gets a changeset (`.changeset/*.md`). `main` works like
+  a git-flow `develop` branch and releases are cut from a tag: never run
+  `bun run version-packages` (`changeset version`) on a feature branch, only on
+  the `release/*` branch that prepares the tag, when asked. The steps are in
+  `CONTRIBUTING.md` ("Releases"); the packages share one version.
+- Hand-written changelogs: the root `CHANGELOG.md` for tooling and the
+  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook,
+  `examples/music-streaming-service/CHANGELOG.md` for the Astro app and
+  `apps/figma-plugin/CHANGELOG.md` for the Figma plugin (all ignored by
+  Changesets).
+
+### Agent skills
+
+- `.agents/skills` (linked as `.claude/skills`) holds third-party skills,
+  pinned in `skills-lock.json`. Do not edit them by hand; Biome ignores them.
+- When a skill disagrees with this file or a workspace README (package manager,
+  linter, naming), this repository wins: Bun, Biome, `@guillaumecatel/*`.

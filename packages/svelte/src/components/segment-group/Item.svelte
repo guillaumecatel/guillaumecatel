@@ -1,0 +1,26 @@
+<script lang="ts">
+  import { SegmentGroup } from '@ark-ui/svelte/segment-group'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { useSegmentGroupVariants } from './context'
+
+  interface Props extends SegmentGroup.ItemProps {}
+
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
+
+  const tw = useSegmentGroupVariants()
+</script>
+
+<SegmentGroup.Item
+  data-component="SegmentGroup.Item"
+  bind:ref
+  class={cx(tw.slots.item(), className)}
+  {...props}
+>
+  {@render children?.()}
+</SegmentGroup.Item>

@@ -1,0 +1,239 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "typography": {
+    "$type": "typography",
+    "$description": "Text styles. Components use these roles, never raw font sizes.",
+    "display-xl": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{title.size.display-xl}",
+        "fontWeight": "{title.weight}",
+        "lineHeight": "{line-height.compressed}",
+        "letterSpacing": "{letter-spacing.compressed}"
+      },
+      "$description": "Poster headlines: one word or a short line across the page. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`."
+    },
+    "display-lg": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{title.size.display-lg}",
+        "fontWeight": "{title.weight}",
+        "lineHeight": "{line-height.compressed}",
+        "letterSpacing": "{letter-spacing.compressed}"
+      },
+      "$description": "Hero headlines of editorial and marketing pages. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`."
+    },
+    "display": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{title.size.display}",
+        "fontWeight": "{title.weight}",
+        "lineHeight": "{line-height.compressed}",
+        "letterSpacing": "{letter-spacing.tightest}"
+      },
+      "$description": "Hero and marketing headlines. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`."
+    },
+    "heading": {
+      "2xl": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{title.size.2xl}",
+          "fontWeight": "{title.weight}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.tighter}"
+        }
+      },
+      "xl": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{title.size.xl}",
+          "fontWeight": "{title.weight}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.tighter}"
+        }
+      },
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{title.size.lg}",
+          "fontWeight": "{title.weight}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.tighter}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{title.size.md}",
+          "fontWeight": "{title.weight}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.tight}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{title.size.sm}",
+          "fontWeight": "{title.weight}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.tight}"
+        }
+      },
+      "xs": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{title.size.xs}",
+          "fontWeight": "{title.weight}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.lg}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.relaxed}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Long-form reading text."
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.md}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Default text of the interface."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.sm}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Dense interfaces, descriptions and helper text."
+      }
+    },
+    "action": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.md}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.sm}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Text of buttons, tabs, toggles, menu items and other controls, and labels of the fields."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.xs}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      }
+    },
+    "label": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.label}",
+          "fontSize": "{font-size.xs}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.wider}",
+          "textTransform": "{label.transform}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.label}",
+          "fontSize": "{font-size.2xs}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.wider}",
+          "textTransform": "{label.transform}"
+        },
+        "$description": "Badges, group titles and short metadata: uppercase with open letter spacing. Not for button text nor the labels of fields: use `action`."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.label}",
+          "fontSize": "{font-size.3xs}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.wider}",
+          "textTransform": "{label.transform}"
+        }
+      }
+    },
+    "overline": {
+      "$value": {
+        "fontFamily": "{font-family.label}",
+        "fontSize": "{font-size.2xs}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.snug}",
+        "letterSpacing": "{letter-spacing.wider}",
+        "textTransform": "{label.transform}"
+      },
+      "$description": "Eyebrows, metadata and index numbers, set in uppercase."
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.xs}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.normal}",
+        "letterSpacing": "{letter-spacing.normal}"
+      },
+      "$description": "Captions, counters and metadata."
+    },
+    "code": {
+      "xl": {
+        "$value": {
+          "fontFamily": "{font-family.mono}",
+          "fontSize": "{font-size.3xl}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Large monospaced text: a code to copy, a reference."
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.mono}",
+          "fontSize": "{font-size.sm}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.mono}",
+          "fontSize": "{font-size.xs}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      }
+    }
+  }
+}

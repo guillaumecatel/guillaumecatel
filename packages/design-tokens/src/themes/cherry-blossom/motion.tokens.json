@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "motion": {
+    "$type": "duration",
+    "$description": "Pace of the theme. `duration.*` reads it, or is 0 with reduced motion: components use `duration.*`.",
+    "instant": {
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      }
+    },
+    "fast": {
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      }
+    },
+    "normal": {
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      }
+    },
+    "slow": {
+      "$value": {
+        "value": 450,
+        "unit": "ms"
+      }
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "Easing curves of transitions and animations.",
+    "standard": {
+      "$value": [0.4, 0, 0.2, 1]
+    },
+    "decelerate": {
+      "$value": [0.16, 1, 0.3, 1]
+    },
+    "accelerate": {
+      "$value": [0.3, 0, 1, 1]
+    },
+    "emphasized": {
+      "$value": [0.34, 1.3, 0.64, 1]
+    },
+    "overshoot": {
+      "$description": "Goes a little past its end, then settles: for a small element that pops (a toggle turned on). Not for covers or text, which look unsteady when they wobble.",
+      "$value": [0.34, 1.6, 0.64, 1]
+    }
+  }
+}

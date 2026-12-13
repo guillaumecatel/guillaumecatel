@@ -1,0 +1,35 @@
+---
+/**
+ * A page that failed to render: most often, Deezer does not answer (it is
+ * down, or the app went over its quota). Trying again reloads the page
+ * that failed (the middleware renders this one in its place).
+ */
+import * as Button from '@guillaumecatel/svelte/components/button'
+
+import ErrorPage from '#/layouts/ErrorPage.astro'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+---
+
+<ErrorPage
+  title={m['examples.music-streaming-app.pages.error.title']()}
+  description={m['examples.music-streaming-app.pages.error.description']()}
+  heading={m['examples.music-streaming-app.error.title']()}
+  hint={m['examples.music-streaming-app.error.hint']()}
+>
+  <Fragment slot="actions">
+    <Button.Root
+      href={Astro.locals.failed ?? Astro.url.pathname}
+      data-astro-reload
+    >
+      {m['examples.music-streaming-app.error.retry']()}
+    </Button.Root>
+    <Button.Root
+      href={localizeHref('/')}
+      variant="outline"
+      tone="neutral"
+    >
+      {m['examples.music-streaming-app.error.home']()}
+    </Button.Root>
+  </Fragment>
+</ErrorPage>

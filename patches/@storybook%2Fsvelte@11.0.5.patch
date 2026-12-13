@@ -1,0 +1,22 @@
+diff --git a/dist/_node-chunks/chunk-CHEX5NQS.js b/dist/_node-chunks/chunk-CHEX5NQS.js
+index 78ef0e132ca5431829ac5c30d512e05ddfe89104..2fd7eb4c3b177419fbf2425eaaddd15c131e4b05 100644
+--- a/dist/_node-chunks/chunk-CHEX5NQS.js
++++ b/dist/_node-chunks/chunk-CHEX5NQS.js
+@@ -179,7 +179,7 @@ function bulkLibraryProps(props) {
+   let groups = /* @__PURE__ */ new Map();
+   for (let prop of props) {
+     let file = declarationFile(prop);
+-    if (file && isLibraryFile(file)) {
++    if (file && isLibraryFile(file) && !/[\\/]@(ark-ui|zag-js)[\\/]/.test(file)) {
+       let mappedType = prop.links?.mappedType ?? file, byMappedType = groups.get(file) ?? /* @__PURE__ */ new Map();
+       groups.set(file, byMappedType);
+       let group = byMappedType.get(mappedType) ?? [];
+@@ -232,7 +232,7 @@ function createDocgenProgram(rootNames, compilerOptions, cache, oldProgram) {
+       if (fileName.endsWith(path.sep + "package.json") && cache.fileCache[fileName])
+         return !0;
+       let exists = originalHost.fileExists(fileName);
+-      return exists || (fileName.endsWith(".svelte.tsx") || fileName.endsWith(".svelte.jsx") ? (fileName = fileName.slice(0, -4), exists = originalHost.fileExists(fileName), exists) : !1);
++      return exists || (!/[\\/]node_modules[\\/]/.test(fileName) && (fileName.endsWith(".svelte.tsx") || fileName.endsWith(".svelte.jsx")) ? (fileName = fileName.slice(0, -4), exists = originalHost.fileExists(fileName), exists) : !1);
+     },
+     getSourceFile(fileName, languageVersion, onError) {
+       if (fileName.endsWith(".svelte.tsx") || fileName.endsWith(".svelte.jsx")) {

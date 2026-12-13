@@ -1,0 +1,26 @@
+<script lang="ts">
+  import { Progress } from '@ark-ui/svelte/progress'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { useProgressVariants } from './context'
+
+  interface Props extends Progress.TrackProps {}
+
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
+
+  const tw = useProgressVariants()
+</script>
+
+<Progress.Track
+  data-component="Progress.Track"
+  bind:ref
+  class={cx(tw.slots.track(), className)}
+  {...props}
+>
+  {@render children?.()}
+</Progress.Track>

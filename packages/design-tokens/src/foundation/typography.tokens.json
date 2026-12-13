@@ -1,0 +1,130 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "font-size": {
+    "$type": "dimension",
+    "$description": "Type scale. Consumed through the typography styles, never directly by components.",
+    "3xs": {
+      "$description": "Smallest labels, set in uppercase.",
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      }
+    },
+    "2xs": {
+      "$value": {
+        "value": 0.6875,
+        "unit": "rem"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 1.875,
+        "unit": "rem"
+      }
+    },
+    "4xl": {
+      "$value": {
+        "value": 2.25,
+        "unit": "rem"
+      }
+    },
+    "5xl": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "6xl": {
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      }
+    },
+    "7xl": {
+      "$value": {
+        "value": 5.5,
+        "unit": "rem"
+      }
+    },
+    "8xl": {
+      "$value": {
+        "value": 8,
+        "unit": "rem"
+      }
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "$description": "Unitless line heights.",
+    "compressed": {
+      "$value": 0.95,
+      "$description": "Display text set solid: large headlines on one or two lines."
+    },
+    "none": {
+      "$value": 1
+    },
+    "tight": {
+      "$value": 1.2
+    },
+    "snug": {
+      "$value": 1.35
+    },
+    "normal": {
+      "$value": 1.5
+    },
+    "relaxed": {
+      "$value": 1.65
+    }
+  }
+}

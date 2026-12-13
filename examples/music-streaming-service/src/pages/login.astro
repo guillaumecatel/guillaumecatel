@@ -1,0 +1,23 @@
+---
+/** Log in to the demo account: with a password, or with a service. */
+import LogInView from '#/components/LogInView.svelte'
+import Account from '#/layouts/Account.astro'
+import { safeRedirect } from '#/lib/auth'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+
+const redirect = safeRedirect(
+  Astro.url.searchParams.get('redirect'),
+  localizeHref('/'),
+)
+---
+
+<Account
+  title={m['examples.music-streaming-app.pages.log_in.title']()}
+  description={m['examples.music-streaming-app.pages.log_in.description']()}
+>
+  <LogInView
+    client:load
+    {redirect}
+  />
+</Account>

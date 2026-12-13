@@ -1,0 +1,18 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "marquee": {
+    "$description": "Marquee.",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xl}"
+    },
+    "edge-size": {
+      "$type": "dimension",
+      "$value": "{space.3xl}"
+    },
+    "edge": {
+      "$type": "color",
+      "$value": "{color.bg.canvas}"
+    }
+  }
+}

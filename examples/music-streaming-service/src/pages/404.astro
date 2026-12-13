@@ -1,0 +1,31 @@
+---
+/**
+ * An address that leads nowhere, or a page whose album, playlist, artist
+ * or track Deezer does not know (they answer a 404 without a body).
+ */
+import * as Button from '@guillaumecatel/svelte/components/button'
+
+import ErrorPage from '#/layouts/ErrorPage.astro'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+---
+
+<ErrorPage
+  title={m['examples.music-streaming-app.pages.not_found.title']()}
+  description={m['examples.music-streaming-app.pages.not_found.description']()}
+  heading={m['examples.music-streaming-app.not_found.title']()}
+  hint={m['examples.music-streaming-app.not_found.hint']()}
+>
+  <Fragment slot="actions">
+    <Button.Root href={localizeHref('/')}>
+      {m['examples.music-streaming-app.not_found.home']()}
+    </Button.Root>
+    <Button.Root
+      href={localizeHref('/search')}
+      variant="outline"
+      tone="neutral"
+    >
+      {m['examples.music-streaming-app.not_found.search']()}
+    </Button.Root>
+  </Fragment>
+</ErrorPage>

@@ -1,0 +1,68 @@
+---
+/**
+ * The pages of the account's forms (log in, sign up, reset the password):
+ * the form alone, in the middle of the page, out of the app's frame, under
+ * a link back home. The toasts show here too (a failed sign-in).
+ */
+import * as Button from '@guillaumecatel/svelte/components/button'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import Logo from '#/components/Logo.svelte'
+import Notifications from '#/components/Notifications.svelte'
+import { CONFIG } from '#/config'
+import Document from '#/layouts/Document.astro'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+
+interface Props {
+  /** The document's title and description. */
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+
+/** As wide as a phone: a column of fields reads best narrow. */
+const FORM_WIDTH = 'calc(var(--ds-space-7xl) * 2)'
+---
+
+<Document
+  {title}
+  {description}
+  noindex
+>
+  <Container.Root as="main">
+    <Stack.Root
+      align="center"
+      justify="center"
+      gap="xl"
+      style="min-block-size: 100dvh"
+    >
+      <Box.Root
+        paddingY="2xl"
+        style={`inline-size: min(100%, ${FORM_WIDTH})`}
+      >
+        <Stack.Root
+          gap="xl"
+          align="center"
+        >
+          <Button.Root
+            href={localizeHref('/')}
+            variant="ghost"
+            tone="neutral"
+            aria-label={m['examples.music-streaming-app.auth.home']()}
+          >
+            <Logo size="sm" />
+            {CONFIG.app.name}
+          </Button.Root>
+          <Box.Root style="inline-size: 100%">
+            <slot />
+          </Box.Root>
+        </Stack.Root>
+      </Box.Root>
+    </Stack.Root>
+  </Container.Root>
+  <Notifications client:idle />
+</Document>

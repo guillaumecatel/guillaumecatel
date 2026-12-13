@@ -1,0 +1,219 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing scale for paddings, margins and gaps.",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "3xs": {
+      "$value": {
+        "value": 0.125,
+        "unit": "rem"
+      }
+    },
+    "2xs": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 1.75,
+        "unit": "rem"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      }
+    },
+    "4xl": {
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      }
+    },
+    "5xl": {
+      "$value": {
+        "value": 6,
+        "unit": "rem"
+      }
+    },
+    "6xl": {
+      "$value": {
+        "value": 8,
+        "unit": "rem"
+      }
+    },
+    "7xl": {
+      "$value": {
+        "value": 12,
+        "unit": "rem"
+      }
+    }
+  },
+  "rhythm": {
+    "$type": "dimension",
+    "$description": "Size of the controls and padding of the surfaces, for each density: `control.*` and `inset.*` read the one in use.",
+    "comfortable": {
+      "height": {
+        "sm": {
+          "$value": {
+            "value": 2,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 2.25,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 2.75,
+            "unit": "rem"
+          }
+        }
+      },
+      "padding-x": {
+        "sm": {
+          "$value": {
+            "value": 0.625,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 1.125,
+            "unit": "rem"
+          }
+        }
+      },
+      "inset": {
+        "sm": {
+          "$value": {
+            "value": 0.625,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 1.25,
+            "unit": "rem"
+          }
+        }
+      }
+    },
+    "compact": {
+      "height": {
+        "sm": {
+          "$value": {
+            "value": 1.5,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 1.75,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 2.25,
+            "unit": "rem"
+          }
+        }
+      },
+      "padding-x": {
+        "sm": {
+          "$value": {
+            "value": 0.5,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 0.625,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          }
+        }
+      },
+      "inset": {
+        "sm": {
+          "$value": {
+            "value": 0.5,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 0.625,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 0.875,
+            "unit": "rem"
+          }
+        }
+      }
+    }
+  }
+}

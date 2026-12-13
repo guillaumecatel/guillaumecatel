@@ -1,0 +1,476 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "palette": {
+    "brand": {
+      "$type": "color",
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.985, 0.03, 92]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.965, 0.065, 92]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.94, 0.11, 92]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.9, 0.155, 92]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.86, 0.175, 92]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.74, 0.152, 92]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.124, 92]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.49, 0.101, 92]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.4, 0.082, 92]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.32, 0.066, 92]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.048, 92]
+        }
+      },
+      "$description": "Accent ramp: the yellow plane (400), the same in every mode. On white it needs a black edge to be read (`palette.accent`)."
+    },
+    "neutral": {
+      "$type": "color",
+      "$description": "Neutral ramp: the off-whites of a primed canvas, then plain blacks.",
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.98, 0.006, 95]
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.008, 95]
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.915, 0.009, 95]
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.855, 0.009, 95]
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.7, 0.008, 95]
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.52, 0.007, 95]
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.43, 0.006, 95]
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.36, 0.005, 95]
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.265, 0.004, 95]
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.2, 0.003, 95]
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.145, 0.002, 95]
+        }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corner radius scale. Part of the identity of the theme: right angles only.",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      }
+    }
+  },
+  "control": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.none}",
+      "$description": "Corners of the controls: buttons, one-line fields, toggles, pagination, navigation links."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}",
+      "$description": "Border width of the outlined controls: buttons, fields, toggles."
+    }
+  },
+  "element": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}",
+      "$description": "Corners of the elements placed on a surface: rows, covers, chat bubbles, multi-line fields."
+    },
+    "radius-sm": {
+      "$type": "dimension",
+      "$value": "{radius.xs}",
+      "$description": "Corners of the small elements, which `element.radius` would turn into a circle or a pill: checkboxes, tooltips, lines of a skeleton, focus ring of a link."
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Instrument Sans",
+        "ui-sans-serif",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Text of the interface."
+    },
+    "display": {
+      "$value": [
+        "Instrument Serif",
+        "ui-serif",
+        "Georgia",
+        "Cambria",
+        "Times New Roman",
+        "serif"
+      ],
+      "$description": "Headings and display text: the only serif of the interface."
+    },
+    "mono": {
+      "$value": [
+        "Geist Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
+      ],
+      "$description": "Code. Figures use the sans family with `tabular-nums`."
+    },
+    "label": {
+      "$value": [
+        "Instrument Sans",
+        "ui-sans-serif",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Labels and overlines: small uppercase text."
+    }
+  },
+  "letter-spacing": {
+    "$type": "dimension",
+    "$description": "Tracking. Large type is tracked tighter, uppercase labels wider. In `em`: it follows the size of the text, fluid titles included.",
+    "compressed": {
+      "$value": {
+        "value": -0.025,
+        "unit": "em"
+      },
+      "$description": "Poster headlines (≥ 5rem)."
+    },
+    "tightest": {
+      "$value": {
+        "value": -0.02,
+        "unit": "em"
+      },
+      "$description": "Display headlines."
+    },
+    "tighter": {
+      "$value": {
+        "value": -0.015,
+        "unit": "em"
+      },
+      "$description": "Large headings."
+    },
+    "tight": {
+      "$value": {
+        "value": -0.005,
+        "unit": "em"
+      }
+    },
+    "normal": {
+      "$value": {
+        "value": 0,
+        "unit": "em"
+      }
+    },
+    "wide": {
+      "$value": {
+        "value": 0.025,
+        "unit": "em"
+      }
+    },
+    "wider": {
+      "$value": {
+        "value": 0.09,
+        "unit": "em"
+      },
+      "$description": "Uppercase labels and overlines."
+    }
+  },
+  "title": {
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.regular}",
+      "$description": "Weight of every title: display and headings."
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "Sizes of the titles. Display sizes are fluid: they grow with the viewport from `min`, at `breakpoint.sm`, to their value, at `breakpoint.xl`. One step larger than the sans themes: the serif is narrow and light.",
+      "display-xl": {
+        "$value": "{font-size.8xl}",
+        "$extensions": {
+          "dev.guillaumecatel.fluid": {
+            "min": "{font-size.6xl}"
+          }
+        }
+      },
+      "display-lg": {
+        "$value": "{font-size.8xl}",
+        "$extensions": {
+          "dev.guillaumecatel.fluid": {
+            "min": "{font-size.6xl}"
+          }
+        }
+      },
+      "display": {
+        "$value": "{font-size.7xl}",
+        "$extensions": {
+          "dev.guillaumecatel.fluid": {
+            "min": "{font-size.5xl}"
+          }
+        }
+      },
+      "2xl": {
+        "$value": "{font-size.5xl}"
+      },
+      "xl": {
+        "$value": "{font-size.4xl}"
+      },
+      "lg": {
+        "$value": "{font-size.3xl}"
+      },
+      "md": {
+        "$value": "{font-size.2xl}"
+      },
+      "sm": {
+        "$value": "{font-size.xl}"
+      },
+      "xs": {
+        "$value": "{font-size.lg}"
+      }
+    }
+  },
+  "label": {
+    "transform": {
+      "$type": "string",
+      "$value": "uppercase",
+      "$description": "Case of the metadata (`typography.label`, `typography.overline`): `uppercase` or `none`."
+    }
+  },
+  "surface": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.2xl}",
+      "$description": "Corners of the surfaces that hold other content: cards, popovers, menus, dialogs, toasts."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}",
+      "$description": "Width of the lines that hold the layout: cards, dividers, tables, frame (the `border` utilities)."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.25, 0.04, 0],
+            "alpha": 0
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.25, 0.04, 0],
+            "alpha": 0
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 10,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -2,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Shadow of the surfaces that sit on the page (cards). None in this theme: a border is enough."
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Width of the focus indicator; at least 2px."
+    },
+    "width-high": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Width of the focus indicator in high contrast."
+    }
+  },
+  "focus-ring": {
+    "offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Gap between the element and its focus indicator."
+    }
+  }
+}

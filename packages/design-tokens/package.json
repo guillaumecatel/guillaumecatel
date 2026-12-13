@@ -1,0 +1,69 @@
+{
+  "name": "@guillaumecatel/design-tokens",
+  "version": "0.0.0",
+  "description": "A modular design token pipeline for validating, transforming, and distributing DTCG-compliant tokens across platforms and design systems.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/design-tokens#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
+    "directory": "packages/design-tokens"
+  },
+  "main": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./css": "./dist/tokens.css",
+    "./figma": {
+      "types": "./dist/figma.d.ts",
+      "default": "./dist/figma.js"
+    },
+    "./js": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./modifiers": {
+      "types": "./dist/modifiers.d.ts",
+      "default": "./dist/modifiers.js"
+    },
+    "./package.json": "./package.json",
+    "./tailwind.css": "./dist/tokens.tailwind.css"
+  },
+  "scripts": {
+    "build": "tz build && bun run check:tokens",
+    "check": "tz check && tz lint && bun run check:tokens",
+    "check:tokens": "bun scripts/check-tokens.ts",
+    "clean": "shx rm -rf {node_modules,dist,.turbo,coverage}",
+    "dev": "tz build --watch",
+    "diff": "bun scripts/diff-tokens.ts",
+    "postinstall": "tz build",
+    "test": "bun test && bun run check",
+    "test:unit": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@terrazzo/token-types": "2.11.0"
+  },
+  "devDependencies": {
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@terrazzo/cli": "2.11.0",
+    "@terrazzo/plugin-css": "2.11.0",
+    "@terrazzo/plugin-js": "2.11.0",
+    "@terrazzo/plugin-tailwind": "2.11.0",
+    "@terrazzo/token-tools": "2.11.0",
+    "colorjs.io": "0.7.1",
+    "tailwindcss": "4.3.5"
+  }
+}

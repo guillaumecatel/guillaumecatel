@@ -1,0 +1,151 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "palette": {
+    "ground": {
+      "$type": "color",
+      "$description": "Where everything sits: page, surfaces, borders and main text of this scheme.",
+      "light-low": {
+        "canvas": {
+          "$value": "{palette.neutral.50}"
+        },
+        "frame": {
+          "$value": "{palette.neutral.50}"
+        },
+        "bar": {
+          "$value": "{palette.neutral.50}"
+        },
+        "subtle": {
+          "$value": "{palette.neutral.100}"
+        },
+        "surface": {
+          "$value": "{palette.neutral.50}"
+        },
+        "raised": {
+          "$value": "{palette.white}"
+        },
+        "sunken": {
+          "$value": "{palette.neutral.100}"
+        },
+        "border": {
+          "$value": "{palette.neutral.400}"
+        },
+        "control-border": {
+          "$value": "{palette.neutral.500}"
+        },
+        "fg": {
+          "$value": "{palette.neutral.800}"
+        },
+        "heading": {
+          "$value": "{palette.neutral.800}"
+        },
+        "icon": {
+          "$value": "{palette.neutral.800}"
+        }
+      }
+    },
+    "action": {
+      "$type": "color",
+      "light-low": {
+        "solid": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.56, 0.19, 262]
+          }
+        },
+        "solid-hover": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.455, 0.19, 262]
+          }
+        },
+        "solid-active": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.395, 0.17, 262]
+          }
+        },
+        "on-solid": {
+          "$value": "{palette.white}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.200}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.300}"
+        },
+        "fg": {
+          "$value": "{palette.neutral.800}"
+        },
+        "border": {
+          "$value": "{palette.neutral.500}"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "light-low": {
+        "solid": {
+          "$value": "{palette.brand.400}"
+        },
+        "solid-hover": {
+          "$value": "{palette.brand.300}"
+        },
+        "solid-active": {
+          "$value": "{palette.brand.500}"
+        },
+        "on-solid": {
+          "$value": "{palette.neutral.950}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.200}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.300}"
+        },
+        "fg": {
+          "$value": "{palette.brand.800}"
+        },
+        "border": {
+          "$value": "{palette.brand.600}"
+        },
+        "edge": {
+          "$value": "{palette.neutral.800}"
+        },
+        "track": {
+          "$value": "{palette.neutral.500}"
+        },
+        "track-loaded": {
+          "$value": "{palette.neutral.600}"
+        },
+        "focus": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0.56, 0.19, 262]
+          }
+        }
+      }
+    },
+    "shadow": {
+      "$type": "color",
+      "$description": "Colors of the shadows of this scheme: their tint and strength. Transparent: no shadow.",
+      "light-low": {
+        "key": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0
+          },
+          "$description": "Main layer."
+        },
+        "ambient": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [0, 0, 0],
+            "alpha": 0
+          },
+          "$description": "Second layer, and the smallest shadow."
+        }
+      }
+    }
+  }
+}

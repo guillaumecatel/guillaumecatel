@@ -1,0 +1,41 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "z": {
+    "$type": "number",
+    "$description": "Stacking order of layered UI.",
+    "base": {
+      "$value": 0
+    },
+    "raised": {
+      "$value": 10
+    },
+    "sticky": {
+      "$value": 100
+    },
+    "dropdown": {
+      "$value": 1000
+    },
+    "overlay": {
+      "$value": 1300
+    },
+    "modal": {
+      "$value": 1400
+    },
+    "popover": {
+      "$value": 1500
+    },
+    "toast": {
+      "$value": 1700
+    },
+    "tooltip": {
+      "$value": 1800
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": 0.5,
+      "$description": "Opacity of disabled controls that have no dedicated disabled colors."
+    }
+  }
+}

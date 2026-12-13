@@ -1,0 +1,70 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "chat": {
+    "$description": "Instant messaging: the bubbles of a conversation, grouped by sender.",
+    "gap": {
+      "$description": "Between the groups of messages of the log.",
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "message-gap": {
+      "$description": "Between the messages of a group.",
+      "$type": "dimension",
+      "$value": "{space.3xs}"
+    },
+    "padding": {
+      "$description": "Around the log, the header and the composer.",
+      "$type": "dimension",
+      "$value": "{inset.md}"
+    },
+    "bubble": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{element.radius}"
+      },
+      "tail-radius": {
+        "$description": "Corner of a bubble towards its sender (the avatar side).",
+        "$type": "dimension",
+        "$value": "{element.radius-sm}"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      },
+      "max-width": {
+        "$description": "Longest line of a bubble, which never gets wider than its column.",
+        "$type": "dimension",
+        "$value": "{layout-width.xs}"
+      },
+      "incoming": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.subtle}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.fg.default}"
+        }
+      },
+      "outgoing": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.action.solid}"
+        },
+        "fg": {
+          "$type": "color",
+          "$value": "{color.action.on-solid}"
+        }
+      }
+    },
+    "typing-dot": {
+      "$description": "Dots of the typing indicator.",
+      "$type": "color",
+      "$value": "{color.fg.muted}"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+---
+/**
+ * Page of an artist: its header (picture, name, counts and actions), its
+ * popular tracks, its albums, its singles and EPs, then similar artists.
+ */
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as PageHeader from '@guillaumecatel/svelte/components/page-header'
+import * as Section from '@guillaumecatel/svelte/components/section'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import ArtistActions from '#/components/ArtistActions.svelte'
+import MediaShelf from '#/components/MediaShelf.svelte'
+import Picture from '#/components/Picture.svelte'
+import TrackList from '#/components/TrackList.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { getArtist } from '#/lib/catalog/server'
+import { COVER_SIZES } from '#/lib/images'
+import { readLibrary, sameRef } from '#/lib/library'
+import { readLiked } from '#/lib/liked'
+import { m } from '#/messages/messages'
+import { getLocale } from '#/messages/runtime'
+
+const artist = await getArtist(Astro.params.id ?? '')
+if (!artist) return new Response(null, { status: 404 })
+
+const following = readLibrary(Astro.cookies).some((ref) =>
+  sameRef(ref, { type: 'artist', id: artist.id }),
+)
+
+const liked = readLiked(Astro.cookies)
+const compact = new Intl.NumberFormat(getLocale(), { notation: 'compact' })
+
+/** The shelves under the popular tracks, those with something to show. */
+const shelves = [
+  {
+    title: m['examples.music-streaming-app.artist.albums'](),
+    items: artist.albums,
+  },
+  {
+    title: m['examples.music-streaming-app.artist.singles'](),
+    items: artist.singles,
+  },
+  {
+    title: m['examples.music-streaming-app.artist.related'](),
+    items: artist.related,
+  },
+].filter((shelf) => shelf.items.length > 0)
+---
+
+<Document
+  title={artist.name}
+  description={m['examples.music-streaming-app.pages.artist.description']()}
+  ogImage={artist.picture}
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="2xl">
+          <PageHeader.Root>
+            <PageHeader.Media>
+              <Picture
+                src={artist.picture}
+                sizes={COVER_SIZES}
+                priority
+                alt=""
+                ratio="square"
+                shape="circle"
+                bordered
+              />
+            </PageHeader.Media>
+            <PageHeader.Content>
+              <PageHeader.Eyebrow>
+                {m['examples.music-streaming-app.pages.artist.title']()}
+              </PageHeader.Eyebrow>
+              <PageHeader.Title>{artist.name}</PageHeader.Title>
+              <PageHeader.Meta>
+                {m['examples.music-streaming-app.artist.meta']({
+                  fans: compact.format(artist.fans),
+                  albums: artist.albumCount,
+                })}
+              </PageHeader.Meta>
+              <PageHeader.Actions>
+                <ArtistActions
+                  client:load
+                  artist={{
+                    id: artist.id,
+                    name: artist.name,
+                    thumbnail: artist.thumbnail,
+                    top: artist.top,
+                  }}
+                  {following}
+                />
+              </PageHeader.Actions>
+            </PageHeader.Content>
+          </PageHeader.Root>
+
+          {artist.top.length > 0 && (
+            <Section.Root>
+              <Section.Header>
+                <Section.Title as="div">
+                  <Heading.Root size="lg">
+                    {m['examples.music-streaming-app.artist.popular']()}
+                  </Heading.Root>
+                </Section.Title>
+              </Section.Header>
+              <Section.Content>
+                <TrackList
+                  client:visible
+                  tracks={artist.top}
+                  source={`artist/${artist.id}`}
+                  showAlbum
+                  {liked}
+                />
+              </Section.Content>
+            </Section.Root>
+          )}
+
+          {shelves.map((shelf) => (
+            <MediaShelf
+              client:visible
+              {...shelf}
+            />
+          ))}
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

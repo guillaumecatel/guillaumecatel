@@ -1,0 +1,46 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "tabs": {
+    "$description": "Tabs list, triggers and selection indicator.",
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-x": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.lg}"
+      }
+    },
+    "indicator-thickness": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{element.radius}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    }
+  }
+}

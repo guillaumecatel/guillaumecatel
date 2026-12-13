@@ -1,0 +1,31 @@
+---
+/**
+ * A shelf of the home page, rendered as a server island (`server:defer`):
+ * the page shows at once, each shelf once Deezer has answered. The first
+ * one renders with the page: its covers, the largest paint on a phone, are
+ * in the HTML, to load at once.
+ */
+import MediaShelf from '#/components/MediaShelf.svelte'
+
+import { getShelf, type Shelf } from '#/lib/catalog/server'
+
+interface Props {
+  shelf: Shelf
+  /** Deezer's id of a genre; every genre by default. */
+  genre?: number
+  /** In the page's locale. */
+  title: string
+  /** How many of its first covers load at once and first. */
+  priority?: number
+}
+
+const { shelf, genre, title, priority } = Astro.props
+const items = await getShelf(shelf, genre)
+---
+
+<MediaShelf
+  client:visible
+  {title}
+  {items}
+  {priority}
+/>

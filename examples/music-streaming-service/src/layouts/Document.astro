@@ -1,0 +1,260 @@
+---
+import { Font } from 'astro:assets'
+import { ClientRouter } from 'astro:transitions'
+
+import { CONFIG } from '#/config'
+import {
+  BAR_COLORS,
+  preferenceAttributes,
+  readPreferences,
+} from '#/lib/preferences'
+
+import {
+  baseLocale,
+  deLocalizeHref,
+  getLocale,
+  getTextDirection,
+  type Locale,
+  locales,
+  localizeHref,
+} from '#/messages/runtime'
+
+import '#/styles/global.css'
+
+export interface Props {
+  /** Title of the page; the app's name follows it. Omit on the home page. */
+  title?: string
+  /** Summary of the page, for search engines and link previews. */
+  description: string
+  /** Link previews: defaults to the title and the description. */
+  ogTitle?: string
+  ogDescription?: string
+  /** Absolute or root-relative URL of the preview image. */
+  ogImage?: string
+  ogType?: 'website' | 'article' | 'music.album' | 'music.playlist'
+  /** Keeps the page out of search engines (search results, the library). */
+  noindex?: boolean
+  /** Structured data (schema.org), rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription = description,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props
+
+const locale = getLocale()
+const dir = getTextDirection(locale)
+
+// The member's theme, mode, contrast, density and motion (the settings
+// page), set on `<html>` by the server: the page shows in them from its first frame.
+const preferences = readPreferences(Astro.cookies)
+const modifiers = preferenceAttributes(preferences)
+/** The browser's bar: the canvas of the theme, in the mode chosen or the system's. */
+const bar = BAR_COLORS[preferences.theme]
+const barColors: { color: string; media?: string }[] =
+  preferences.mode === 'system'
+    ? [
+        { color: bar.light, media: '(prefers-color-scheme: light)' },
+        { color: bar.dark, media: '(prefers-color-scheme: dark)' },
+      ]
+    : [{ color: bar[preferences.mode] }]
+
+const pageTitle = title ? `${title} · ${CONFIG.app.name}` : CONFIG.app.name
+
+/**
+ * Absolute URL of the current page in `target`, without its query string
+ * (tracking parameters, a search): one canonical URL per page.
+ */
+const urlIn = (target: Locale) => {
+  const path = deLocalizeHref(Astro.url.pathname)
+  return new URL(localizeHref(path, { locale: target }), Astro.url).href
+}
+
+const canonical = urlIn(locale)
+const image = ogImage ? new URL(ogImage, Astro.url).href : undefined
+// `</script>` inside a string would end the script element early.
+const structuredData = jsonLd
+  ? JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
+  : undefined
+---
+
+<!doctype html>
+<html
+  lang={locale}
+  dir={dir}
+  {...modifiers}
+>
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+    <title>{pageTitle}</title>
+    <!--
+      The fonts (`astro.config.ts`): those of the theme, the text of every
+      page, are loaded from the start, their upright face only. The others
+      are declared, for a change of theme in the settings.
+    -->
+    <Font
+      cssVariable="--font-instrument-sans"
+      preload={preferences.theme !== 'cherry-blossom' && [{ style: 'normal' }]}
+    />
+    <Font
+      cssVariable="--font-geist"
+      preload={preferences.theme === 'cherry-blossom' && [{ style: 'normal' }]}
+    />
+    <Font
+      cssVariable="--font-instrument-serif"
+      preload={preferences.theme === 'mondrian' && [{ style: 'normal' }]}
+    />
+    <meta
+      name="description"
+      content={description}
+    >
+    {noindex && (
+      <meta
+        name="robots"
+        content="noindex"
+      >
+    )}
+
+    <link
+      rel="canonical"
+      href={canonical}
+    >
+    {locales.map((target) => (
+      <link
+        rel="alternate"
+        hreflang={target}
+        href={urlIn(target)}
+      >
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={urlIn(baseLocale)}
+    >
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    >
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      sizes="32x32"
+    >
+    <link
+      rel="apple-touch-icon"
+      href="/apple-touch-icon.png"
+    >
+    <link
+      rel="manifest"
+      href={localizeHref('/manifest.webmanifest', { locale })}
+    >
+    {barColors.map(({ color, media }) => (
+      <meta
+        name="theme-color"
+        content={color}
+        media={media}
+      />
+    ))}
+    <meta
+      name="mobile-web-app-capable"
+      content="yes"
+    >
+    <meta
+      name="apple-mobile-web-app-title"
+      content={CONFIG.app.name}
+    >
+
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    >
+
+    <meta
+      property="og:site_name"
+      content={CONFIG.app.name}
+    >
+    <meta
+      property="og:title"
+      content={ogTitle ?? pageTitle}
+    >
+    <meta
+      property="og:description"
+      content={ogDescription}
+    >
+    <meta
+      property="og:type"
+      content={ogType}
+    >
+    <meta
+      property="og:url"
+      content={canonical}
+    >
+    <meta
+      property="og:locale"
+      content={locale}
+    >
+    {image && (
+      <meta
+        property="og:image"
+        content={image}
+      >
+    )}
+    <meta
+      name="twitter:card"
+      content={image ? 'summary_large_image' : 'summary'}
+    >
+
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={structuredData}
+      />
+    )}
+
+    <ClientRouter />
+    <script>
+      import { dropPersistedPreloads } from '#/lib/server-islands'
+
+      // The islands of the elements a navigation keeps are not fetched again.
+      document.addEventListener('astro:before-swap', (event) =>
+        dropPersistedPreloads(event.newDocument, document),
+      )
+    </script>
+    <script>
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        navigator.serviceWorker
+          .register('/service-worker.js')
+          .then(async () => {
+            const registration = await navigator.serviceWorker.ready
+            const savePage = () =>
+              registration.active?.postMessage({
+                type: 'cache-public-page',
+                url: window.location.href,
+              })
+            document.addEventListener('astro:page-load', savePage)
+            savePage()
+          })
+          .catch((error: unknown) =>
+            console.error('Service worker registration failed:', error),
+          )
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

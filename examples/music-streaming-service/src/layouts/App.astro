@@ -1,0 +1,191 @@
+---
+/**
+ * Frame of the app: from `lg` up, the main menu and the library in a
+ * resizable sidebar, beside the page; below, the same menu as tabs at the bottom. The page
+ * scrolls in `Shell.Main` (its header sticks to its top). The player bar
+ * sits in the footer, above the tabs, once a track plays; on the page of a
+ * track (`nowPlaying`), it opens in full.
+ */
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Shell from '@guillaumecatel/svelte/layout/shell'
+import * as Show from '@guillaumecatel/svelte/layout/show'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import AppSidebar from '#/components/AppSidebar.svelte'
+import LibraryNav from '#/components/LibraryNav.svelte'
+import MainNav, { type Section } from '#/components/MainNav.svelte'
+import Notifications from '#/components/Notifications.svelte'
+import PlayerBar from '#/components/PlayerBar.svelte'
+
+import { getLibrary } from '#/lib/catalog/server'
+import type { TrackPage } from '#/lib/catalog/types'
+import { readLibrary } from '#/lib/library'
+import { readLiked } from '#/lib/liked'
+import { isCollapsed, readFolded, readSidebar } from '#/lib/sidebar'
+import { m } from '#/messages/messages'
+import { deLocalizeHref } from '#/messages/runtime'
+
+/** The section of the page, from its path without the locale. */
+const sectionOf = (path: string): Section | undefined => {
+  if (path === '/') return 'home'
+  if (path.startsWith('/search')) return 'search'
+  if (path.startsWith('/library')) return 'library'
+  return undefined
+}
+
+interface Props {
+  /** The page of a track: its player opens over the whole viewport. */
+  nowPlaying?: TrackPage
+}
+
+const { nowPlaying } = Astro.props
+const path = deLocalizeHref(Astro.url.pathname)
+const library = await getLibrary(readLibrary(Astro.cookies))
+const liked = readLiked(Astro.cookies)
+const sidebar = readSidebar(Astro.cookies)
+const current = sectionOf(path)
+---
+
+{/*
+  The line under the window's title bar (an installed app). The shell fills
+  the viewport less that line: a document a pixel taller would scroll, and
+  the browser scrolls it to bring the player's buttons into view.
+*/}
+<Box.Root border="top">
+  <Shell.Root style="height: calc(100dvh - var(--ds-border-width-sm))">
+    <Shell.Body>
+      {/*
+        Hydrated: its button and its handle resize it. The menu stays
+        server-rendered inside.
+      */}
+      <AppSidebar
+        client:load
+        initial={sidebar}
+      >
+        {/* The full height: the library takes the room the menu leaves. */}
+        <Stack.Root
+          gap="xl"
+          style="flex: 1; min-block-size: 0"
+        >
+          <MainNav
+            client:load
+            {current}
+            collapsed={isCollapsed(sidebar)}
+          />
+          <LibraryNav
+            client:load
+            initial={library}
+            {liked}
+            {path}
+            folded={readFolded(Astro.cookies)}
+            collapsed={isCollapsed(sidebar)}
+          />
+        </Stack.Root>
+      </AppSidebar>
+
+      <Shell.Main>
+        <slot />
+      </Shell.Main>
+    </Shell.Body>
+
+    <Shell.Footer>
+      {/*
+      Kept from page to page (the client router swaps the rest), so the
+      track and the opened player stay. It renders nothing until a play
+      button is pressed, but on the page of a track.
+    */}
+      <Notifications
+        client:idle
+        transition:persist="notifications"
+      />
+      <PlayerBar
+        initial={nowPlaying}
+        {liked}
+        client:load
+        transition:persist="player"
+      />
+      <Show.Root below="lg">
+        <Box.Root border="top">
+          <MainNav
+            {current}
+            layout="tabs"
+          />
+        </Box.Root>
+      </Show.Root>
+    </Shell.Footer>
+  </Shell.Root>
+</Box.Root>
+
+<script>
+  /*
+   * The page scrolls in `Shell.Main`, not in the window: Astro's router only
+   * restores the window's scroll, and the browser none on a reload. The
+   * position of `Shell.Main` is kept per history entry (`history.state.index`,
+   * set by the router) and restored on back and forward, and on a reload.
+   */
+  import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+
+  const KEY = 'shell-main-scroll'
+
+  const mainElement = () =>
+    document.querySelector<HTMLElement>('[data-component="Shell.Main"]')
+
+  /** The history entry shown: its index, set by the router. */
+  const entry = () =>
+    String((history.state as { index?: number } | null)?.index ?? 0)
+
+  const positions = (): Record<string, number> =>
+    JSON.parse(sessionStorage.getItem(KEY) ?? '{}')
+
+  const save = (top: number) => {
+    sessionStorage.setItem(
+      KEY,
+      JSON.stringify({ ...positions(), [entry()]: top }),
+    )
+  }
+
+  let frame = 0
+
+  /** Saves the position as it scrolls, under the entry shown. */
+  const track = () => {
+    const main = mainElement()
+    main?.addEventListener(
+      'scroll',
+      () => {
+        frame ||= requestAnimationFrame(() => {
+          frame = 0
+          save(main.scrollTop)
+        })
+      },
+      { passive: true },
+    )
+  }
+
+  let traverse = false
+
+  document.addEventListener('astro:before-preparation', () => {
+    // On back or forward, the history entry has already changed: a save
+    // still waiting would land on the entry we go to.
+    cancelAnimationFrame(frame)
+    frame = 0
+  })
+  document.addEventListener('astro:before-swap', (event) => {
+    traverse =
+      (event as TransitionBeforeSwapEvent).navigationType === 'traverse'
+  })
+  document.addEventListener('astro:after-swap', () => {
+    const main = mainElement()
+    // Back or forward: where it was; a new page: its top.
+    if (main) main.scrollTop = traverse ? (positions()[entry()] ?? 0) : 0
+  })
+  document.addEventListener('astro:page-load', track)
+
+  // A reload, or a page the browser takes back from its cache.
+  const [load] = performance.getEntriesByType(
+    'navigation',
+  ) as PerformanceNavigationTiming[]
+  if (load?.type === 'reload' || load?.type === 'back_forward') {
+    const main = mainElement()
+    if (main) main.scrollTop = positions()[entry()] ?? 0
+  }
+</script>

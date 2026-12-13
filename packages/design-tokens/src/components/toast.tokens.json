@@ -1,0 +1,30 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "toast": {
+    "$description": "Toast notifications.",
+    "width": {
+      "$type": "dimension",
+      "$value": "{layout-width.sm}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inset.md}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{surface.radius}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "accent-width": {
+      "$type": "dimension",
+      "$value": "{border-width.lg}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.lg}"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "media-player": {
+    "$description": "Audio and video player: the media, its controls (buttons, seek and volume bars, times) and its captions.",
+    "radius": {
+      "$description": "Corners of the player (contained) and of its video.",
+      "$type": "dimension",
+      "$value": "{card.radius}"
+    },
+    "padding": {
+      "$description": "Around the controls.",
+      "$type": "dimension",
+      "$value": "{inset.md}"
+    },
+    "gap": {
+      "$description": "Between the controls of a row, and between the rows.",
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "control-size": {
+      "$description": "Square buttons of the controls.",
+      "sm": {
+        "$type": "dimension",
+        "$value": "{button.height.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{button.height.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{button.height.lg}"
+      }
+    },
+    "icon-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{button.icon-size.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{button.icon-size.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{button.icon-size.lg}"
+      }
+    },
+    "track-size": {
+      "$description": "Thickness of the seek and volume bars.",
+      "sm": {
+        "$type": "dimension",
+        "$value": "{slider.track-size.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{slider.track-size.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{slider.track-size.lg}"
+      }
+    },
+    "thumb-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{slider.thumb-size.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{slider.thumb-size.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{slider.thumb-size.lg}"
+      }
+    },
+    "volume-width": {
+      "$description": "Length of the volume bar.",
+      "$type": "dimension",
+      "$value": "{space.5xl}"
+    },
+    "artwork": {
+      "size": {
+        "$description": "Cover of an audio player, next to its title.",
+        "sm": {
+          "$type": "dimension",
+          "$value": "{size.avatar.sm}"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "{size.avatar.md}"
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "{size.avatar.lg}"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{element.radius}"
+      }
+    },
+    "contained": {
+      "$description": "A card: the controls under the media, in the colors of the theme.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}"
+      }
+    },
+    "control": {
+      "fg": {
+        "$description": "Icons and text of the controls (contained, minimal).",
+        "$type": "color",
+        "$value": "{color.fg.icon}"
+      },
+      "fg-muted": {
+        "$description": "Times.",
+        "$type": "color",
+        "$value": "{color.fg.muted}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.neutral.subtle}"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.accent.track}"
+      },
+      "buffered": {
+        "$description": "Part of the seek bar already loaded.",
+        "$type": "color",
+        "$value": "{color.accent.track-loaded}"
+      },
+      "range": {
+        "$type": "color",
+        "$value": "{color.accent.solid}"
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.accent.solid}"
+      }
+    },
+    "overlay": {
+      "$description": "Controls laid over the video, on a scrim, whatever the theme.",
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.media.scrim}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.media.fg}"
+      },
+      "fg-muted": {
+        "$type": "color",
+        "$value": "{color.media.fg-muted}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.media.hover}"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.media.track}"
+      },
+      "buffered": {
+        "$type": "color",
+        "$value": "{color.media.fg-muted}"
+      },
+      "range": {
+        "$type": "color",
+        "$value": "{color.media.fg}"
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.media.fg}"
+      }
+    },
+    "media-bg": {
+      "$description": "Behind a video, around its picture (letterbox).",
+      "$type": "color",
+      "$value": "{color.media.bg}"
+    },
+    "captions": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.media.scrim}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.media.fg}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{element.radius-sm}"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{space.3xs}"
+      }
+    }
+  }
+}

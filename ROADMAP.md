@@ -1,0 +1,115 @@
+# Roadmap
+
+What I plan to do here, in order. Each phase ends with a result I can check,
+and the next one builds on it. There are no dates: this is a personal project.
+
+## Goal
+
+Start my projects, personal or for a client, from a base that is accessible,
+fast, easy to rebrand and clear to AI agents, without writing the
+configuration again.
+
+The repository has two roles:
+
+- **Template**: the packages, Storybook, the Figma plugin and the tooling.
+  Anyone can copy them, so everything in them must be free to redistribute.
+- **Portfolio**: my own projects. They use the template and are never copied
+  with it.
+
+## Already there
+
+- Design tokens with themes, light and dark modes, contrasts, densities and
+  reduced motion
+- Svelte 5 components, documented and tested in Storybook
+- Figma plugin generated from the same tokens
+- Tonal, a complete example application
+- CI: lint, types, tests, visual regression and token diff
+- Generators for a TypeScript package and a Svelte component
+
+## 1. Foundation
+
+Make the design system legally and visually ready to be reused.
+
+- [x] Rename the project from First Commit to `guillaumecatel`: the package
+      scope, the metadata and the documentation
+- [x] Rename the GitHub repository, so its README becomes my profile page
+- [x] Choose one typeface under an open-source license, for headings, text and
+      labels: Instrument Sans
+- [x] Use it in the tokens, the fonts package, the apps and the Figma plugin
+- [x] Let each theme set the ink of its actions, apart from its accent color;
+      name the default theme `bauhaus`, mostly monochrome
+- [x] Make a theme an identity, with a light and a dark mode, each in standard,
+      high and low contrast
+- [x] Set the letter spacing in `em`, so large titles keep their rhythm on
+      small screens
+- [x] Write one rule for corners and apply it everywhere
+- [x] Review the hierarchy: page titles, section titles, form controls
+- [x] Let each theme set the scale of its titles and the width of its lines, and
+      prove it with a third theme, `mondrian`, its titles in a serif
+
+**Done when** three very different themes work without changing a component.
+
+## 2. Showcase
+
+Make the work visible and solid in real conditions.
+
+- [x] Fix the right-to-left layout of Tonal in Arabic
+- [x] Give the themes more definition, within limits: rhythm (spacing and
+      control sizes), motion, depth (shadows and focus)
+- [x] Test what the CI does not see yet: right-to-left, the second theme, the
+      compact density, small screens and the example pages
+- [x] Cover Tonal's main journeys end to end: play, search, sign in
+- [x] Add the missing common components: alert, breadcrumb, empty state
+- [x] Set performance, accessibility and SEO budgets in the CI
+- [ ] Put Storybook and Tonal online. There is no server yet: the CI builds
+      their Docker images and pushes them to GitHub
+- [x] Add screenshots, live links and the main design decisions to the README:
+      Storybook at `storybook.guillaumecatel.com`, Tonal at
+      `tonal.examples.guillaumecatel.com`
+- [ ] Maybe: a theme editor
+
+**Done when** someone can judge the project without cloning it.
+
+## 3. Releases
+
+- [x] Upgrade to Storybook 11, with its patches
+- [x] Document the release process
+- [ ] Publish a first tagged version from the pending changesets
+- [ ] Automate releases and deployments
+
+**Done when** a version can be named, installed and compared with the next one.
+
+## 4. Generators and references
+
+- [ ] Application generator: Astro with Svelte
+- [ ] More package templates, when a project needs one
+- [ ] `inspirations/`: references for AI agents, one note per site (its link,
+      what works, what to keep). Screenshots stay out of Git: they belong to
+      their authors
+- [ ] `projects/`: a home for my own projects, apart from the examples
+
+**Done when** a new application starts with the design system, the tests and
+the CI in one command.
+
+## 5. CLI
+
+```bash
+bunx guillaumecatel@latest   # planned, not published yet
+```
+
+- [ ] Ask for the project name, the package scope and the parts to include
+- [ ] Copy a tagged version of the template, without my projects
+- [ ] Rename the packages and the metadata
+- [ ] Check in the CI that a generated project installs, builds and passes its
+      tests
+
+**Done when** a client project starts in a few minutes, under its own name.
+
+## Not for now
+
+- **React components**: only when a project needs them. The tokens already work
+  with any framework.
+- **Updating existing projects from the CLI**: it creates projects first;
+  keeping them in sync is another problem.
+- **Publishing the packages to npm**: they are used from source, inside the
+  monorepo.

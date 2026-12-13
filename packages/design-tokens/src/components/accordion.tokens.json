@@ -1,0 +1,18 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "accordion": {
+    "$description": "Accordion items.",
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.none}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    }
+  }
+}

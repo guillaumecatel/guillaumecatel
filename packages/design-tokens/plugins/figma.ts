@@ -1,0 +1,162 @@
+/**
+ * Emits `figma.js`: the tokens as Figma variables, text styles and effect
+ * styles, read by the Figma plugin (`apps/figma-plugin`).
+ *
+ * Every set and modifier becomes a variable collection, and every context of a
+ * modifier a mode: switching the `Scheme` collection of a frame to `dark-high` is
+ * Figma's `data-mode="dark" data-contrast="high"`. Aliases are kept, so Figma shows the same chain
+ * as the CSS (`button.height.md → control.height.md → …`).
+ */
+import { readFileSync } from 'node:fs'
+
+import {
+  effectStyle,
+  type FigmaCollection,
+  type FigmaEffectStyle,
+  type FigmaTextStyle,
+  type FigmaTokens,
+  type FigmaVariable,
+  figmaName,
+  figmaValue,
+  isRelative,
+  type ResolvedToken,
+  textStyle,
+  variableType,
+} from '../lib/figma'
+import type { Plugin } from '../lib/plugin'
+import { DEFAULT_INPUT, modifiers, owners, VAR_PREFIX } from '../lib/resolver'
+
+type Owner = keyof typeof owners
+
+/** Collections in the order Figma lists them. */
+const COLLECTIONS: { owner: Owner; name: string }[] = [
+  { owner: 'foundation', name: 'Primitives' },
+  { owner: 'theme', name: 'Theme' },
+  { owner: 'scheme', name: 'Scheme' },
+  { owner: 'density', name: 'Density' },
+  { owner: 'motion', name: 'Motion' },
+  { owner: 'semantic', name: 'Semantic' },
+  { owner: 'components', name: 'Components' },
+]
+
+/** Mode of the collections that do not follow a modifier. */
+const SINGLE_MODE = 'Value'
+
+const FORMAT = new URL('../lib/figma-format.ts', import.meta.url)
+
+export default function figmaPlugin({
+  filename,
+}: {
+  filename: string
+}): Plugin {
+  const base = filename.replace(/\.js$/, '')
+
+  return {
+    name: 'guillaumecatel:figma',
+    async build({ resolver, outputFile }) {
+      const apply = (input: Record<string, string>) =>
+        resolver.apply({ ...DEFAULT_INPUT, ...input }) as unknown as Record<
+          string,
+          ResolvedToken
+        >
+      const defaults = apply({})
+      const isVariable = (id: string) => {
+        const token = defaults[id]
+        return (
+          token !== undefined &&
+          variableType(token.$type) !== undefined &&
+          !isRelative(token)
+        )
+      }
+
+      const collections: FigmaCollection[] = []
+      const variables: FigmaVariable[] = []
+      const textStyles: FigmaTextStyle[] = []
+      const effectStyles: FigmaEffectStyle[] = []
+      const styleAliases: Record<string, string> = {}
+
+      for (const { owner, name } of COLLECTIONS) {
+        const contexts = (modifiers as Record<string, string[]>)[owner]
+        const modes = contexts ?? [SINGLE_MODE]
+        const byMode = Object.fromEntries(
+          modes.map((mode) => [
+            mode,
+            contexts ? apply({ [owner]: mode }) : defaults,
+          ]),
+        )
+        collections.push({
+          name,
+          ...(contexts ? { modifier: owner } : {}),
+          modes,
+        })
+
+        for (const id of owners[owner]) {
+          const token = defaults[id]
+          if (!token) continue
+          const tokensOf = () =>
+            Object.fromEntries(
+              modes.map((mode) => [mode, byMode[mode]?.[id] ?? token]),
+            )
+
+          if (token.$type === 'typography') {
+            textStyles.push(textStyle(token))
+          } else if (token.$type === 'shadow') {
+            if (token.aliasOf) {
+              styleAliases[id] = token.aliasOf
+              continue
+            }
+            const shadow = effectStyle(name, tokensOf(), isVariable)
+            effectStyles.push(shadow.style)
+            variables.push(...shadow.variables)
+          } else {
+            // cubicBezier, `em`: Figma variables hold neither an easing nor a
+            // length relative to the text.
+            const type = variableType(token.$type)
+            if (!type || isRelative(token)) continue
+            variables.push({
+              id,
+              name: figmaName(id),
+              collection: name,
+              type,
+              tokenType: token.$type,
+              description: token.$description ?? '',
+              cssVariable: `--${VAR_PREFIX}-${id.replaceAll('.', '-')}`,
+              values: Object.fromEntries(
+                Object.entries(tokensOf()).map(([mode, t]) => [
+                  mode,
+                  figmaValue(t, isVariable),
+                ]),
+              ),
+            })
+          }
+        }
+      }
+
+      // A typography token aliasing another one (`button.label`) is a style
+      // alias too.
+      for (const style of textStyles) {
+        const token = defaults[style.id]
+        if (token?.aliasOf) styleAliases[style.id] = token.aliasOf
+      }
+
+      const tokens: FigmaTokens = {
+        collections,
+        variables,
+        textStyles: textStyles.filter((style) => !styleAliases[style.id]),
+        effectStyles,
+        styleAliases,
+      }
+      const header =
+        '/** ------------------------------------------\n *  Autogenerated by ⛋ Terrazzo. DO NOT EDIT!\n * ------------------------------------------- */\n'
+
+      outputFile(
+        `${base}.js`,
+        `${header}\n/** Tokens as Figma variables and styles (see figma.d.ts). */\nexport const figmaTokens = ${JSON.stringify(tokens, null, 2)};\n`,
+      )
+      outputFile(
+        `${base}.d.ts`,
+        `${header}\n${readFileSync(FORMAT, 'utf8')}\n/** Tokens as Figma variables and styles. */\nexport declare const figmaTokens: FigmaTokens\n`,
+      )
+    },
+  }
+}

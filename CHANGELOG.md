@@ -1,0 +1,88 @@
+# Changelog
+
+All notable changes to the monorepo (tooling, CI, workspace setup) are
+documented in this file. Changes to the packages are versioned with
+Changesets: see `.changeset/` and the `CHANGELOG.md` of each package.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- The release process in `CONTRIBUTING.md`: one tag and one version for the
+  repository and its packages
+- Docker images of Storybook and Tonal, built on every CI run and pushed to the
+  GitHub registry (`ghcr.io`) from `main`
+- The main design decisions, the three themes and the Storybook in the README
+- A screenshot of each example in the README
+- `ROADMAP.md`: the goal of the repository and its next phases
+- Coverage badges generated from test reports and published by CI after a
+  successful `main` run, with their scope listed in the READMEs
+- Bun workspaces monorepo (`apps/*`, `packages/*`) with Turborepo pipeline
+- Biome for linting and formatting
+- Lefthook git hooks:
+  - `pre-commit`: Biome (with auto-fix) on staged files, Syncpack when a `package.json` changes
+  - `commit-msg`: Commitlint with Conventional Commits
+- Syncpack configuration to keep dependency versions consistent across workspaces
+- `@guillaumecatel/tsconfigs` package with `base` and `bun-library` presets
+- Turborepo generator with a `typescript-package` template and shared templates (README, LICENSE, CHANGELOG)
+- `meta.json` holding project metadata (scope, author, license) used by generators
+- Root scripts: `build`, `dev`, `test`, `typecheck`, `lint`, `format`, `gen`, `clean`, `nuke`
+- README documenting setup, generators, scripts and git workflow
+- MIT license
+- `@guillaumecatel/svelte`: Svelte 5 component library wrapping Ark UI components and the `portal` utility
+- Storybook app documenting every component, with interaction tests and blocking accessibility checks
+- Turborepo generator with a `svelte-component` template, wrapping an Ark UI component following the library conventions
+- `apps/figma-plugin` workspace: a Figma plugin syncing the design tokens into variables and styles, and generating components bound to them
+
+- Token-driven design system:
+  - `@guillaumecatel/design-tokens`: primitive, semantic and component tokens; themes, light and dark modes, contrasts, density and motion applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script
+  - `@guillaumecatel/svelte`: every component styled from the tokens, with `size`, `tone` and `variant` props, shared recipes, a style checker, and new primitives (`button`, `input`, `textarea`, `badge`, `card`, `text`, `heading`, `icon`, `spinner`, `separator`)
+  - Storybook: theme, mode, contrast, density and motion toolbar, side-by-side modes, Foundations documentation pages, tests in every scheme, visual regression project
+- CI job reporting the design token diff of every pull request
+- Changesets to version the packages
+- CI workflow: lint, typecheck, tests and build; visual regression tests in the
+  Playwright image; commit messages; Playwright browsers cached per version
+- Dependabot for npm dependencies and GitHub Actions, grouped by ecosystem
+- `@guillaumecatel/tsconfigs` presets `bun`, `node` and `svelte`, used by every
+  workspace and the root
+- `@guillaumecatel/fonts`: font files, `@font-face` stylesheets and a typed
+  manifest of the families
+- AI agent support: `AGENTS.md` (imported by `CLAUDE.md`) and agent skills for
+  the stack in `.agents/skills`, pinned in `skills-lock.json` and ignored by
+  Biome
+- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and
+  `SECURITY.md`
+- Unit tests of the build scripts and of the generators with coverage
+  thresholds; root `typecheck:root` and `test:root` scripts
+
+### Changed
+
+- A theme is an identity (`data-theme`: `bauhaus`, `cherry-blossom`) with a light and a dark
+  mode (`data-mode`), each in standard, high and low contrast (`data-contrast`).
+  It replaces the former `theme` (light, dark, high contrast) and `brand`
+- The default theme is named `bauhaus`, mostly monochrome; each theme sets the
+  ink of its actions, apart from its accent color (acid green for `bauhaus`)
+- The project is renamed from First Commit to `guillaumecatel`, and the package
+  scope from `@first-commit` to `@guillaumecatel`
+- One typeface for the project, Instrument Sans (SIL Open Font License); Geist
+  Mono is for code only, and the `cherry-blossom` theme has its own, Geist
+- The technical reference (structure, scripts, tests, updates) moves from the
+  README to `CONTRIBUTING.md`
+- README rewritten around the purpose of the repository: what it contains, how
+  a brand changes it, its principles
+- The CI runs its jobs in parallel: lint, types and unit tests; the stories,
+  split between five machines; the build and the browser tests; the screenshots
+- CI checks translations and runs the example app's browser tests
+- The `test` task now builds workspace dependencies first, so tests run on a clean checkout
+- The Storybook app is renamed `@guillaumecatel/storybook` (it clashed with the `storybook` dependency)
+- The `svelte-component` generator adds a `size` variant, reactive styles context and an accessibility checklist
+- Dependencies are pinned to exact versions and GitHub Actions to commit SHAs
+- `@guillaumecatel/svelte` is internal: no build step, exports point to the sources
+- The generated packages pass `syncpack lint`
+- Biome no longer formats `.changeset/*.md` (it broke their front matter)
+- `nuke` no longer fails without a lockfile
+
+[Unreleased]: https://github.com/guillaumecatel/guillaumecatel/commits/main

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@guillaumecatel/tsconfigs/svelte",
+  "compilerOptions": {
+    "types": ["bun"]
+  },
+  "include": ["src", "scripts"]
+}

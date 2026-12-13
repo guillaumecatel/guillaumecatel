@@ -1,0 +1,25 @@
+{
+  "name": "@guillaumecatel/tsconfigs",
+  "version": "0.0.0",
+  "description": "Shared TypeScript configurations for packages and apps of this monorepo.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/tsconfigs#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
+    "directory": "packages/tsconfigs"
+  },
+  "files": [
+    "*.json"
+  ],
+  "exports": {
+    "./base": "./base.json",
+    "./bun": "./bun.json",
+    "./bun-library": "./bun-library.json",
+    "./node": "./node.json",
+    "./svelte": "./svelte.json"
+  }
+}

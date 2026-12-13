@@ -1,0 +1,30 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "tooltip": {
+    "$description": "Tooltip bubble.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{element.radius-sm}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{layout-width.xs}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.neutral.solid}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.neutral.on-solid}"
+    }
+  }
+}

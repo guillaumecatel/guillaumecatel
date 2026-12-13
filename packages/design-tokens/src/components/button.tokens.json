@@ -1,0 +1,70 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "button": {
+    "$description": "Buttons and every action trigger of the components (dialog triggers, carousel controls…).",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-x": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.lg}"
+      }
+    },
+    "gap": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.gap.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.gap.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.gap.lg}"
+      }
+    },
+    "icon-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    }
+  }
+}

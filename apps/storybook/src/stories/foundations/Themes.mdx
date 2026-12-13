@@ -1,0 +1,46 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+
+import * as ThemesStories from './Themes.stories.svelte'
+
+<Meta of={ThemesStories} />
+
+# Themes
+
+A theme is an identity, not a color mode: each one comes in light and dark, and
+each mode in three contrasts.
+
+| Level | Values | Attribute |
+| --- | --- | --- |
+| Theme | `bauhaus`, `cherry-blossom`, `mondrian` | `data-theme` |
+| Mode | `light`, `dark` | `data-mode` |
+| Contrast | `standard`, `high`, `low` | `data-contrast` |
+
+Density (`data-density`) and motion (`data-motion`) combine with all of them.
+Switch them in the toolbar.
+
+## Current theme
+
+The components follow the attributes of `<html>`.
+
+<Canvas
+  of={ThemesStories.CurrentTheme}
+  sourceState="none"
+/>
+
+## Modes and contrasts
+
+High contrast reaches 7:1 on text (WCAG AAA). Low contrast is softer for the
+eyes, and still meets AA. Without `data-mode` or `data-contrast`, the page
+follows the system (`prefers-color-scheme`, `prefers-contrast`).
+
+<Canvas
+  of={ThemesStories.ModesAndContrasts}
+  sourceState="none"
+/>
+
+## Nested mode roots
+
+Put `data-mode` on any element, with the other attributes on the same element
+or an ancestor, to theme a part of the page differently.
+
+<Canvas of={ThemesStories.NestedModeRoots} />

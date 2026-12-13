@@ -1,0 +1,464 @@
+{
+  "name": "@guillaumecatel/svelte",
+  "version": "0.0.1",
+  "description": "Svelte 5 component library of the design system, built on Ark UI and styled with the design tokens.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/svelte#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
+    "directory": "packages/svelte"
+  },
+  "keywords": [
+    "svelte"
+  ],
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./components/accordion": {
+      "types": "./src/components/accordion/index.ts",
+      "svelte": "./src/components/accordion/index.ts",
+      "default": "./src/components/accordion/index.ts"
+    },
+    "./components/alert": {
+      "types": "./src/components/alert/index.ts",
+      "svelte": "./src/components/alert/index.ts",
+      "default": "./src/components/alert/index.ts"
+    },
+    "./components/avatar": {
+      "types": "./src/components/avatar/index.ts",
+      "svelte": "./src/components/avatar/index.ts",
+      "default": "./src/components/avatar/index.ts"
+    },
+    "./components/badge": {
+      "types": "./src/components/badge/index.ts",
+      "svelte": "./src/components/badge/index.ts",
+      "default": "./src/components/badge/index.ts"
+    },
+    "./components/breadcrumb": {
+      "types": "./src/components/breadcrumb/index.ts",
+      "svelte": "./src/components/breadcrumb/index.ts",
+      "default": "./src/components/breadcrumb/index.ts"
+    },
+    "./components/button": {
+      "types": "./src/components/button/index.ts",
+      "svelte": "./src/components/button/index.ts",
+      "default": "./src/components/button/index.ts"
+    },
+    "./components/card": {
+      "types": "./src/components/card/index.ts",
+      "svelte": "./src/components/card/index.ts",
+      "default": "./src/components/card/index.ts"
+    },
+    "./components/carousel": {
+      "types": "./src/components/carousel/index.ts",
+      "svelte": "./src/components/carousel/index.ts",
+      "default": "./src/components/carousel/index.ts"
+    },
+    "./components/chat": {
+      "types": "./src/components/chat/index.ts",
+      "svelte": "./src/components/chat/index.ts",
+      "default": "./src/components/chat/index.ts"
+    },
+    "./components/checkbox": {
+      "types": "./src/components/checkbox/index.ts",
+      "svelte": "./src/components/checkbox/index.ts",
+      "default": "./src/components/checkbox/index.ts"
+    },
+    "./components/collapsible": {
+      "types": "./src/components/collapsible/index.ts",
+      "svelte": "./src/components/collapsible/index.ts",
+      "default": "./src/components/collapsible/index.ts"
+    },
+    "./components/combobox": {
+      "types": "./src/components/combobox/index.ts",
+      "svelte": "./src/components/combobox/index.ts",
+      "default": "./src/components/combobox/index.ts"
+    },
+    "./components/comment": {
+      "types": "./src/components/comment/index.ts",
+      "svelte": "./src/components/comment/index.ts",
+      "default": "./src/components/comment/index.ts"
+    },
+    "./components/date-picker": {
+      "types": "./src/components/date-picker/index.ts",
+      "svelte": "./src/components/date-picker/index.ts",
+      "default": "./src/components/date-picker/index.ts"
+    },
+    "./components/dialog": {
+      "types": "./src/components/dialog/index.ts",
+      "svelte": "./src/components/dialog/index.ts",
+      "default": "./src/components/dialog/index.ts"
+    },
+    "./components/drawer": {
+      "types": "./src/components/drawer/index.ts",
+      "svelte": "./src/components/drawer/index.ts",
+      "default": "./src/components/drawer/index.ts"
+    },
+    "./components/editable": {
+      "types": "./src/components/editable/index.ts",
+      "svelte": "./src/components/editable/index.ts",
+      "default": "./src/components/editable/index.ts"
+    },
+    "./components/empty-state": {
+      "types": "./src/components/empty-state/index.ts",
+      "svelte": "./src/components/empty-state/index.ts",
+      "default": "./src/components/empty-state/index.ts"
+    },
+    "./components/field": {
+      "types": "./src/components/field/index.ts",
+      "svelte": "./src/components/field/index.ts",
+      "default": "./src/components/field/index.ts"
+    },
+    "./components/fieldset": {
+      "types": "./src/components/fieldset/index.ts",
+      "svelte": "./src/components/fieldset/index.ts",
+      "default": "./src/components/fieldset/index.ts"
+    },
+    "./components/file-upload": {
+      "types": "./src/components/file-upload/index.ts",
+      "svelte": "./src/components/file-upload/index.ts",
+      "default": "./src/components/file-upload/index.ts"
+    },
+    "./components/floating-panel": {
+      "types": "./src/components/floating-panel/index.ts",
+      "svelte": "./src/components/floating-panel/index.ts",
+      "default": "./src/components/floating-panel/index.ts"
+    },
+    "./components/heading": {
+      "types": "./src/components/heading/index.ts",
+      "svelte": "./src/components/heading/index.ts",
+      "default": "./src/components/heading/index.ts"
+    },
+    "./components/hover-card": {
+      "types": "./src/components/hover-card/index.ts",
+      "svelte": "./src/components/hover-card/index.ts",
+      "default": "./src/components/hover-card/index.ts"
+    },
+    "./components/icon": {
+      "types": "./src/components/icon/index.ts",
+      "svelte": "./src/components/icon/index.ts",
+      "default": "./src/components/icon/index.ts"
+    },
+    "./components/image": {
+      "types": "./src/components/image/index.ts",
+      "svelte": "./src/components/image/index.ts",
+      "default": "./src/components/image/index.ts"
+    },
+    "./components/image-cropper": {
+      "types": "./src/components/image-cropper/index.ts",
+      "svelte": "./src/components/image-cropper/index.ts",
+      "default": "./src/components/image-cropper/index.ts"
+    },
+    "./components/input": {
+      "types": "./src/components/input/index.ts",
+      "svelte": "./src/components/input/index.ts",
+      "default": "./src/components/input/index.ts"
+    },
+    "./components/item": {
+      "types": "./src/components/item/index.ts",
+      "svelte": "./src/components/item/index.ts",
+      "default": "./src/components/item/index.ts"
+    },
+    "./components/link": {
+      "types": "./src/components/link/index.ts",
+      "svelte": "./src/components/link/index.ts",
+      "default": "./src/components/link/index.ts"
+    },
+    "./components/listbox": {
+      "types": "./src/components/listbox/index.ts",
+      "svelte": "./src/components/listbox/index.ts",
+      "default": "./src/components/listbox/index.ts"
+    },
+    "./components/marquee": {
+      "types": "./src/components/marquee/index.ts",
+      "svelte": "./src/components/marquee/index.ts",
+      "default": "./src/components/marquee/index.ts"
+    },
+    "./components/media-card": {
+      "types": "./src/components/media-card/index.ts",
+      "svelte": "./src/components/media-card/index.ts",
+      "default": "./src/components/media-card/index.ts"
+    },
+    "./components/media-player": {
+      "types": "./src/components/media-player/index.ts",
+      "svelte": "./src/components/media-player/index.ts",
+      "default": "./src/components/media-player/index.ts"
+    },
+    "./components/menu": {
+      "types": "./src/components/menu/index.ts",
+      "svelte": "./src/components/menu/index.ts",
+      "default": "./src/components/menu/index.ts"
+    },
+    "./components/nav": {
+      "types": "./src/components/nav/index.ts",
+      "svelte": "./src/components/nav/index.ts",
+      "default": "./src/components/nav/index.ts"
+    },
+    "./components/navigation-menu": {
+      "types": "./src/components/navigation-menu/index.ts",
+      "svelte": "./src/components/navigation-menu/index.ts",
+      "default": "./src/components/navigation-menu/index.ts"
+    },
+    "./components/number-input": {
+      "types": "./src/components/number-input/index.ts",
+      "svelte": "./src/components/number-input/index.ts",
+      "default": "./src/components/number-input/index.ts"
+    },
+    "./components/page-header": {
+      "types": "./src/components/page-header/index.ts",
+      "svelte": "./src/components/page-header/index.ts",
+      "default": "./src/components/page-header/index.ts"
+    },
+    "./components/pagination": {
+      "types": "./src/components/pagination/index.ts",
+      "svelte": "./src/components/pagination/index.ts",
+      "default": "./src/components/pagination/index.ts"
+    },
+    "./components/password-input": {
+      "types": "./src/components/password-input/index.ts",
+      "svelte": "./src/components/password-input/index.ts",
+      "default": "./src/components/password-input/index.ts"
+    },
+    "./components/pin-input": {
+      "types": "./src/components/pin-input/index.ts",
+      "svelte": "./src/components/pin-input/index.ts",
+      "default": "./src/components/pin-input/index.ts"
+    },
+    "./components/popover": {
+      "types": "./src/components/popover/index.ts",
+      "svelte": "./src/components/popover/index.ts",
+      "default": "./src/components/popover/index.ts"
+    },
+    "./components/progress": {
+      "types": "./src/components/progress/index.ts",
+      "svelte": "./src/components/progress/index.ts",
+      "default": "./src/components/progress/index.ts"
+    },
+    "./components/qr-code": {
+      "types": "./src/components/qr-code/index.ts",
+      "svelte": "./src/components/qr-code/index.ts",
+      "default": "./src/components/qr-code/index.ts"
+    },
+    "./components/radio-group": {
+      "types": "./src/components/radio-group/index.ts",
+      "svelte": "./src/components/radio-group/index.ts",
+      "default": "./src/components/radio-group/index.ts"
+    },
+    "./components/rating-group": {
+      "types": "./src/components/rating-group/index.ts",
+      "svelte": "./src/components/rating-group/index.ts",
+      "default": "./src/components/rating-group/index.ts"
+    },
+    "./components/section": {
+      "types": "./src/components/section/index.ts",
+      "svelte": "./src/components/section/index.ts",
+      "default": "./src/components/section/index.ts"
+    },
+    "./components/segment-group": {
+      "types": "./src/components/segment-group/index.ts",
+      "svelte": "./src/components/segment-group/index.ts",
+      "default": "./src/components/segment-group/index.ts"
+    },
+    "./components/select": {
+      "types": "./src/components/select/index.ts",
+      "svelte": "./src/components/select/index.ts",
+      "default": "./src/components/select/index.ts"
+    },
+    "./components/separator": {
+      "types": "./src/components/separator/index.ts",
+      "svelte": "./src/components/separator/index.ts",
+      "default": "./src/components/separator/index.ts"
+    },
+    "./components/skeleton": {
+      "types": "./src/components/skeleton/index.ts",
+      "svelte": "./src/components/skeleton/index.ts",
+      "default": "./src/components/skeleton/index.ts"
+    },
+    "./components/slider": {
+      "types": "./src/components/slider/index.ts",
+      "svelte": "./src/components/slider/index.ts",
+      "default": "./src/components/slider/index.ts"
+    },
+    "./components/spinner": {
+      "types": "./src/components/spinner/index.ts",
+      "svelte": "./src/components/spinner/index.ts",
+      "default": "./src/components/spinner/index.ts"
+    },
+    "./components/splitter": {
+      "types": "./src/components/splitter/index.ts",
+      "svelte": "./src/components/splitter/index.ts",
+      "default": "./src/components/splitter/index.ts"
+    },
+    "./components/steps": {
+      "types": "./src/components/steps/index.ts",
+      "svelte": "./src/components/steps/index.ts",
+      "default": "./src/components/steps/index.ts"
+    },
+    "./components/swap": {
+      "types": "./src/components/swap/index.ts",
+      "svelte": "./src/components/swap/index.ts",
+      "default": "./src/components/swap/index.ts"
+    },
+    "./components/switch": {
+      "types": "./src/components/switch/index.ts",
+      "svelte": "./src/components/switch/index.ts",
+      "default": "./src/components/switch/index.ts"
+    },
+    "./components/table": {
+      "types": "./src/components/table/index.ts",
+      "svelte": "./src/components/table/index.ts",
+      "default": "./src/components/table/index.ts"
+    },
+    "./components/tabs": {
+      "types": "./src/components/tabs/index.ts",
+      "svelte": "./src/components/tabs/index.ts",
+      "default": "./src/components/tabs/index.ts"
+    },
+    "./components/tags-input": {
+      "types": "./src/components/tags-input/index.ts",
+      "svelte": "./src/components/tags-input/index.ts",
+      "default": "./src/components/tags-input/index.ts"
+    },
+    "./components/text": {
+      "types": "./src/components/text/index.ts",
+      "svelte": "./src/components/text/index.ts",
+      "default": "./src/components/text/index.ts"
+    },
+    "./components/textarea": {
+      "types": "./src/components/textarea/index.ts",
+      "svelte": "./src/components/textarea/index.ts",
+      "default": "./src/components/textarea/index.ts"
+    },
+    "./components/timer": {
+      "types": "./src/components/timer/index.ts",
+      "svelte": "./src/components/timer/index.ts",
+      "default": "./src/components/timer/index.ts"
+    },
+    "./components/toast": {
+      "types": "./src/components/toast/index.ts",
+      "svelte": "./src/components/toast/index.ts",
+      "default": "./src/components/toast/index.ts"
+    },
+    "./components/toc": {
+      "types": "./src/components/toc/index.ts",
+      "svelte": "./src/components/toc/index.ts",
+      "default": "./src/components/toc/index.ts"
+    },
+    "./components/toggle": {
+      "types": "./src/components/toggle/index.ts",
+      "svelte": "./src/components/toggle/index.ts",
+      "default": "./src/components/toggle/index.ts"
+    },
+    "./components/toggle-group": {
+      "types": "./src/components/toggle-group/index.ts",
+      "svelte": "./src/components/toggle-group/index.ts",
+      "default": "./src/components/toggle-group/index.ts"
+    },
+    "./components/tooltip": {
+      "types": "./src/components/tooltip/index.ts",
+      "svelte": "./src/components/tooltip/index.ts",
+      "default": "./src/components/tooltip/index.ts"
+    },
+    "./components/tour": {
+      "types": "./src/components/tour/index.ts",
+      "svelte": "./src/components/tour/index.ts",
+      "default": "./src/components/tour/index.ts"
+    },
+    "./components/tree-view": {
+      "types": "./src/components/tree-view/index.ts",
+      "svelte": "./src/components/tree-view/index.ts",
+      "default": "./src/components/tree-view/index.ts"
+    },
+    "./layout/box": {
+      "types": "./src/layout/box/index.ts",
+      "svelte": "./src/layout/box/index.ts",
+      "default": "./src/layout/box/index.ts"
+    },
+    "./layout/container": {
+      "types": "./src/layout/container/index.ts",
+      "svelte": "./src/layout/container/index.ts",
+      "default": "./src/layout/container/index.ts"
+    },
+    "./layout/grid": {
+      "types": "./src/layout/grid/index.ts",
+      "svelte": "./src/layout/grid/index.ts",
+      "default": "./src/layout/grid/index.ts"
+    },
+    "./layout/inline": {
+      "types": "./src/layout/inline/index.ts",
+      "svelte": "./src/layout/inline/index.ts",
+      "default": "./src/layout/inline/index.ts"
+    },
+    "./layout/shell": {
+      "types": "./src/layout/shell/index.ts",
+      "svelte": "./src/layout/shell/index.ts",
+      "default": "./src/layout/shell/index.ts"
+    },
+    "./layout/show": {
+      "types": "./src/layout/show/index.ts",
+      "svelte": "./src/layout/show/index.ts",
+      "default": "./src/layout/show/index.ts"
+    },
+    "./layout/stack": {
+      "types": "./src/layout/stack/index.ts",
+      "svelte": "./src/layout/stack/index.ts",
+      "default": "./src/layout/stack/index.ts"
+    },
+    "./package.json": "./package.json",
+    "./recipes": {
+      "types": "./src/recipes/index.ts",
+      "svelte": "./src/recipes/index.ts",
+      "default": "./src/recipes/index.ts"
+    },
+    "./utilities/headroom": {
+      "types": "./src/utilities/headroom/index.ts",
+      "svelte": "./src/utilities/headroom/index.ts",
+      "default": "./src/utilities/headroom/index.ts"
+    },
+    "./utilities/locale": {
+      "types": "./src/utilities/locale/index.ts",
+      "svelte": "./src/utilities/locale/index.ts",
+      "default": "./src/utilities/locale/index.ts"
+    },
+    "./utilities/portal": {
+      "types": "./src/utilities/portal/index.ts",
+      "svelte": "./src/utilities/portal/index.ts",
+      "default": "./src/utilities/portal/index.ts"
+    },
+    "./utilities/visually-hidden": {
+      "types": "./src/utilities/visually-hidden/index.ts",
+      "svelte": "./src/utilities/visually-hidden/index.ts",
+      "default": "./src/utilities/visually-hidden/index.ts"
+    }
+  },
+  "scripts": {
+    "check:styles": "bun scripts/check-styles.ts",
+    "clean": "shx rm -rf {node_modules,.turbo,coverage}",
+    "sync:exports": "bun scripts/sync-exports.ts",
+    "test": "bun test && bun scripts/sync-exports.ts --check && bun run check:styles",
+    "test:unit": "bun test",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "peerDependencies": {
+    "svelte": "^5.59.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@ark-ui/svelte": "5.25.2",
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "tailwind-variants": "4.1.0"
+  },
+  "devDependencies": {
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@types/bun": "1.4.5",
+    "svelte": "5.60.0",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@guillaumecatel/figma-plugin",
+  "version": "0.0.0",
+  "description": "Figma plugin generating the design system library: variables, styles and components bound to the design tokens.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "clean": "shx rm -rf {node_modules,dist,.turbo,coverage}",
+    "dev": "bun scripts/build.ts --watch",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "1.143.0",
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "@guillaumecatel/svelte": "workspace:*",
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@types/bun": "1.4.5",
+    "typescript": "6.0.3"
+  }
+}

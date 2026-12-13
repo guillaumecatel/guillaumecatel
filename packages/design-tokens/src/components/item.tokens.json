@@ -1,0 +1,11 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "item": {
+    "$description": "Media objects (a thumbnail, a title and a description) listed as rows: a library, a queue.",
+    "radius": {
+      "$description": "Corners of an interactive row's highlight (hover, current).",
+      "$type": "dimension",
+      "$value": "{element.radius}"
+    }
+  }
+}

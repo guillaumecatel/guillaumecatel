@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "steps": {
+    "$description": "Steps indicator and separators.",
+    "indicator-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.xl}"
+    },
+    "separator-thickness": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "indicator-bg-complete": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    },
+    "separator-complete": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    }
+  }
+}

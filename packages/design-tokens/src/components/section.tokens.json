@@ -1,0 +1,11 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "section": {
+    "$description": "Sections of a page: a header above its content.",
+    "fade-size": {
+      "$description": "Width of the faded edges of a content that scrolls (`fade`), when it does not bleed: one that bleeds fades over the gutter it fills.",
+      "$type": "dimension",
+      "$value": "{space.2xl}"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "toggle": {
+    "$description": "Toggle and toggle group items.",
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-x": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.lg}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{color.action.subtle-hover}"
+    },
+    "fg-pressed": {
+      "$type": "color",
+      "$value": "{color.action.fg}"
+    }
+  }
+}

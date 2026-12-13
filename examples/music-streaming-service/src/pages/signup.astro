@@ -1,0 +1,23 @@
+---
+/** Create the demo account: with a form, or with a service. */
+import SignUpView from '#/components/SignUpView.svelte'
+import Account from '#/layouts/Account.astro'
+import { safeRedirect } from '#/lib/auth'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+
+const redirect = safeRedirect(
+  Astro.url.searchParams.get('redirect'),
+  localizeHref('/'),
+)
+---
+
+<Account
+  title={m['examples.music-streaming-app.pages.sign_up.title']()}
+  description={m['examples.music-streaming-app.pages.sign_up.description']()}
+>
+  <SignUpView
+    client:load
+    {redirect}
+  />
+</Account>

@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { TextStyles, TypeScales } from '../../docs/blocks/Typography'
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Text styles (`typography.*`) are composite tokens: family, size, weight, line
+height, letter spacing and, for some, text transform. Components use the
+matching `text-<style>` utility and never raw font sizes: `text-label-md` sets
+the family and the uppercase of the label style too. Font families come from
+the theme; the files and `@font-face` rules come from `@guillaumecatel/fonts`
+(Instrument Sans in `bauhaus`, Geist in `cherry-blossom`, Instrument Sans with
+titles in Instrument Serif in `mondrian`, Geist Mono for code only). Figures that line
+up or change in place use the sans styles with `tabular-nums`.
+
+The scale goes from dense interface text to poster headlines: `display`,
+`display-lg` and `display-xl` are set solid (`line-height.compressed`) and
+tracked tighter as they grow. They are fluid: each grows with the viewport
+from a smaller font size at `breakpoint.sm` to its own at `breakpoint.xl`
+(a `clamp()` keeping a `rem` part, so the browser zoom still enlarges them).
+Their letter spacing is in `em`: it shrinks with them, so a title keeps its
+rhythm on a phone.
+
+Two styles for interface text, not to be swapped:
+
+- `action` is the text of what you click: buttons, tabs, toggles, segments,
+  pagination, menu items, the text next to a checkbox or a switch, and the
+  labels of the fields. Sans, medium weight, sentence case.
+- `label` is for metadata: badges, group titles, table headers. Never the label
+  of a field, which must be read first. Uppercase, small, with open letter
+  spacing, in the label family of the theme (`font-family.label`). `overline` is
+  its lighter sibling for eyebrows, metadata and index numbers.
+
+Each theme sets the size and the weight of its titles (`title.size.*`,
+`title.weight`) and the case of its labels (`label.transform`). The text of the
+interface keeps the same sizes in every theme.
+
+Titles come in three steps:
+
+| Title | Style |
+| --- | --- |
+| Page whose subject is its title (album, article, landing page) | `display-lg` |
+| Page that is a tool (settings, search, a list) | `heading-2xl` |
+| Section of a page (the default of `Section.Title`) | `heading-lg` |
+
+## Text styles
+
+<TextStyles />
+
+## Scales
+
+The primitive scales the text styles are made of.
+
+<TypeScales />

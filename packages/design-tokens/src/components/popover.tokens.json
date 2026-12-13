@@ -1,0 +1,27 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "popover": {
+    "$description": "Floating surfaces: popover, hover card, menu, select and combobox content, date picker, tour.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{surface.radius}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inset.md}"
+    },
+    "list-padding": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Padding around the options of a list."
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{layout-width.sm}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.lg}"
+    }
+  }
+}

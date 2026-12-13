@@ -1,0 +1,50 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "slider": {
+    "$description": "Slider track, range and thumb.",
+    "track-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.3xs}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.2xs}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      }
+    },
+    "thumb-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.indicator.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.indicator.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.indicator.lg}"
+      }
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.accent.track}"
+    },
+    "range": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    },
+    "thumb": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    },
+    "thumb-border": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
+    }
+  }
+}

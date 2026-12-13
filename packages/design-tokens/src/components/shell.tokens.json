@@ -1,0 +1,21 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "shell": {
+    "$description": "Frame of an application: header, sidebars, main area, bottom panel and footer.",
+    "sidebar-width": {
+      "$description": "Width of the sidebar at the start, until the user resizes it.",
+      "$type": "dimension",
+      "$value": "{layout-width.xs}"
+    },
+    "sidebar-end-width": {
+      "$description": "Width of the sidebar at the end, until the user resizes it.",
+      "$type": "dimension",
+      "$value": "{layout-width.xs}"
+    },
+    "panel-height": {
+      "$description": "Height of the bottom panel, until the user resizes it.",
+      "$type": "dimension",
+      "$value": "{space.7xl}"
+    }
+  }
+}

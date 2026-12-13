@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@guillaumecatel/tsconfigs/node",
+  "compilerOptions": {
+    // Plop runs the generators on Node; their tests run on Bun.
+    "types": ["node", "bun"]
+  },
+  "include": ["*.ts"]
+}

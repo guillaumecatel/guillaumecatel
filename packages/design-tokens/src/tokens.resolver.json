@@ -1,0 +1,362 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Design System",
+  "version": "2025.10",
+  "description": "Primitives, semantic and component tokens, themed by four orthogonal modifiers: theme, scheme (mode and contrast), density and motion.",
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/foundation"
+    },
+    {
+      "$ref": "#/sets/semantic"
+    },
+    {
+      "$ref": "#/sets/components"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/modifiers/density"
+    },
+    {
+      "$ref": "#/modifiers/motion"
+    },
+    {
+      "$ref": "#/modifiers/scheme"
+    }
+  ],
+  "sets": {
+    "foundation": {
+      "description": "Primitive tokens: raw scales that never change with a modifier.",
+      "sources": [
+        {
+          "$ref": "foundation/colors.tokens.json"
+        },
+        {
+          "$ref": "foundation/dimensions.tokens.json"
+        },
+        {
+          "$ref": "foundation/typography.tokens.json"
+        },
+        {
+          "$ref": "foundation/layering.tokens.json"
+        }
+      ]
+    },
+    "semantic": {
+      "description": "Semantic tokens shared by every theme: typography roles.",
+      "sources": [
+        {
+          "$ref": "semantic/typography.tokens.json"
+        }
+      ]
+    },
+    "components": {
+      "description": "Component tokens. Each one aliases a semantic token by default and can be overridden to restyle a single component.",
+      "sources": [
+        {
+          "$ref": "components/accordion.tokens.json"
+        },
+        {
+          "$ref": "components/shell.tokens.json"
+        },
+        {
+          "$ref": "components/avatar.tokens.json"
+        },
+        {
+          "$ref": "components/badge.tokens.json"
+        },
+        {
+          "$ref": "components/button.tokens.json"
+        },
+        {
+          "$ref": "components/card.tokens.json"
+        },
+        {
+          "$ref": "components/carousel.tokens.json"
+        },
+        {
+          "$ref": "components/chat.tokens.json"
+        },
+        {
+          "$ref": "components/checkbox.tokens.json"
+        },
+        {
+          "$ref": "components/comment.tokens.json"
+        },
+        {
+          "$ref": "components/date-picker.tokens.json"
+        },
+        {
+          "$ref": "components/dialog.tokens.json"
+        },
+        {
+          "$ref": "components/field.tokens.json"
+        },
+        {
+          "$ref": "components/file-upload.tokens.json"
+        },
+        {
+          "$ref": "components/image-cropper.tokens.json"
+        },
+        {
+          "$ref": "components/item.tokens.json"
+        },
+        {
+          "$ref": "components/input.tokens.json"
+        },
+        {
+          "$ref": "components/list-item.tokens.json"
+        },
+        {
+          "$ref": "components/marquee.tokens.json"
+        },
+        {
+          "$ref": "components/media-card.tokens.json"
+        },
+        {
+          "$ref": "components/media-player.tokens.json"
+        },
+        {
+          "$ref": "components/navigation-menu.tokens.json"
+        },
+        {
+          "$ref": "components/pagination.tokens.json"
+        },
+        {
+          "$ref": "components/popover.tokens.json"
+        },
+        {
+          "$ref": "components/progress.tokens.json"
+        },
+        {
+          "$ref": "components/qr-code.tokens.json"
+        },
+        {
+          "$ref": "components/radio.tokens.json"
+        },
+        {
+          "$ref": "components/rating-group.tokens.json"
+        },
+        {
+          "$ref": "components/section.tokens.json"
+        },
+        {
+          "$ref": "components/segment-group.tokens.json"
+        },
+        {
+          "$ref": "components/separator.tokens.json"
+        },
+        {
+          "$ref": "components/skeleton.tokens.json"
+        },
+        {
+          "$ref": "components/slider.tokens.json"
+        },
+        {
+          "$ref": "components/spinner.tokens.json"
+        },
+        {
+          "$ref": "components/splitter.tokens.json"
+        },
+        {
+          "$ref": "components/steps.tokens.json"
+        },
+        {
+          "$ref": "components/switch.tokens.json"
+        },
+        {
+          "$ref": "components/table.tokens.json"
+        },
+        {
+          "$ref": "components/tabs.tokens.json"
+        },
+        {
+          "$ref": "components/tags-input.tokens.json"
+        },
+        {
+          "$ref": "components/timer.tokens.json"
+        },
+        {
+          "$ref": "components/toast.tokens.json"
+        },
+        {
+          "$ref": "components/toc.tokens.json"
+        },
+        {
+          "$ref": "components/toggle.tokens.json"
+        },
+        {
+          "$ref": "components/tooltip.tokens.json"
+        },
+        {
+          "$ref": "components/tree-view.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "description": "Identity of a project: neutral and accent ramps, ink of the actions and shadows in every scheme, corners, border widths, title scale, font families, spacing, size of the controls in every density, pace and easings.",
+      "default": "bauhaus",
+      "contexts": {
+        "bauhaus": [
+          {
+            "$ref": "themes/bauhaus/identity.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/rhythm.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/motion.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/light/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/light/high.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/light/low.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/dark/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/dark/high.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/dark/low.tokens.json"
+          }
+        ],
+        "cherry-blossom": [
+          {
+            "$ref": "themes/cherry-blossom/identity.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/rhythm.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/motion.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/light/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/light/high.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/light/low.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/dark/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/dark/high.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/dark/low.tokens.json"
+          }
+        ],
+        "mondrian": [
+          {
+            "$ref": "themes/mondrian/identity.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/rhythm.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/motion.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/light/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/light/high.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/light/low.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/dark/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/dark/high.tokens.json"
+          },
+          {
+            "$ref": "themes/mondrian/dark/low.tokens.json"
+          }
+        ]
+      }
+    },
+    "density": {
+      "description": "Size of controls and padding of surfaces: which rhythm of the theme is in use.",
+      "default": "comfortable",
+      "contexts": {
+        "comfortable": [
+          {
+            "$ref": "density/comfortable.tokens.json"
+          }
+        ],
+        "compact": [
+          {
+            "$ref": "density/compact.tokens.json"
+          }
+        ]
+      }
+    },
+    "motion": {
+      "description": "Durations of transitions and animations: the pace of the theme, or none.",
+      "default": "no-preference",
+      "contexts": {
+        "no-preference": [
+          {
+            "$ref": "motion/no-preference.tokens.json"
+          }
+        ],
+        "reduced": [
+          {
+            "$ref": "motion/reduced.tokens.json"
+          }
+        ]
+      }
+    },
+    "scheme": {
+      "description": "Mode and contrast, `<mode>` or `<mode>-<contrast>`: semantic colors, shadows and focus indicator. Both decide every color, so they are one modifier here and two attributes in the CSS (`data-mode`, `data-contrast`).",
+      "default": "light",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "schemes/light/standard.tokens.json"
+          }
+        ],
+        "light-high": [
+          {
+            "$ref": "schemes/light/high.tokens.json"
+          }
+        ],
+        "light-low": [
+          {
+            "$ref": "schemes/light/low.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "schemes/dark/standard.tokens.json"
+          }
+        ],
+        "dark-high": [
+          {
+            "$ref": "schemes/dark/high.tokens.json"
+          }
+        ],
+        "dark-low": [
+          {
+            "$ref": "schemes/dark/low.tokens.json"
+          }
+        ]
+      }
+    }
+  }
+}

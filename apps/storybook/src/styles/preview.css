@@ -1,0 +1,16 @@
+@import "@guillaumecatel/fonts/css/instrument-sans";
+@import "@guillaumecatel/fonts/css/geist";
+@import "@guillaumecatel/fonts/css/instrument-serif-static";
+@import "@guillaumecatel/fonts/css/geist-mono";
+@import "@guillaumecatel/design-tokens/tailwind.css";
+
+@source "../../node_modules/@guillaumecatel/svelte";
+
+/*
+ * "All modes side by side" on a docs page: the Foundations blocks lay out one
+ * column per scheme, so let the page use the full width. `.sbdocs-content` is
+ * Storybook's internal docs container: check it when upgrading Storybook.
+ */
+html[data-docs-layout="schemes"] .sbdocs-content {
+  max-width: none;
+}

@@ -1,0 +1,50 @@
+---
+/**
+ * The tracks the member liked, the most recent first, loaded from the ids
+ * of their cookie (see `#/lib/liked`).
+ */
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import LikedView from '#/components/LikedView.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { getTracks } from '#/lib/catalog/server'
+import { readLiked } from '#/lib/liked'
+import { m } from '#/messages/messages'
+
+const liked = readLiked(Astro.cookies)
+const tracks = await getTracks(liked)
+---
+
+<Document
+  title={m['examples.music-streaming-app.pages.liked.title']()}
+  description={m['examples.music-streaming-app.pages.liked.description']()}
+  noindex
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="xl">
+          <Heading.Root
+            level={1}
+            size="display-lg"
+          >
+            {m['examples.music-streaming-app.liked.title']()}
+          </Heading.Root>
+
+          <LikedView
+            client:load
+            {tracks}
+            {liked}
+          />
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

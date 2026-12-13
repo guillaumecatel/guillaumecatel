@@ -1,0 +1,48 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "tags-input": {
+    "$description": "Tags of the tags input.",
+    "tag-height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$description": "Height of a tag in a small tags input."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$description": "Height of a tag in a medium tags input."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        },
+        "$description": "Height of a tag in a large tags input."
+      }
+    },
+    "tag-radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "tag-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "tag-bg": {
+      "$type": "color",
+      "$value": "{color.neutral.subtle}"
+    },
+    "tag-bg-highlighted": {
+      "$type": "color",
+      "$value": "{color.action.subtle-hover}"
+    }
+  }
+}

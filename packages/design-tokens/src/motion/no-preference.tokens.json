@@ -1,0 +1,19 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "duration": {
+    "$type": "duration",
+    "$description": "Durations of transitions and animations. Set to 0 when the user prefers reduced motion.",
+    "instant": {
+      "$value": "{motion.instant}"
+    },
+    "fast": {
+      "$value": "{motion.fast}"
+    },
+    "normal": {
+      "$value": "{motion.normal}"
+    },
+    "slow": {
+      "$value": "{motion.slow}"
+    }
+  }
+}

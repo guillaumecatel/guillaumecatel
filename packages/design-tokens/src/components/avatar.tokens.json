@@ -1,0 +1,40 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "avatar": {
+    "$description": "Avatar.",
+    "size": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.avatar.xs}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.avatar.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.avatar.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.avatar.lg}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.avatar.xl}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.neutral.subtle-hover}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.neutral.fg}"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@guillaumecatel/storybook",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "storybook build",
+    "clean": "shx rm -rf {node_modules,.turbo,storybook-static,coverage}",
+    "dev": "storybook dev -p 6006",
+    "i18n": "paraglide-js compile --project ../../project.inlang --outdir ./src/translations --strategy globalVariable baseLocale --silent",
+    "test": "bun run test:coverage && bun run test:variants",
+    "test:coverage": "vitest run --coverage --project=storybook",
+    "test:variants": "vitest run --project='storybook:*'",
+    "test:visual": "vitest run --project='visual*'",
+    "test:visual:docker": "sh scripts/test-visual-docker.sh",
+    "typecheck": "bun run i18n && svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "@guillaumecatel/fonts": "workspace:*",
+    "@guillaumecatel/svelte": "workspace:*"
+  },
+  "devDependencies": {
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@inlang/paraglide-js": "3.5.0",
+    "@lucide/svelte": "1.87.0",
+    "@storybook/addon-a11y": "11.0.5",
+    "@storybook/addon-docs": "11.0.5",
+    "@storybook/addon-vitest": "11.0.5",
+    "@storybook/svelte-vite": "11.0.5",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "playwright": "1.65.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remark-gfm": "4.0.1",
+    "storybook": "11.0.5",
+    "svelte": "5.60.0",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

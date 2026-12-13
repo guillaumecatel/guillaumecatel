@@ -1,0 +1,38 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "spinner": {
+    "$description": "Loading spinner.",
+    "size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.icon.xl}"
+      }
+    },
+    "thickness": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{border-width.md}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{border-width.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$description": "Stroke of the large spinner."
+      }
+    }
+  }
+}

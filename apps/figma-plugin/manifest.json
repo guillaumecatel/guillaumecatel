@@ -1,0 +1,14 @@
+{
+  "name": "guillaumecatel",
+  "id": "first-commit-design-system",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Sync tokens", "command": "tokens" },
+    { "name": "Generate components", "command": "components" },
+    { "name": "Regenerate components", "command": "regenerate" }
+  ]
+}

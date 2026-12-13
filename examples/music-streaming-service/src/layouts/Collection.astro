@@ -1,0 +1,99 @@
+---
+/**
+ * Page of an album or a playlist: its header (cover, title, details and
+ * actions), what it is about, cut to a few lines until opened, then its
+ * tracks, one row each.
+ */
+import * as PageHeader from '@guillaumecatel/svelte/components/page-header'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import CollectionAbout from '#/components/CollectionAbout.svelte'
+import CollectionActions from '#/components/CollectionActions.svelte'
+import Picture from '#/components/Picture.svelte'
+import TrackList from '#/components/TrackList.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { type Collection, minutes } from '#/lib/catalog/types'
+import { COVER_SIZES } from '#/lib/images'
+import { readLibrary, sameRef } from '#/lib/library'
+import { readLiked } from '#/lib/liked'
+import { m } from '#/messages/messages'
+
+interface Props {
+  collection: Collection
+}
+
+const { collection } = Astro.props
+const { type } = collection
+const saved = readLibrary(Astro.cookies).some((ref) => sameRef(ref, collection))
+const liked = readLiked(Astro.cookies)
+---
+
+<Document
+  title={collection.title}
+  description={collection.description[0] ??
+    m[`examples.music-streaming-app.pages.${type}.description`]()}
+  ogImage={collection.cover}
+  ogType={type === 'album' ? 'music.album' : 'music.playlist'}
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="2xl">
+          <PageHeader.Root>
+            <PageHeader.Media>
+              <Picture
+                src={collection.cover}
+                sizes={COVER_SIZES}
+                priority
+                alt=""
+                ratio="square"
+                shape="rounded"
+                bordered
+              />
+            </PageHeader.Media>
+            <PageHeader.Content>
+              <PageHeader.Eyebrow>
+                {m[`examples.music-streaming-app.pages.${type}.title`]()}
+              </PageHeader.Eyebrow>
+              <PageHeader.Title>{collection.title}</PageHeader.Title>
+              <PageHeader.Meta>
+                {m['examples.music-streaming-app.collection.meta']({
+                  artist: collection.artist,
+                  year: collection.year,
+                  count: collection.trackCount,
+                  minutes: minutes(collection.duration),
+                })}
+              </PageHeader.Meta>
+              <PageHeader.Actions>
+                <CollectionActions
+                  client:load
+                  {collection}
+                  {saved}
+                />
+              </PageHeader.Actions>
+            </PageHeader.Content>
+          </PageHeader.Root>
+
+          <CollectionAbout
+            client:visible
+            {collection}
+          />
+
+          <TrackList
+            client:visible
+            tracks={collection.tracks}
+            source={`${type}/${collection.id}`}
+            showAlbum={type === 'playlist'}
+            {liked}
+          />
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

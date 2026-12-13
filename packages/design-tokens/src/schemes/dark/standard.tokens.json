@@ -1,0 +1,603 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "{palette.ground.dark.canvas}",
+        "$description": "Background of the page."
+      },
+      "frame": {
+        "$value": "{palette.ground.dark.frame}",
+        "$description": "Background of an application's frame (its sidebars), around the page."
+      },
+      "bar": {
+        "$value": "{palette.ground.dark.bar}",
+        "$description": "Background of the bar at the bottom of an application: a player, tabs."
+      },
+      "subtle": {
+        "$value": "{palette.ground.dark.subtle}",
+        "$description": "Background of secondary page areas."
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{palette.ground.dark.surface}",
+        "$description": "Background of cards and contained areas."
+      },
+      "raised": {
+        "$value": "{palette.ground.dark.raised}",
+        "$description": "Background of floating elements: popovers, menus, toasts."
+      },
+      "sunken": {
+        "$value": "{palette.ground.dark.sunken}",
+        "$description": "Background of recessed areas: wells, tracks, code blocks."
+      },
+      "overlay": {
+        "$value": "{palette.ground.dark.raised}",
+        "$description": "Background of modal surfaces: dialogs and drawers."
+      }
+    },
+    "fg": {
+      "default": {
+        "$value": "{palette.ground.dark.fg}",
+        "$description": "Primary text."
+      },
+      "heading": {
+        "$value": "{palette.ground.dark.heading}",
+        "$description": "Titles."
+      },
+      "icon": {
+        "$value": "{palette.ground.dark.icon}",
+        "$description": "Icons of discreet buttons, without a label."
+      },
+      "muted": {
+        "$value": "{palette.neutral.300}",
+        "$description": "Secondary text: descriptions, helper text."
+      },
+      "subtle": {
+        "$value": "{palette.neutral.400}",
+        "$description": "Tertiary text: placeholders, metadata. Still meets 4.5:1."
+      },
+      "disabled": {
+        "$value": "{palette.neutral.600}",
+        "$description": "Text of disabled elements (exempt from contrast requirements)."
+      },
+      "inverse": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Text on inverted surfaces."
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{palette.ground.dark.border}",
+        "$description": "Decorative borders and dividers."
+      },
+      "strong": {
+        "$value": "{palette.neutral.400}",
+        "$description": "Borders that identify a component (3:1 against adjacent colors)."
+      }
+    },
+    "control": {
+      "bg": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Background of form controls."
+      },
+      "bg-hover": {
+        "$value": "{palette.neutral.900}"
+      },
+      "bg-disabled": {
+        "$value": "{palette.neutral.800}"
+      },
+      "border": {
+        "$value": "{palette.ground.dark.control-border}",
+        "$description": "Border of form controls (3:1 against the background)."
+      },
+      "border-hover": {
+        "$value": "{palette.neutral.400}"
+      },
+      "placeholder": {
+        "$value": "{palette.neutral.400}",
+        "$description": "Placeholder text (4.5:1 against the control background)."
+      },
+      "subtle-bg": {
+        "$value": "{palette.neutral.800}",
+        "$description": "Background of a subtle field: no visible border, a tinted fill (a search field in a header)."
+      },
+      "subtle-bg-hover": {
+        "$value": "{palette.neutral.700}"
+      },
+      "subtle-border": {
+        "$value": "{palette.neutral.800}",
+        "$description": "Border of a subtle field: the fill itself, except in high contrast, where the field keeps a visible edge."
+      },
+      "track": {
+        "$value": "{palette.neutral.700}",
+        "$description": "Unfilled track of sliders, progress bars and switches."
+      }
+    },
+    "action": {
+      "$description": "What people click: buttons, navigation, selected rows. The theme sets its ink (`palette.action`).",
+      "solid": {
+        "$value": "{palette.action.dark.solid}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.action.dark.solid-hover}"
+      },
+      "solid-active": {
+        "$value": "{palette.action.dark.solid-active}"
+      },
+      "on-solid": {
+        "$value": "{palette.action.dark.on-solid}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.action.dark.subtle}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.action.dark.subtle-hover}"
+      },
+      "fg": {
+        "$value": "{palette.action.dark.fg}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.action.dark.border}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "accent": {
+      "$description": "Touches of color: checked, selected, in progress, unread. Never the background of an action.",
+      "solid": {
+        "$value": "{palette.accent.dark.solid}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.accent.dark.solid-hover}"
+      },
+      "solid-active": {
+        "$value": "{palette.accent.dark.solid-active}"
+      },
+      "on-solid": {
+        "$value": "{palette.accent.dark.on-solid}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.accent.dark.subtle}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.accent.dark.subtle-hover}"
+      },
+      "fg": {
+        "$value": "{palette.accent.dark.fg}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.accent.dark.border}",
+        "$description": "Border of outlined elements in this tone."
+      },
+      "edge": {
+        "$value": "{palette.accent.dark.edge}",
+        "$description": "Outline of a solid accent shape without text (checkbox, switch, slider thumb): 3:1 against the background, whatever the accent."
+      },
+      "track": {
+        "$value": "{palette.accent.dark.track}",
+        "$description": "Unfilled part beside an accent fill (progress, slider): 3:1 against it."
+      },
+      "track-loaded": {
+        "$value": "{palette.accent.dark.track-loaded}",
+        "$description": "Part of the track already loaded (media)."
+      }
+    },
+    "neutral": {
+      "$description": "Neutral tone: secondary actions and default emphasis.",
+      "solid": {
+        "$value": "{palette.neutral.100}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.neutral.200}"
+      },
+      "solid-active": {
+        "$value": "{palette.neutral.300}"
+      },
+      "on-solid": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.neutral.800}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.neutral.700}"
+      },
+      "fg": {
+        "$value": "{palette.neutral.200}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.neutral.500}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "danger": {
+      "$description": "Destructive actions and error feedback.",
+      "solid": {
+        "$value": "{palette.red.600}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.red.700}"
+      },
+      "solid-active": {
+        "$value": "{palette.red.800}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.red.950}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.red.900}"
+      },
+      "fg": {
+        "$value": "{palette.red.300}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.red.500}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "warning": {
+      "$description": "Warning feedback.",
+      "solid": {
+        "$value": "{palette.amber.400}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.amber.300}"
+      },
+      "solid-active": {
+        "$value": "{palette.amber.200}"
+      },
+      "on-solid": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.amber.950}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.amber.900}"
+      },
+      "fg": {
+        "$value": "{palette.amber.300}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.amber.500}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "success": {
+      "$description": "Success feedback.",
+      "solid": {
+        "$value": "{palette.green.600}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.green.700}"
+      },
+      "solid-active": {
+        "$value": "{palette.green.800}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.green.950}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.green.900}"
+      },
+      "fg": {
+        "$value": "{palette.green.300}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.green.500}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "info": {
+      "$description": "Informative feedback.",
+      "solid": {
+        "$value": "{palette.blue.600}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.blue.700}"
+      },
+      "solid-active": {
+        "$value": "{palette.blue.800}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.blue.950}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.blue.900}"
+      },
+      "fg": {
+        "$value": "{palette.blue.300}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.blue.500}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "focus-ring": {
+      "$value": "{palette.accent.dark.focus}",
+      "$description": "Focus indicator (3:1 against the background)."
+    },
+    "backdrop": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0, 0, 0],
+        "alpha": 0.7
+      },
+      "$description": "Backdrop behind modal surfaces."
+    },
+    "media": {
+      "$description": "Behind and over pictures and videos, the same in every scheme: the letterbox, the scrim under controls laid over a video, and the text and icons on them.",
+      "bg": {
+        "$value": "{palette.black}"
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.75
+        }
+      },
+      "fg": {
+        "$value": "{palette.white}"
+      },
+      "fg-muted": {
+        "$value": "{palette.neutral.300}"
+      },
+      "track": {
+        "$description": "Unfilled part of a bar over a video.",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.35
+        }
+      },
+      "hover": {
+        "$description": "Hovered control over a video.",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.16
+        }
+      }
+    }
+  },
+  "focus-ring": {
+    "width": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "Width of the focus indicator."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation shadows.",
+    "xs": {
+      "$value": {
+        "color": "{palette.shadow.dark.ambient}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "sm": {
+      "$value": [
+        {
+          "color": "{palette.shadow.dark.key}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{palette.shadow.dark.ambient}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "md": {
+      "$value": [
+        {
+          "color": "{palette.shadow.dark.key}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{palette.shadow.dark.ambient}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -2,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "lg": {
+      "$value": [
+        {
+          "color": "{palette.shadow.dark.key}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 10,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 15,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -3,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{palette.shadow.dark.ambient}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "xl": {
+      "$value": [
+        {
+          "color": "{palette.shadow.dark.key}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 20,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 25,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -5,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{palette.shadow.dark.ambient}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 10,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -6,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  }
+}

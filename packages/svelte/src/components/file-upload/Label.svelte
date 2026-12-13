@@ -1,0 +1,26 @@
+<script lang="ts">
+  import { FileUpload } from '@ark-ui/svelte/file-upload'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { useFileUploadVariants } from './context'
+
+  interface Props extends FileUpload.LabelProps {}
+
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
+
+  const tw = useFileUploadVariants()
+</script>
+
+<FileUpload.Label
+  data-component="FileUpload.Label"
+  bind:ref
+  class={cx(tw.slots.label(), className)}
+  {...props}
+>
+  {@render children?.()}
+</FileUpload.Label>

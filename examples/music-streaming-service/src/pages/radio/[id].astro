@@ -1,0 +1,100 @@
+---
+/**
+ * A radio: a mix of a genre, an era or a mood. Its tracks are drawn anew
+ * at each visit, and it plays on: the player draws more as it plays (see
+ * `#/lib/player/radio`).
+ */
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as PageHeader from '@guillaumecatel/svelte/components/page-header'
+import * as Section from '@guillaumecatel/svelte/components/section'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+import Picture from '#/components/Picture.svelte'
+import PlayAllButton from '#/components/PlayAllButton.svelte'
+import TrackList from '#/components/TrackList.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { getRadio } from '#/lib/catalog/server'
+import { COVER_SIZES } from '#/lib/images'
+import { readLiked } from '#/lib/liked'
+import { m } from '#/messages/messages'
+
+const radio = await getRadio(Astro.params.id ?? '')
+if (!radio) return new Response(null, { status: 404 })
+
+// Drawn anew at each visit: not kept by the browser.
+Astro.response.headers.set('cache-control', 'no-store')
+
+const source = `radio/${radio.id}`
+---
+
+<Document
+  title={radio.title}
+  description={m['examples.music-streaming-app.pages.radio.description']()}
+  ogImage={radio.picture}
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="2xl">
+          <PageHeader.Root>
+            <PageHeader.Media>
+              <Picture
+                src={radio.picture}
+                sizes={COVER_SIZES}
+                priority
+                alt=""
+                ratio="square"
+                shape="rounded"
+                bordered
+              />
+            </PageHeader.Media>
+            <PageHeader.Content>
+              <PageHeader.Eyebrow>
+                {m['examples.music-streaming-app.pages.radio.title']()}
+              </PageHeader.Eyebrow>
+              <PageHeader.Title>{radio.title}</PageHeader.Title>
+              <PageHeader.Meta
+                >{m[
+                  'examples.music-streaming-app.radio.meta'
+                ]()}</PageHeader.Meta
+              >
+              <PageHeader.Actions>
+                <PlayAllButton
+                  client:load
+                  tracks={radio.tracks}
+                  {source}
+                />
+              </PageHeader.Actions>
+            </PageHeader.Content>
+          </PageHeader.Root>
+
+          <Section.Root>
+            <Section.Header>
+              <Section.Title as="div">
+                <Heading.Root size="lg"
+                  >{m[
+                    'examples.music-streaming-app.radio.up_next'
+                  ]()}</Heading.Root
+                >
+              </Section.Title>
+            </Section.Header>
+            <Section.Content>
+              <TrackList
+                client:visible
+                tracks={radio.tracks}
+                {source}
+                showAlbum
+                liked={readLiked(Astro.cookies)}
+              />
+            </Section.Content>
+          </Section.Root>
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

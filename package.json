@@ -1,0 +1,53 @@
+{
+  "name": "guillaumecatel",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "examples/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "biome": "biome",
+    "build": "turbo run build",
+    "changeset": "changeset",
+    "check:i18n": "inlang check --project ./project.inlang",
+    "clean": "turbo run clean && shx rm -rf {node_modules,.turbo}",
+    "dev": "turbo run dev",
+    "format": "biome format . && syncpack format --check",
+    "format:fix": "biome format --write . && syncpack format",
+    "gen": "turbo gen && bun i",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint . --write",
+    "nuke": "shx rm -f bun.lock && bun run clean",
+    "preinstall": "npx only-allow bun",
+    "syncpack": "syncpack",
+    "test": "turbo run test && bun run test:root",
+    "test:root": "bun test ./turbo/generators ./scripts",
+    "test:unit": "turbo run test --filter=!@guillaumecatel/storybook && bun run test:root",
+    "typecheck": "turbo run typecheck && bun run typecheck:root",
+    "typecheck:root": "tsc -p tsconfig.json && tsc -p turbo/generators/tsconfig.json",
+    "version-packages": "changeset version && bun install"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@changesets/cli": "3.1.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@inlang/cli": "3.9.0",
+    "@turbo/gen": "2.11.13",
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.11",
+    "lefthook": "2.2.4",
+    "shx": "0.4.0",
+    "syncpack": "15.3.5",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2"
+  },
+  "patchedDependencies": {
+    "@storybook/svelte@11.0.5": "patches/@storybook%2Fsvelte@11.0.5.patch"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "input": {
+    "$description": "Text-entry and select-like controls: input, textarea, select trigger, combobox, number, password, date, tags and pin inputs.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    },
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-x": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.lg}"
+      }
+    },
+    "gap": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.gap.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.gap.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.gap.lg}"
+      }
+    },
+    "textarea-min-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "rem"
+      },
+      "$description": "Minimum height of a textarea (about three lines)."
+    },
+    "multiline-radius": {
+      "$type": "dimension",
+      "$value": "{element.radius}",
+      "$description": "Multi-line boxes (textarea, listbox): a pill shape does not fit several lines."
+    },
+    "subtle": {
+      "$description": "The `subtle` variant: a tinted field without a visible border.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.control.subtle-bg}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.control.subtle-bg-hover}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.control.subtle-border}"
+      }
+    }
+  }
+}

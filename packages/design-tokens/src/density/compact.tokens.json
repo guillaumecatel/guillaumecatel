@@ -1,0 +1,85 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "control": {
+    "$type": "dimension",
+    "height": {
+      "$description": "Height of buttons, inputs, selects and other single-line controls.",
+      "sm": {
+        "$value": "{rhythm.compact.height.sm}"
+      },
+      "md": {
+        "$value": "{rhythm.compact.height.md}"
+      },
+      "lg": {
+        "$value": "{rhythm.compact.height.lg}"
+      }
+    },
+    "padding-x": {
+      "$description": "Inline padding of single-line controls.",
+      "sm": {
+        "$value": "{rhythm.compact.padding-x.sm}"
+      },
+      "md": {
+        "$value": "{rhythm.compact.padding-x.md}"
+      },
+      "lg": {
+        "$value": "{rhythm.compact.padding-x.lg}"
+      }
+    },
+    "gap": {
+      "$description": "Gap between the content of a control (icon, text, indicator).",
+      "sm": {
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      }
+    },
+    "indicator": {
+      "$description": "Size of checkbox, radio and switch thumb indicators.",
+      "sm": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "inset": {
+    "$type": "dimension",
+    "$description": "Padding of surfaces: cards, dialogs, popovers, menus.",
+    "sm": {
+      "$value": "{rhythm.compact.inset.sm}"
+    },
+    "md": {
+      "$value": "{rhythm.compact.inset.md}"
+    },
+    "lg": {
+      "$value": "{rhythm.compact.inset.lg}"
+    }
+  }
+}

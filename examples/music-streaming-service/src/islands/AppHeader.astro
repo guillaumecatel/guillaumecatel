@@ -1,0 +1,55 @@
+---
+import * as Skeleton from '@guillaumecatel/svelte/components/skeleton'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import AppHeader from '#/components/AppHeader.svelte'
+import AppHeaderAccount from '#/islands/AppHeaderAccount.astro'
+
+interface Props {
+  isHome?: boolean
+}
+
+const { isHome }: Props = Astro.props
+---
+
+<AppHeader
+  isHome={isHome}
+  client:load
+>
+  {/*
+    Persisted across pages around the server island, not inside it: a new page
+    only holds the fallback, so Astro would find nothing to match inside, and
+    the skeletons would show again while the island reloads.
+  */}
+  <div
+    slot="account"
+    transition:persist="header-account"
+  >
+    <AppHeaderAccount server:defer>
+      {/*
+        In a plain element, not a `Fragment`: Astro's server island script
+        stops removing the fallback at its first HTML comment, and Svelte
+        components end with one (a hydration marker), so they would stay.
+      */}
+      <div slot="fallback">
+        <Skeleton.Root label="Loading your account">
+          <Stack.Root
+            direction="row"
+            gap="md"
+            align="center"
+          >
+            {/* The notifications button and the avatar. */}
+            <Skeleton.Block
+              size="control-md"
+              shape="circle"
+            />
+            <Skeleton.Block
+              size="sm"
+              shape="circle"
+            />
+          </Stack.Root>
+        </Skeleton.Root>
+      </div>
+    </AppHeaderAccount>
+  </div>
+</AppHeader>

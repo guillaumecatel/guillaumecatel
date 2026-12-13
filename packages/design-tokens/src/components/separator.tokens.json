@@ -1,0 +1,14 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "separator": {
+    "$description": "Separator line.",
+    "thickness": {
+      "$type": "dimension",
+      "$value": "{surface.border-width}"
+    },
+    "color": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    }
+  }
+}

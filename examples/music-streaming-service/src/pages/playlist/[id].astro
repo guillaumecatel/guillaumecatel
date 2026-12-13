@@ -1,0 +1,10 @@
+---
+import Collection from '#/layouts/Collection.astro'
+
+import { getCollection } from '#/lib/catalog/server'
+
+const collection = await getCollection('playlist', Astro.params.id ?? '')
+if (!collection) return new Response(null, { status: 404 })
+---
+
+<Collection {collection} />

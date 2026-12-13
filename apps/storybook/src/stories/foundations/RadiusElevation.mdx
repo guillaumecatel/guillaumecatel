@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { RadiusElevationTokens } from '../../docs/blocks/RadiusElevation'
+
+<Meta title="Foundations/Radius & elevation" />
+
+# Radius & elevation
+
+Corners follow the role of an element: **control** (buttons, one-line fields),
+**surface** (cards, dialogs, menus), **element** (rows, covers, multi-line
+fields, and `element-sm` for checkboxes and tooltips) or **full** (avatars, dots,
+switches). Each theme sets the value of the roles, so it can square its buttons
+and keep its avatars round.
+
+Shadows take their tint and strength from the theme and the mode: `mondrian` has
+none. Components use shadows and z-index layers through component tokens
+(`--ds-popover-shadow`, `--ds-control-radius`…).
+
+<RadiusElevationTokens />

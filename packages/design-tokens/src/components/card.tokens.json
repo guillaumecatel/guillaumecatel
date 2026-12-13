@@ -1,0 +1,32 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "card": {
+    "$description": "Cards and contained surfaces.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{surface.radius}"
+    },
+    "padding": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{inset.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{inset.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{inset.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.sm}"
+    }
+  }
+}

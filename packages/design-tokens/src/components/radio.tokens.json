@@ -1,0 +1,36 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "radio": {
+    "$description": "Radio group items.",
+    "size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.indicator.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.indicator.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.indicator.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "bg-checked": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    },
+    "dot-checked": {
+      "$type": "color",
+      "$value": "{color.accent.on-solid}"
+    },
+    "border-checked": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
+    }
+  }
+}

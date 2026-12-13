@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "tree-view": {
+    "$description": "Tree view items.",
+    "indent": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{control.height.sm}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{element.radius}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    }
+  }
+}

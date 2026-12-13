@@ -1,0 +1,40 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "dialog": {
+    "$description": "Modal surfaces: dialog, drawer, floating panel.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{surface.radius}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inset.lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "width": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{layout-width.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{layout-width.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{layout-width.xl}"
+      }
+    },
+    "drawer-width": {
+      "$type": "dimension",
+      "$value": "{layout-width.sm}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.xl}"
+    }
+  }
+}

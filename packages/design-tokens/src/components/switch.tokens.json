@@ -1,0 +1,49 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "switch": {
+    "$description": "Switch control. The track width derives from the thumb size.",
+    "thumb-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.indicator.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.indicator.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.indicator.lg}"
+      }
+    },
+    "track-padding": {
+      "$type": "dimension",
+      "$value": "{space.3xs}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "track-bg": {
+      "$type": "color",
+      "$value": "{color.control.border}",
+      "$description": "Unchecked track: 3:1 against the background."
+    },
+    "track-bg-checked": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    },
+    "thumb": {
+      "$type": "color",
+      "$value": "{color.control.bg}"
+    },
+    "thumb-checked": {
+      "$type": "color",
+      "$value": "{color.accent.on-solid}"
+    },
+    "track-border-checked": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
+    }
+  }
+}

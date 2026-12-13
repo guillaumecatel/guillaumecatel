@@ -1,0 +1,54 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "segment-group": {
+    "$description": "Segmented control.",
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-x": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.lg}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.3xs}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.sunken}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.surface.raised}"
+    },
+    "indicator-border": {
+      "$type": "color",
+      "$value": "{color.control.subtle-border}"
+    }
+  }
+}

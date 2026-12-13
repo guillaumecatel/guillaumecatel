@@ -1,0 +1,46 @@
+---
+/**
+ * The settings of the member: the theme and the other modifiers of the
+ * design system, and the language. The server reads them from the cookie
+ * (see `#/lib/preferences`), so the page renders in them.
+ */
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import SettingsView from '#/components/SettingsView.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { readPreferences } from '#/lib/preferences'
+import { m } from '#/messages/messages'
+---
+
+<Document
+  title={m['examples.music-streaming-app.pages.settings.title']()}
+  description={m['examples.music-streaming-app.pages.settings.description']()}
+  noindex
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="xl">
+          <Heading.Root
+            level={1}
+            size="2xl"
+          >
+            {m['examples.music-streaming-app.pages.settings.title']()}
+          </Heading.Root>
+
+          <SettingsView
+            client:load
+            initial={readPreferences(Astro.cookies)}
+          />
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

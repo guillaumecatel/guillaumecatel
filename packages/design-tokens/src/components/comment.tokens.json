@@ -1,0 +1,47 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "comment": {
+    "$description": "Comment threads: comments and their nested replies.",
+    "gap": {
+      "$description": "Between the avatar and the content of a comment.",
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "content-gap": {
+      "$description": "Between the header, the body and the actions of a comment.",
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "thread-gap": {
+      "$description": "Between the comments of a thread or of a list of replies.",
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "indent": {
+      "$description": "Inset of the replies from the line of their thread.",
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "line": {
+      "color": {
+        "$description": "Line that ties the replies to their comment.",
+        "$type": "color",
+        "$value": "{color.border.default}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.md}"
+      }
+    },
+    "highlight": {
+      "$description": "Background of a highlighted comment (the target of a link, a new reply).",
+      "$type": "color",
+      "$value": "{color.accent.subtle}"
+    },
+    "radius": {
+      "$description": "Corners of a highlighted comment.",
+      "$type": "dimension",
+      "$value": "{element.radius}"
+    }
+  }
+}

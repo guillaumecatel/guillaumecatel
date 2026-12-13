@@ -1,0 +1,48 @@
+# Versions are pinned (exact npm versions, actions by commit SHA): Dependabot
+# proposes the updates, grouped to keep the pull requests few.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # The workflows, then the actions they share.
+    directories: ["/", "/.github/actions/*"]
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    open-pull-requests-limit: 5
+    groups:
+      storybook:
+        patterns: ["storybook", "@storybook/*"]
+      # A Playwright update also needs the image and PLAYWRIGHT_IMAGE_VERSION of
+      # the `visual` job of ci.yml (its first step fails until they match),
+      # then new baselines: `bun run test:visual:docker -u` in apps/storybook.
+      vitest:
+        patterns: ["vitest", "@vitest/*", "playwright", "@playwright/test"]
+      svelte:
+        patterns: ["svelte", "svelte-check", "@sveltejs/*", "@ark-ui/*"]
+      terrazzo:
+        patterns: ["@terrazzo/*"]
+      tooling:
+        patterns:
+          [
+            "@biomejs/*",
+            "turbo",
+            "@turbo/*",
+            "syncpack",
+            "lefthook",
+            "@commitlint/*",
+            "@changesets/*",
+          ]
+      minor-and-patch:
+        update-types: ["minor", "patch"]

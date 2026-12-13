@@ -1,0 +1,43 @@
+{
+  "name": "@guillaumecatel/fonts",
+  "version": "0.0.0",
+  "description": "Font files (woff2, ttf), @font-face stylesheets for the variable and static faces, and a typed manifest of the font families.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/fonts#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
+    "directory": "packages/fonts"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "files"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./css": "./dist/css/all.css",
+    "./css/*": "./dist/css/*.css",
+    "./files/*": "./files/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && bun scripts/build.ts",
+    "clean": "shx rm -rf {node_modules,dist,.turbo,coverage}",
+    "postinstall": "bun run build",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@types/bun": "1.4.5",
+    "typescript": "6.0.3"
+  }
+}

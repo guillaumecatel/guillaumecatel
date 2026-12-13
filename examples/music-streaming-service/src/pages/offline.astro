@@ -1,0 +1,117 @@
+---
+import * as Button from '@guillaumecatel/svelte/components/button'
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as Link from '@guillaumecatel/svelte/components/link'
+import * as Text from '@guillaumecatel/svelte/components/text'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Inline from '@guillaumecatel/svelte/layout/inline'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import Document from '#/layouts/Document.astro'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+---
+
+<Document
+  title={m['examples.music-streaming-app.offline.title']()}
+  description={m['examples.music-streaming-app.offline.hint']()}
+  noindex
+>
+  <Container.Root width="2xl">
+    <Box.Root
+      as="main"
+      paddingY="4xl"
+    >
+      <Stack.Root
+        gap="lg"
+        align="start"
+      >
+        <Heading.Root
+          level={1}
+          size="2xl"
+        >
+          {m['examples.music-streaming-app.offline.title']()}
+        </Heading.Root>
+        <Text.Root
+          >{m['examples.music-streaming-app.offline.hint']()}</Text.Root
+        >
+        <Stack.Root gap="sm">
+          <Heading.Root
+            level={2}
+            size="md"
+          >
+            {m['examples.music-streaming-app.offline.recent']()}
+          </Heading.Root>
+          <Text.Root
+            data-offline-status
+            data-empty={m['examples.music-streaming-app.offline.empty']()}
+            data-error={m['examples.music-streaming-app.offline.unavailable']()}
+            aria-live="polite"
+          >
+            {m['examples.music-streaming-app.offline.loading']()}
+          </Text.Root>
+          <Stack.Root
+            data-offline-pages
+            gap="sm"
+          >
+            <Link.Root
+              href="/"
+              data-offline-template
+              hidden
+            />
+          </Stack.Root>
+        </Stack.Root>
+        <Inline.Root gap="sm">
+          <Button.Root
+            href=""
+            data-astro-reload
+          >
+            {m['examples.music-streaming-app.error.retry']()}
+          </Button.Root>
+          <Button.Root
+            href={localizeHref('/')}
+            variant="outline"
+            tone="neutral"
+          >
+            {m['examples.music-streaming-app.offline.home']()}
+          </Button.Root>
+        </Inline.Root>
+      </Stack.Root>
+    </Box.Root>
+  </Container.Root>
+  <script is:inline>
+    {
+      const list = document.querySelector('[data-offline-pages]')
+      const template = list?.querySelector('[data-offline-template]')
+      const status = document.querySelector('[data-offline-status]')
+      if (list && template && status) {
+        caches
+          .open('tonal-public-pages-v1')
+          .then(async (cache) => {
+            const requests = (await cache.keys()).reverse()
+            for (const request of requests) {
+              const response = await cache.match(request)
+              if (!response) continue
+              const html = await response.text()
+              const title = new DOMParser().parseFromString(
+                html,
+                'text/html',
+              ).title
+              const link = template.cloneNode(true)
+              link.href = request.url
+              link.textContent = title
+              link.hidden = false
+              list.append(link)
+            }
+            status.textContent =
+              list.children.length > 1 ? '' : status.dataset.empty
+          })
+          .catch((error) => {
+            console.error('Could not read offline pages:', error)
+            status.textContent = status.dataset.error
+          })
+      }
+    }
+  </script>
+</Document>

@@ -1,0 +1,17 @@
+# The images build from the repository (`docker build -f <app>/Dockerfile .`).
+**/node_modules
+**/dist
+**/coverage
+**/storybook-static
+**/.turbo
+**/.astro
+**/.vitest
+**/test-results
+**/__screenshots__
+**/.env*
+**/*.log
+**/.DS_Store
+.git
+.claude
+.agents
+inspirations

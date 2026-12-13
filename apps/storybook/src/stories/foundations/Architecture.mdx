@@ -1,0 +1,106 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Foundations/Architecture" />
+
+# Design token architecture
+
+Every visual decision of the components comes from a design token. Changing a
+token restyles every component that uses it, in every theme and mode; components never
+hard-code a color, a size or a duration.
+
+The tokens live in `packages/design-tokens/src` as [DTCG](https://www.designtokens.org/)
+JSON, and [Terrazzo](https://terrazzo.app) builds them into CSS variables
+(`--ds-*`), a Tailwind theme and a typed JavaScript resolver.
+
+## Three layers
+
+| Layer | Folder | Example | Who uses it |
+| --- | --- | --- | --- |
+| **Primitives** | `foundation/` | `palette.blue.600`, `space.md`, `font-size.lg` | Semantic tokens only |
+| **Semantic** | `semantic/`, `themes/`, `schemes/`, `density/`, `motion/` | `color.accent.solid`, `control.height.md`, `typography.body.md` | Components and applications |
+| **Component** | `components/` | `button.height.md → {control.height.md}` | One component family |
+
+- **Primitives** are raw scales. They are never used by a component: the
+  palette is not even exposed as Tailwind utilities.
+- **Semantic** tokens describe a role (`color.fg.muted`, `color.danger.solid`)
+  rather than a value. Every color role exists for the seven tones `action`,
+  `accent`, `neutral`, `danger`, `warning`, `success` and `info`, with the same structure
+  (`solid`, `solid-hover`, `solid-active`, `on-solid`, `subtle`, `subtle-hover`,
+  `fg`, `border`), so a `tone` variant works the same way on every component.
+- **Component** tokens alias a semantic token by default. Override one to
+  restyle a single family (all buttons, all fields…) without touching the
+  others. Families are shared where components must look alike: `input.*`
+  styles every field (input, select, combobox, number, password, date, tags…),
+  `popover.*` every floating surface, `list-item.*` every option.
+
+## Theme, mode, contrast
+
+A theme is an identity. It has a light and a dark mode, and each mode has three
+contrasts. Density and motion combine with all of them:
+
+| Choice | Contexts | Sets | Attribute |
+| --- | --- | --- | --- |
+| `theme` | `bauhaus`, `cherry-blossom`, `mondrian` | Backgrounds, neutral and accent ramps, ink of the actions, corners, line widths, title scale, font families, tracking, spacing, control sizes, pace, tint of the shadows, focus ring | `data-theme` |
+| `mode` | `light`, `dark` | Semantic colors, shadows | `data-mode` |
+| `contrast` | `standard`, `high`, `low` | Semantic colors, focus ring width | `data-contrast` |
+| `density` | `comfortable`, `compact` | Control sizes, surface insets, from the rhythm of the theme | `data-density` |
+| `motion` | `no-preference`, `reduced` | Durations, from the pace of the theme | `data-motion` |
+
+```html
+<html data-theme="cherry-blossom" data-mode="dark" data-contrast="high">
+```
+
+- Without `data-mode`, `data-contrast` or `data-motion`, the page follows
+  `prefers-color-scheme`, `prefers-contrast` or `prefers-reduced-motion`. Each
+  one is independent: choosing the dark mode keeps the contrast of the system.
+- Any element with `data-mode` is a *mode root*: nested modes work (try the
+  **Layout → All modes side by side** toolbar menu). Put the other attributes on
+  a mode root or one of its ancestors.
+- Mode and contrast both decide every color, so the resolver
+  (`tokens.resolver.json`) holds them in one modifier, `scheme` (`light`,
+  `light-high`, `dark-low`…). A token belongs to a single modifier.
+- Content rendered in a portal (dialogs, popovers, toasts) follows the `<html>`
+  element.
+
+## Using tokens
+
+In components and applications, use the Tailwind utilities generated from the
+semantic tokens, or the component tokens through CSS variables:
+
+```svelte
+<div class="rounded-(--ds-card-radius) bg-surface p-inset-md text-body-md text-fg">
+  <p class="text-fg-muted">…</p>
+  <button class="h-(--ds-button-height-md) bg-action-solid text-action-on-solid">…</button>
+</div>
+```
+
+Tailwind's default theme is removed: `bg-red-500`, `p-4` or `rounded-xl` do not
+exist. `bun run test` in `packages/svelte` also rejects hard-coded values
+(`bg-[#fff]`, `p-[13px]`), unknown CSS variables and numeric utilities
+(`opacity-50`, `z-10`) in component styles.
+
+## Accessibility guarantees
+
+- **Contrast**: `packages/design-tokens/contrast.config.ts` lists the color pairs
+  that must meet WCAG 2.2 AA (4.5:1 for text, 3:1 for UI and large text). The
+  build fails when one fails, in any theme, mode and contrast. Text must reach
+  7:1 (AAA) in high contrast, and low contrast never goes under AA.
+- **Focus**: every interactive element shows the `focus-ring` outline (an
+  outline, so it survives forced colors mode). Its width grows in
+  high contrast.
+- **Target size**: `size.target-min` (24px, WCAG 2.5.8) extends the hit area of
+  small controls (`target-min` utility).
+- **Motion**: durations drop to 0 for reduced motion.
+- **Tests**: every story runs its interaction and accessibility (axe) tests in
+  the light and dark modes, in their three contrasts.
+
+## Adding or changing a token
+
+1. Edit the JSON in `packages/design-tokens/src`. A token added to a modifier
+   must exist in every context of that modifier.
+2. Component tokens must alias a semantic token. A literal is allowed for a
+   component-specific dimension only, with a `$description`.
+3. A new semantic color pair rendered as text or UI → add it to
+   `contrast.config.ts`.
+4. `bun run build` in `packages/design-tokens` builds and validates everything
+   (`scripts/check-tokens.ts`).

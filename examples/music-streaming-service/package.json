@@ -1,0 +1,41 @@
+{
+  "name": "@guillaumecatel/music-streaming-service-example",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "clean": "shx rm -rf {node_modules,dist,.astro,.turbo}",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "start": "node server.mjs",
+    "test": "bun test src",
+    "test:e2e": "playwright test",
+    "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.2.0",
+    "@astrojs/svelte": "9.1.7",
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "@guillaumecatel/fonts": "workspace:*",
+    "@guillaumecatel/svelte": "workspace:*",
+    "@lucide/svelte": "1.87.0",
+    "astro": "7.5.0",
+    "compression": "1.8.2",
+    "nanostores": "1.5.5",
+    "svelte": "5.60.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@inlang/paraglide-js": "3.5.0",
+    "@playwright/test": "1.65.2",
+    "@sveltejs/vite-devtools-svelte": "0.11.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/bun": "1.4.5",
+    "axe-core": "4.14.1",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

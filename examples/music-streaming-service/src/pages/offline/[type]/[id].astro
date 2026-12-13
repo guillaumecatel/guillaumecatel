@@ -1,0 +1,100 @@
+---
+import * as Button from '@guillaumecatel/svelte/components/button'
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as Link from '@guillaumecatel/svelte/components/link'
+import * as Section from '@guillaumecatel/svelte/components/section'
+import * as Text from '@guillaumecatel/svelte/components/text'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import Document from '#/layouts/Document.astro'
+import { getArtist, getCollection, getTrack } from '#/lib/catalog/server'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+
+const { type, id = '' } = Astro.params
+const collection =
+  type === 'album' || type === 'playlist' ? await getCollection(type, id) : null
+const artist = type === 'artist' ? await getArtist(id) : null
+const track = type === 'track' ? await getTrack(id) : null
+const title = collection?.title ?? artist?.name ?? track?.track.title
+if (!title) return new Response(null, { status: 404 })
+
+const subtitle = collection?.artist ?? track?.track.artist
+const tracks = collection?.tracks ?? artist?.top ?? (track ? [track.track] : [])
+const albums = artist?.albums ?? []
+Astro.response.headers.set('X-Tonal-Public-Snapshot', '1')
+---
+
+<Document
+  {title}
+  description={m['examples.music-streaming-app.offline.saved_hint']()}
+  noindex
+>
+  <Container.Root width="2xl">
+    <Box.Root
+      as="main"
+      paddingY="4xl"
+    >
+      <Stack.Root
+        gap="xl"
+        align="start"
+      >
+        <Stack.Root gap="sm">
+          <Text.Root tone="muted">
+            {m['examples.music-streaming-app.offline.saved']()}
+          </Text.Root>
+          <Heading.Root
+            level={1}
+            size="display-lg"
+            >{title}</Heading.Root
+          >
+          {subtitle && <Text.Root>{subtitle}</Text.Root>}
+          <Text.Root tone="muted">
+            {m['examples.music-streaming-app.offline.saved_hint']()}
+          </Text.Root>
+        </Stack.Root>
+        {tracks.length > 0 && (
+          <Section.Root>
+            <Section.Header>
+              <Section.Title>
+                {m['examples.music-streaming-app.offline.tracks']()}
+              </Section.Title>
+            </Section.Header>
+            <Section.Content>
+              <Stack.Root gap="sm">
+                {tracks.map((item) => (
+                  <Text.Root>
+                    {item.title} — {item.artist}
+                  </Text.Root>
+                ))}
+              </Stack.Root>
+            </Section.Content>
+          </Section.Root>
+        )}
+        {albums.length > 0 && (
+          <Section.Root>
+            <Section.Header>
+              <Section.Title>
+                {m['examples.music-streaming-app.artist.albums']()}
+              </Section.Title>
+            </Section.Header>
+            <Section.Content>
+              <Stack.Root gap="sm">
+                {albums.map((item) => (
+                  <Link.Root href={localizeHref(`/album/${item.id}`)}>
+                    {item.title}
+                  </Link.Root>
+                ))}
+              </Stack.Root>
+            </Section.Content>
+          </Section.Root>
+        )}
+        <Button.Root href={localizeHref('/')}>
+          {m['examples.music-streaming-app.offline.home']()}
+        </Button.Root>
+      </Stack.Root>
+    </Box.Root>
+  </Container.Root>
+</Document>

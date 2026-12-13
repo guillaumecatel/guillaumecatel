@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "navigation-menu": {
+    "$description": "Navigation menu.",
+    "height": {
+      "$type": "dimension",
+      "$value": "{control.height.md}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{control.padding-x.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "indicator-thickness": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    }
+  }
+}

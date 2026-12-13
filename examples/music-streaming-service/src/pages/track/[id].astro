@@ -1,0 +1,27 @@
+---
+/**
+ * The page of a track: the player opened over the whole viewport, the same
+ * view as when it opens from its bar (the URL follows it, see
+ * `lib/player/track-route.ts`). The track plays within its album.
+ */
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+
+import { getTrack } from '#/lib/catalog/server'
+import { m } from '#/messages/messages'
+
+const page = await getTrack(Astro.params.id ?? '')
+if (!page) return new Response(null, { status: 404 })
+
+const params = { title: page.track.title, artist: page.track.artist }
+---
+
+<Document
+  title={m['examples.music-streaming-app.pages.track.title'](params)}
+  description={m['examples.music-streaming-app.pages.track.description'](
+    params,
+  )}
+  ogImage={page.track.cover}
+>
+  <App nowPlaying={page} />
+</Document>

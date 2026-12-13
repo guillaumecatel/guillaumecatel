@@ -1,0 +1,34 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "file-upload": {
+    "$description": "File upload dropzone and items.",
+    "dropzone-padding": {
+      "$type": "dimension",
+      "$value": "{inset.lg}"
+    },
+    "dropzone-radius": {
+      "$type": "dimension",
+      "$value": "{surface.radius}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "preview-size": {
+      "$type": "dimension",
+      "$value": "{size.avatar.md}"
+    },
+    "dropzone-border": {
+      "$type": "color",
+      "$value": "{color.control.border}"
+    },
+    "dropzone-border-active": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
+    },
+    "dropzone-bg-active": {
+      "$type": "color",
+      "$value": "{color.accent.subtle}"
+    }
+  }
+}

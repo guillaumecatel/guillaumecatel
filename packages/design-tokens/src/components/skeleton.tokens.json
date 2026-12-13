@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "skeleton": {
+    "$description": "Placeholders of content that is loading: blocks (images) and lines of text.",
+    "color": {
+      "$description": "Fill of the placeholders: visible on the canvas in every scheme (the sunken surface is the canvas in dark).",
+      "$type": "color",
+      "$value": "{color.neutral.subtle}"
+    },
+    "radius": {
+      "$description": "Corners of a line of text.",
+      "$type": "dimension",
+      "$value": "{element.radius-sm}"
+    }
+  }
+}

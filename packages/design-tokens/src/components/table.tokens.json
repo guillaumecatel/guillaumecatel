@@ -1,0 +1,11 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "table": {
+    "$description": "Data tables.",
+    "row-radius": {
+      "$description": "Corners of an interactive row's highlight (hover, focus, current): the same as a highlighted item's.",
+      "$type": "dimension",
+      "$value": "{item.radius}"
+    }
+  }
+}

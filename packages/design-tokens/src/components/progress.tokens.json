@@ -1,0 +1,64 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "progress": {
+    "$description": "Linear and circular progress.",
+    "track-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.3xs}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.2xs}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      }
+    },
+    "circle-size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.icon.xl}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Diameter of the medium circular progress."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        },
+        "$description": "Diameter of the large circular progress."
+      }
+    },
+    "circle-thickness": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{border-width.md}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{border-width.lg}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        },
+        "$description": "Stroke of the large circular progress."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+---
+/**
+ * A page the app could not show: what happened, in a few words, and where
+ * to go from there (the `actions` slot: buttons). In the frame of the app,
+ * so the menu, the library and the player stay at hand.
+ */
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as Text from '@guillaumecatel/svelte/components/text'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Inline from '@guillaumecatel/svelte/layout/inline'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+
+interface Props {
+  /** The document's title and description. */
+  title: string
+  description: string
+  /** The heading of the page and its explanation. */
+  heading: string
+  hint: string
+}
+
+const { title, description, heading, hint } = Astro.props
+---
+
+<Document
+  {title}
+  {description}
+  noindex
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="4xl">
+        <Stack.Root
+          gap="lg"
+          align="start"
+        >
+          <Heading.Root
+            level={1}
+            size="display-lg"
+          >
+            {heading}
+          </Heading.Root>
+          <Text.Root tone="muted">{hint}</Text.Root>
+          <Inline.Root gap="sm">
+            <slot name="actions" />
+          </Inline.Root>
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

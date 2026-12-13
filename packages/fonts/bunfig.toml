@@ -1,0 +1,9 @@
+telemetry = false
+
+[test]
+root = "src"
+coverage = true
+coverageThreshold = { lines = 0.9, functions = 0.9 }
+coverageSkipTestFiles = true
+coverageReporter = ['text', 'lcov']
+coverageDir = 'coverage'

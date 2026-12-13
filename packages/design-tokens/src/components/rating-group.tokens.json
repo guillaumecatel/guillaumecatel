@@ -1,0 +1,32 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "rating-group": {
+    "$description": "Rating stars.",
+    "size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.icon.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.icon.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.3xs}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    },
+    "empty": {
+      "$type": "color",
+      "$value": "{color.control.border}"
+    }
+  }
+}

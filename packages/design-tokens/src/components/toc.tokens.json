@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "toc": {
+    "$description": "Table of contents links.",
+    "indent": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "indicator-thickness": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "image-cropper": {
+    "$description": "Image cropper selection and handles.",
+    "handle-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.xs}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.md}"
+    },
+    "selection": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    },
+    "handle": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.backdrop}"
+    }
+  }
+}

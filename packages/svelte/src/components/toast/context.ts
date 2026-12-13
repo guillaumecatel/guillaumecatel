@@ -1,0 +1,11 @@
+import { createContext } from 'svelte'
+
+import type { styles } from './styles'
+
+type Slots = ReturnType<typeof styles>
+
+export const [getToastVariants, setToastVariants] = createContext<{
+  readonly slots: Slots
+}>()
+
+export const useToastVariants = getToastVariants

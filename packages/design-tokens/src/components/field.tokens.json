@@ -1,0 +1,14 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "field": {
+    "$description": "Field and fieldset layout.",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
+    "fieldset-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    }
+  }
+}

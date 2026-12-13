@@ -1,0 +1,109 @@
+---
+/**
+ * The home page: the charts and the editors' picks of Deezer, a shelf each.
+ * The page renders at once; every shelf is a server island, with a skeleton
+ * of its size until it loads.
+ */
+import * as Heading from '@guillaumecatel/svelte/components/heading'
+import * as Box from '@guillaumecatel/svelte/layout/box'
+import * as Container from '@guillaumecatel/svelte/layout/container'
+import * as Stack from '@guillaumecatel/svelte/layout/stack'
+
+import MediaShelfSkeleton from '#/components/MediaShelfSkeleton.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import HomeShelf from '#/islands/HomeShelf.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import type { Shelf } from '#/lib/catalog/server'
+import { m } from '#/messages/messages'
+
+/** Deezer's ids of the genres with a shelf. */
+const ROCK = 152
+const JAZZ = 129
+
+const shelves: { shelf: Shelf; genre?: number; title: string }[] = [
+  {
+    shelf: 'top-playlists',
+    title: m['examples.music-streaming-app.home.playlists'](),
+  },
+  {
+    shelf: 'top-artists',
+    title: m['examples.music-streaming-app.home.artists'](),
+  },
+  {
+    shelf: 'top-albums',
+    title: m['examples.music-streaming-app.home.albums'](),
+  },
+  { shelf: 'radios', title: m['examples.music-streaming-app.home.mixes']() },
+  {
+    shelf: 'selection',
+    title: m['examples.music-streaming-app.home.new_releases'](),
+  },
+  {
+    shelf: 'top-albums',
+    genre: ROCK,
+    title: m['examples.music-streaming-app.home.rock'](),
+  },
+  {
+    shelf: 'top-playlists',
+    genre: JAZZ,
+    title: m['examples.music-streaming-app.home.jazz'](),
+  },
+]
+const [firstShelf, ...otherShelves] = shelves
+
+/** The covers of the first shelf a phone shows without scrolling. */
+const FIRST_COVERS = 2
+---
+
+<Document
+  title={m['examples.music-streaming-app.pages.home.title']()}
+  description={m['examples.music-streaming-app.pages.home.description']()}
+>
+  <App>
+    <AppHeader isHome />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="2xl">
+          <Heading.Root
+            level={1}
+            size="display-lg"
+          >
+            {m['examples.music-streaming-app.home.greeting']()}
+          </Heading.Root>
+
+          {/*
+            The first shelf with the page: its first covers are the largest
+            paint on a phone, found in the HTML at once. The others are
+            server islands, shown as Deezer answers.
+          */}
+          <HomeShelf
+            {...firstShelf}
+            priority={FIRST_COVERS}
+          />
+          {otherShelves.map(({ shelf, genre, title }) => (
+            <HomeShelf
+              server:defer
+              {shelf}
+              {genre}
+              {title}
+            >
+              {/*
+                In a plain element, not a `Fragment`: see
+                `#/islands/AppHeader.astro`.
+              */}
+              <div slot="fallback">
+                <MediaShelfSkeleton
+                  label={m['examples.music-streaming-app.home.loading']({
+                    title,
+                  })}
+                />
+              </div>
+            </HomeShelf>
+          ))}
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "carousel": {
+    "$description": "Carousel indicators and controls.",
+    "indicator-size": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "indicator-active-width": {
+      "$type": "dimension",
+      "$value": "{space.xl}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "card-width": {
+      "$description": "Width of a card in a row of cards (`layout: cards`): fixed, so the row renders on the server as it shows.",
+      "$type": "dimension",
+      "$value": { "value": 10, "unit": "rem" }
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.control.border}"
+    },
+    "indicator-active": {
+      "$type": "color",
+      "$value": "{color.action.solid}"
+    }
+  }
+}

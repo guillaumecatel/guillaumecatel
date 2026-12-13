@@ -1,0 +1,11 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "media-card": {
+    "$description": "Cards of a large visual (a cover, a poster), a title and a description.",
+    "radius": {
+      "$description": "Corners of an interactive card's highlight (hover, focus): the same as a highlighted row's.",
+      "$type": "dimension",
+      "$value": "{item.radius}"
+    }
+  }
+}

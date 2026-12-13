@@ -1,0 +1,30 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "date-picker": {
+    "$description": "Date picker calendar cells.",
+    "cell-size": {
+      "$type": "dimension",
+      "$value": "{control.height.sm}"
+    },
+    "cell-radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "cell-bg-selected": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    },
+    "cell-fg-selected": {
+      "$type": "color",
+      "$value": "{color.accent.on-solid}"
+    },
+    "cell-bg-range": {
+      "$type": "color",
+      "$value": "{color.accent.subtle}"
+    },
+    "cell-border-selected": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+@import "@guillaumecatel/design-tokens/tailwind.css";
+
+/*
+ * The typeface of each theme's tokens (Instrument Sans, Geist, Instrument
+ * Serif), as Astro's
+ * font API serves it (`astro.config.ts`): its `@font-face`, under a name of
+ * its own, and a fallback font adjusted to its metrics, so the text does not
+ * move when it loads. The app shows no code, so it does not load the mono
+ * family.
+ */
+:root:not([data-theme]),
+[data-theme="bauhaus"] {
+  --ds-font-family-sans: var(--font-instrument-sans);
+  --ds-font-family-display: var(--font-instrument-sans);
+  --ds-font-family-label: var(--font-instrument-sans);
+}
+
+[data-theme="cherry-blossom"] {
+  --ds-font-family-sans: var(--font-geist);
+  --ds-font-family-display: var(--font-geist);
+  --ds-font-family-label: var(--font-geist);
+}
+
+[data-theme="mondrian"] {
+  --ds-font-family-sans: var(--font-instrument-sans);
+  --ds-font-family-display: var(--font-instrument-serif);
+  --ds-font-family-label: var(--font-instrument-sans);
+}
+
+/*
+ * The design system's modules the app imports, and what they share: Tailwind
+ * writes only the classes of these, not those of the whole library (a third
+ * of the stylesheet). Its modules do not import each other. Importing
+ * another one means adding it here: `global.test.ts` checks the list.
+ */
+@source "../../node_modules/@guillaumecatel/svelte/src/recipes";
+@source "../../node_modules/@guillaumecatel/svelte/src/utils";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/accordion";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/avatar";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/badge";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/button";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/card";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/carousel";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/checkbox";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/collapsible";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/combobox";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/drawer";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/field";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/heading";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/icon";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/image";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/input";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/item";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/link";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/media-card";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/media-player";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/menu";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/nav";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/page-header";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/password-input";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/popover";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/section";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/segment-group";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/separator";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/skeleton";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/spinner";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/swap";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/switch";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/table";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/tabs";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/text";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/toast";
+@source "../../node_modules/@guillaumecatel/svelte/src/components/tooltip";
+@source "../../node_modules/@guillaumecatel/svelte/src/layout/box";
+@source "../../node_modules/@guillaumecatel/svelte/src/layout/container";
+@source "../../node_modules/@guillaumecatel/svelte/src/layout/grid";
+@source "../../node_modules/@guillaumecatel/svelte/src/layout/inline";
+@source "../../node_modules/@guillaumecatel/svelte/src/layout/shell";
+@source "../../node_modules/@guillaumecatel/svelte/src/layout/show";
+@source "../../node_modules/@guillaumecatel/svelte/src/layout/stack";
+@source "../../node_modules/@guillaumecatel/svelte/src/utilities/headroom";
+@source "../../node_modules/@guillaumecatel/svelte/src/utilities/locale";
+@source "../../node_modules/@guillaumecatel/svelte/src/utilities/portal";
+@source "../../node_modules/@guillaumecatel/svelte/src/utilities/visually-hidden";
