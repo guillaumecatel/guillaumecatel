@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The test variants, the theme samples and the theme editor follow the themes and
+  the languages of the project, whatever they are
 - `Theme editor`: a new theme from the colors, typefaces, corners,
   rhythm and pace of another one, with a live preview in light and dark, the
   contrasts checked in the six schemes and the token files to export. It
@@ -102,3 +104,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scale, `action`, `label` and `overline`; visual baselines updated for the monochrome default brand
 - One stories file per component (Textarea no longer lives in Input)
 - Components are described without referring to Ark UI
+
+### Fixed
+
+- `Components/Editable`: the names of its buttons are translated, as their text
+- `Components/Avatar`: the fallback no longer waits for a missing image

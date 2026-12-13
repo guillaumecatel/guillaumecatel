@@ -40,14 +40,14 @@ contrasts. Density and motion combine with all of them:
 
 | Choice | Contexts | Sets | Attribute |
 | --- | --- | --- | --- |
-| `theme` | `bauhaus`, `cherry-blossom`, `mondrian` | Backgrounds, neutral and accent ramps, ink of the actions, corners, line widths, title scale, font families, tracking, spacing, control sizes, pace, tint of the shadows, focus ring | `data-theme` |
+| `theme` | One per folder of `src/themes` | Backgrounds, neutral and accent ramps, ink of the actions, corners, line widths, title scale, font families, tracking, spacing, control sizes, pace, tint of the shadows, focus ring | `data-theme` |
 | `mode` | `light`, `dark` | Semantic colors, shadows | `data-mode` |
 | `contrast` | `standard`, `high`, `low` | Semantic colors, focus ring width | `data-contrast` |
 | `density` | `comfortable`, `compact` | Control sizes, surface insets, from the rhythm of the theme | `data-density` |
 | `motion` | `no-preference`, `reduced` | Durations, from the pace of the theme | `data-motion` |
 
 ```html
-<html data-theme="cherry-blossom" data-mode="dark" data-contrast="high">
+<html data-theme="my-theme" data-mode="dark" data-contrast="high">
 ```
 
 - Without `data-mode`, `data-contrast` or `data-motion`, the page follows

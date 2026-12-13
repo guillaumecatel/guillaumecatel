@@ -57,10 +57,16 @@
 
   const labels = {
     theme: {
+      // template:if theme:bauhaus
       bauhaus: m['examples.music-streaming-app.settings.theme_bauhaus'],
+      // template:end
+      // template:if theme:cherry-blossom
       'cherry-blossom':
         m['examples.music-streaming-app.settings.theme_cherry_blossom'],
+      // template:end
+      // template:if theme:mondrian
       mondrian: m['examples.music-streaming-app.settings.theme_mondrian'],
+      // template:end
     },
     mode: {
       system: m['examples.music-streaming-app.settings.mode_system'],
@@ -81,9 +87,9 @@
 
   /** Each language in its own words: whoever reads it, finds theirs. */
   const LANGUAGES: Record<Locale, string> = {
-    fr: 'Français',
-    en: 'English',
-    ar: 'العربية',
+    fr: 'Français', // template:only locale:fr
+    en: 'English', // template:only locale:en
+    ar: 'العربية', // template:only locale:ar
   }
 
   const apply = (next: Preferences) => {

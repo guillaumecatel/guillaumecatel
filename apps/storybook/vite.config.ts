@@ -2,13 +2,15 @@
 
 // https://vite.dev/config/
 import path from 'node:path'
-import { schemes } from '@guillaumecatel/design-tokens/modifiers'
+import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vite'
+
+import i18n from '../../project.inlang/settings.json' with { type: 'json' }
 
 /** What a run of the stories changes from the defaults. */
 interface Variant {
@@ -31,27 +33,34 @@ const SCHEMES: Variant[] = schemes.map(({ name, mode, contrast }) => ({
 const VISUAL_SCHEMES = SCHEMES.filter(
   ({ globals }) => globals.contrast !== 'low',
 )
+/** The default theme, then the two others to test (the same when missing). */
+const [base = '', second = base, third = second] =
+  modifiers.find(({ name }) => name === 'theme')?.contexts ?? []
+/** Stories whose play function reads content that is not translated. */
+const UNTRANSLATED = 'english'
 /**
  * The other choices, two at a time: the themes, the compact density, a phone
  * and the right-to-left direction, without running every combination.
  */
 const VARIANTS: Variant[] = [
   {
-    name: 'cherry-blossom-phone',
+    name: `${second}-phone`,
     // 320px wide: the width of the reflow criterion (WCAG 2.2, 1.4.10).
     globals: {
-      theme: 'cherry-blossom',
+      theme: second,
       viewport: { value: 'mobile1', isRotated: false },
     },
     // `wide`: its play function checks the layout of a wide screen.
     exclude: ['wide'],
   },
   {
-    name: 'mondrian-compact',
-    globals: { theme: 'mondrian', mode: 'dark', density: 'compact' },
+    name: `${third}-compact`,
+    globals: { theme: third, mode: 'dark', density: 'compact' },
   },
-  // `english`: its play function reads content that is not translated.
-  { name: 'arabic', globals: { locale: 'ar' }, exclude: ['english'] },
+  // From right to left, when the project has Arabic.
+  ...(i18n.locales.includes('ar')
+    ? [{ name: 'arabic', globals: { locale: 'ar' }, exclude: [UNTRANSLATED] }]
+    : []),
 ]
 
 /** Storybook test project of one variant (`visual` also compares screenshots). */
@@ -66,7 +75,11 @@ const storybookProject = (
     storybookTest({
       configDir: path.join(import.meta.dirname, '.storybook'),
       // Screenshots are taken of the stories tagged `visual` only.
-      tags: { include: [visual ? 'visual' : 'test'], exclude },
+      tags: {
+        include: [visual ? 'visual' : 'test'],
+        exclude:
+          i18n.baseLocale === 'en' ? exclude : [...exclude, UNTRANSLATED],
+      },
     }),
   ],
   define: {

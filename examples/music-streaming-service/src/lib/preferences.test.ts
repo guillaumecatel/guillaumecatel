@@ -5,6 +5,7 @@ import {
   parsePreferences,
   preferenceAttributes,
   serializePreferences,
+  THEMES,
 } from './preferences'
 
 describe('preferences', () => {
@@ -26,17 +27,15 @@ describe('preferences', () => {
   })
 
   test('drops unknown names and values', () => {
-    expect(
-      parsePreferences('mode:pink,size:xl,theme:cherry-blossom,motion'),
-    ).toEqual({
-      ...DEFAULT_PREFERENCES,
-      theme: 'cherry-blossom',
-    })
+    const theme = THEMES[THEMES.length - 1] ?? DEFAULT_PREFERENCES.theme
+    expect(parsePreferences(`mode:pink,size:xl,theme:${theme},motion`)).toEqual(
+      { ...DEFAULT_PREFERENCES, theme },
+    )
   })
 
-  test('the defaults set no attribute', () => {
+  test('the defaults set no attribute but the theme', () => {
     expect(preferenceAttributes(DEFAULT_PREFERENCES)).toEqual({
-      'data-theme': undefined,
+      'data-theme': DEFAULT_PREFERENCES.theme,
       'data-mode': undefined,
       'data-contrast': undefined,
       'data-density': undefined,

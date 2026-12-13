@@ -2,10 +2,21 @@ const SHELL = 'tonal-offline-shell-v1'
 const PAGES = 'tonal-public-pages-v1'
 const OFFLINE_ASSETS = 'tonal-offline-assets-v1'
 const ASSETS = 'tonal-assets-v1'
-const OFFLINE = ['/offline', '/fr/offline', '/ar/offline']
-const PUBLIC_PAGE = /^\/(?:(fr|ar)\/)?(album|playlist|artist|track)\/(\d+)\/?$/
+/** Languages with a prefix in the address (`/fr`), given by `Document.astro`. */
+const PREFIXES = new URL(self.location.href).searchParams.getAll('locale')
+const OFFLINE = ['/offline', ...PREFIXES.map((locale) => `/${locale}/offline`)]
+const PUBLIC_PAGE = /^\/(album|playlist|artist|track)\/(\d+)\/?$/
 const PAGE =
-  /^\/(?:(?:fr|ar)(?:\/|$))?(?:|search|library(?:\/liked)?|settings|login|signup|reset-password|(?:album|playlist|artist|track|radio)\/[^/]+)\/?$/
+  /^\/(?:|search|library(?:\/liked)?|settings|login|signup|reset-password|(?:album|playlist|artist|track|radio)\/[^/]+)\/?$/
+
+/** `/fr/album/1`: its prefix, `/fr`, and its path without it. */
+const splitLocale = (pathname) => {
+  const locale = PREFIXES.find(
+    (name) => pathname === `/${name}` || pathname.startsWith(`/${name}/`),
+  )
+  const prefix = locale ? `/${locale}` : ''
+  return { prefix, path: pathname.slice(prefix.length) || '/' }
+}
 
 const boundedPut = async (cache, request, response, limit) => {
   await cache.put(request, response)
@@ -41,10 +52,11 @@ const saveAssets = async (response) => {
 const savePage = async (address) => {
   const url = new URL(address, self.location.origin)
   if (url.origin !== self.location.origin) return
-  const match = PUBLIC_PAGE.exec(url.pathname)
+  const { prefix, path: page } = splitLocale(url.pathname)
+  const match = PUBLIC_PAGE.exec(page)
   if (!match) return
-  const [, locale, type, id] = match
-  const path = `${locale ? `/${locale}` : ''}/offline/${type}/${id}`
+  const [, type, id] = match
+  const path = `${prefix}/offline/${type}/${id}`
   const response = await fetch(path, { credentials: 'omit' })
   const cache = await caches.open(PAGES)
   const key = `${self.location.origin}${url.pathname.replace(/\/$/, '')}`
@@ -89,8 +101,7 @@ self.addEventListener('message', (event) => {
     return
   const url = new URL(event.data.url, self.location.origin)
   if (url.origin !== self.location.origin) return
-  const locale = /^\/(fr|ar)(?:\/|$)/.exec(url.pathname)?.[1]
-  const shell = locale ? `/${locale}/offline` : '/offline'
+  const shell = `${splitLocale(url.pathname).prefix}/offline`
   event.waitUntil(
     Promise.allSettled([savePage(url.href), saveShell(shell)]).then(
       (results) => {
@@ -135,7 +146,8 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  if (url.origin !== self.location.origin || !PAGE.test(url.pathname)) return
+  const { prefix, path } = splitLocale(url.pathname)
+  if (url.origin !== self.location.origin || !PAGE.test(path)) return
   if (request.mode !== 'navigate' && request.destination !== '') return
 
   event.respondWith(
@@ -147,10 +159,8 @@ self.addEventListener('fetch', (event) => {
         const key = `${url.origin}${url.pathname.replace(/\/$/, '')}`
         const saved = await pages.match(key)
         if (saved) return saved
-        const locale = /^\/(fr|ar)(?:\/|$)/.exec(url.pathname)?.[1]
-        const fallback = await (await caches.open(SHELL)).match(
-          locale ? `/${locale}/offline` : '/offline',
-        )
+        const shell = await caches.open(SHELL)
+        const fallback = await shell.match(`${prefix}/offline`)
         if (fallback) return fallback
         throw error
       }

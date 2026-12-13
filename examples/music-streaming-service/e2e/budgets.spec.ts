@@ -3,6 +3,8 @@ import { createRequire } from 'node:module'
 import { expect, type Page, test } from '@playwright/test'
 import type { AxeResults } from 'axe-core'
 
+import i18n from '../../../project.inlang/settings.json' with { type: 'json' }
+
 /**
  * What a page may weigh, and what it owes to everyone: no accessibility
  * violation, and what search engines and link previews read. The weights are
@@ -115,7 +117,9 @@ for (const path of INDEXED) {
 
     const canonical = page.locator('link[rel="canonical"]')
     await expect(canonical).toHaveAttribute('href', new RegExp(`${path}$`))
-    // English, French, Arabic, and the default.
-    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4)
+    // Every language, and the default.
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(
+      i18n.locales.length + 1,
+    )
   })
 }

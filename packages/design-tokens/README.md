@@ -117,13 +117,13 @@ A theme is an identity. It has a light and a dark mode, and each mode has three
 contrasts; density and motion combine with all of them. Each choice has its data
 attribute:
 
-| Choice     | Contexts                                | Attribute       | Without the attribute            |
-| ---------- | --------------------------------------- | --------------- | -------------------------------- |
-| `theme`    | `bauhaus`, `cherry-blossom`, `mondrian` | `data-theme`    | `bauhaus`                        |
-| `mode`     | `light`, `dark`                         | `data-mode`     | follows `prefers-color-scheme`   |
-| `contrast` | `standard`, `high`, `low`               | `data-contrast` | follows `prefers-contrast`       |
-| `density`  | `comfortable`, `compact`                | `data-density`  | `comfortable`                    |
-| `motion`   | `no-preference`, `reduced`              | `data-motion`   | follows `prefers-reduced-motion` |
+| Choice     | Contexts                       | Attribute       | Without the attribute            |
+| ---------- | ------------------------------ | --------------- | -------------------------------- |
+| `theme`    | One per folder of `src/themes` | `data-theme`    | The default of the resolver      |
+| `mode`     | `light`, `dark`                | `data-mode`     | follows `prefers-color-scheme`   |
+| `contrast` | `standard`, `high`, `low`      | `data-contrast` | follows `prefers-contrast`       |
+| `density`  | `comfortable`, `compact`       | `data-density`  | `comfortable`                    |
+| `motion`   | `no-preference`, `reduced`     | `data-motion`   | follows `prefers-reduced-motion` |
 
 ```html
 <html data-theme="cherry-blossom" data-mode="dark" data-contrast="high">
@@ -175,22 +175,24 @@ The interface is mostly monochrome: about 80% ink on neutral surfaces.
 
 - `color.action.*` is what people click or where they are: buttons, navigation,
   current page, selected rows. The scheme reads it from `palette.action.<scheme>.*`,
-  which every theme defines: a neutral ink in `bauhaus`, raspberry in `cherry-blossom`, blue in `mondrian`
-  (yellow in dark).
+  which every theme defines: a neutral ink, or a color.
 - `color.accent.*` is the touch of color: checked, in progress, picked date,
   unread, focus, logo. It never fills a button. Each theme maps it per scheme in
-  `palette.accent`: the green of `bauhaus` stays the same in all of them; `accent.edge` (an ink
-  outline in `bauhaus`) and `accent.track` keep it readable on white.
+  `palette.accent`; `accent.edge` (an outline) and `accent.track` keep a light one
+  readable on white.
 
 ## Frame, page and surfaces
 
-Each theme sets where its color goes, in `palette.ground`. `cherry-blossom` tints
-the frame (`color.bg.frame`, the sidebars, and `color.bg.bar`, the bottom bar),
+Each theme sets where its color goes, in `palette.ground`.
+
+<!-- template:if themes:all -->
+`cherry-blossom` tints the frame (`color.bg.frame`, the sidebars, and `color.bg.bar`, the bottom bar),
 the titles (`color.fg.heading`) and the lone icons (`color.fg.icon`); its page
 stays near white, its cards white with a shadow (`surface.shadow`) and its text
 near black. In `bauhaus`, these roles are those of the page, the surfaces and the
 text, and the cards have no shadow. `mondrian` holds its layout with black lines
 (`palette.ground.<scheme>.border`) on an off-white page.
+<!-- template:end -->
 
 ### Titles and labels
 
@@ -211,12 +213,12 @@ sizes in every theme: the heights of the controls are set on them.
 Corners follow the role of an element, not its size. Each theme gives a value to
 each role in `identity.tokens.json`:
 
-| Role    | Token                                 | For                                                             | `bauhaus` | `cherry-blossom` | `mondrian` |
-| ------- | ------------------------------------- | --------------------------------------------------------------- | --------- | ---------------- | ---------- |
-| Control | `control.radius`                      | Buttons, one-line fields, toggles, navigation links             | Pill      | Pill             | Square     |
-| Surface | `surface.radius`                      | Cards, dialogs, menus, toasts                                   | Square    | Very round       | Square     |
-| Element | `element.radius`, `element.radius-sm` | Rows, covers, bubbles, multi-line fields · checkboxes, tooltips | Square    | Slightly round   | Square     |
-| Round   | `radius.full`                         | Avatars, badges, dots, switches                                 | Round     | Round            | Round      |
+| Role    | Token                                 | For                                                             |
+| ------- | ------------------------------------- | --------------------------------------------------------------- |
+| Control | `control.radius`                      | Buttons, one-line fields, toggles, navigation links             |
+| Surface | `surface.radius`                      | Cards, dialogs, menus, toasts                                   |
+| Element | `element.radius`, `element.radius-sm` | Rows, covers, bubbles, multi-line fields · checkboxes, tooltips |
+| Round   | `radius.full`                         | Avatars, badges, dots, switches                                 |
 
 To square the buttons and fields of a theme, set its `control.radius` to
 `{radius.none}`: the avatars and switches stay round. The radius of a component
@@ -228,7 +230,7 @@ components never use a step of the `radius.*` scale.
 Each theme sets the width of its lines: `control.border-width` for the buttons and
 fields, `surface.border-width` for the cards, dividers, tables and frame. The
 `border`, `border-t` and `divide-y` utilities read the second one. Both are 1px in
-the three themes.
+the themes of the template.
 
 ### Rhythm
 
@@ -263,6 +265,7 @@ the animations someone turned off.
 The geometry of the shadows is the same in every theme: the Figma export binds
 their colors only.
 
+<!-- template:if themes:all -->
 |                   | `bauhaus`      | `cherry-blossom`       | `mondrian`       |
 | ----------------- | -------------- | ---------------------- | ---------------- |
 | Spacing           | Regular        | Airy                   | Tight            |
@@ -270,6 +273,7 @@ their colors only.
 | `duration.normal` | 160ms          | 300ms, a slight bounce | 80ms             |
 | Shadows           | Light, neutral | Tinted, stronger       | None             |
 | Focus indicator   | 2px            | 3px                    | 3px, further out |
+<!-- template:end -->
 
 ## Source structure
 

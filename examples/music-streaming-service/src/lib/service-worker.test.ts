@@ -61,7 +61,10 @@ const setup = () => {
     return new Response(`<title>${url.pathname}</title>`)
   }
   const self = {
-    location: { origin },
+    location: {
+      origin,
+      href: `${origin}/service-worker.js?locale=fr&locale=ar`,
+    },
     clients: { claim: async () => {} },
     skipWaiting: async () => {},
     addEventListener: (type: string, handler: (event: object) => void) =>

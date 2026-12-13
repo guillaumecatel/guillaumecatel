@@ -1,4 +1,7 @@
+import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
 import { expect, type Page, test } from '@playwright/test'
+
+import i18n from '../../../project.inlang/settings.json' with { type: 'json' }
 
 /**
  * The pages in what the other tests do not see: the themes, the compact
@@ -20,12 +23,19 @@ const PAGES = [
   '/signup',
 ]
 
+/** The default theme, then the two others to test (the same when missing). */
+const [base = '', second = base, third = second] =
+  modifiers.find(({ name }) => name === 'theme')?.contexts ?? []
+const { baseLocale, locales } = i18n
+const language = (locale: string) =>
+  locales.includes(locale) ? locale : baseLocale
+
 const VARIANTS = [
-  { theme: 'bauhaus', locale: 'fr', width: 320 },
-  { theme: 'cherry-blossom', locale: 'en', width: 320 },
-  { theme: 'mondrian', locale: 'ar', width: 320, density: 'compact' },
-  { theme: 'mondrian', locale: 'en', width: 768 },
-  { theme: 'cherry-blossom', locale: 'ar', width: 1280 },
+  { theme: base, locale: language('fr'), width: 320 },
+  { theme: second, locale: baseLocale, width: 320 },
+  { theme: third, locale: language('ar'), width: 320, density: 'compact' },
+  { theme: third, locale: baseLocale, width: 768 },
+  { theme: second, locale: language('ar'), width: 1280 },
 ]
 
 /**
@@ -69,7 +79,7 @@ const outOfScreen = (page: Page) =>
   })
 
 for (const { theme, locale, width, density } of VARIANTS) {
-  test.describe(`${theme}, ${locale}, ${width}px`, () => {
+  test.describe(`${theme}, ${locale}, ${width}px${density ? `, ${density}` : ''}`, () => {
     test.use({ viewport: { width, height: 800 }, serviceWorkers: 'block' })
 
     for (const path of PAGES) {
@@ -82,7 +92,7 @@ for (const { theme, locale, width, density } of VARIANTS) {
             url: baseURL,
           },
         ])
-        await page.goto(locale === 'en' ? path : `/${locale}${path}`)
+        await page.goto(locale === baseLocale ? path : `/${locale}${path}`)
         await page.waitForLoadState('networkidle')
 
         const html = page.locator('html')
