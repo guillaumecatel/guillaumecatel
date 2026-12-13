@@ -14,6 +14,13 @@
 
   type Args = ComponentProps<typeof Editable.Root>
 
+  /** Names of the triggers: by default, Ark UI gives them in English. */
+  const translations = () => ({
+    edit: m.common_edit(),
+    submit: m.common_submit(),
+    cancel: m.common_cancel(),
+  })
+
   const { Story } = defineMeta({
     title: 'Components/Editable',
     component: Editable.Root,
@@ -48,7 +55,10 @@
   })
 </script>
 {#snippet template(args: Args)}
-  <Editable.Root {...args}>
+  <Editable.Root
+    translations={translations()}
+    {...args}
+  >
     <Editable.Label>{m.editable_title()}</Editable.Label>
     <Editable.Area>
       <Editable.Input />
@@ -79,14 +89,16 @@
   name="Default"
   args={{ defaultValue: 'Untitled', placeholder: 'Enter a title' }}
   play={async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'edit' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.common_edit() }))
 
     const input = canvas.getByRole('textbox', { name: m.editable_title() })
     // zag focuses and selects the input once editing starts.
     await waitFor(() => expect(input).toHaveFocus())
     await userEvent.clear(input)
     await userEvent.type(input, 'Roadmap')
-    await userEvent.click(canvas.getByRole('button', { name: 'submit' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.common_submit() }),
+    )
 
     await expect(args.onValueCommit).toHaveBeenCalledWith({ value: 'Roadmap' })
   }}
@@ -105,7 +117,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'edit' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.common_edit() }))
     const input = canvas.getByRole('textbox', { name: m.editable_title() })
     await waitFor(() => expect(input).toHaveFocus())
     await userEvent.type(input, '!')
@@ -117,6 +129,7 @@
     {let value = $state('Draft')}
 
     <Editable.Root
+      translations={translations()}
       {...args}
       bind:value
     >
