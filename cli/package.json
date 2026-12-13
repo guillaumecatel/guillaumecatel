@@ -1,0 +1,51 @@
+{
+  "name": "guillaumecatel",
+  "version": "3.0.0",
+  "description": "The business card of Guillaume Catel in the terminal: portfolio, contact and new projects from the template.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guillaumecatel/guillaumecatel.git",
+    "directory": "cli"
+  },
+  "keywords": [
+    "cli",
+    "design-system",
+    "portfolio",
+    "template",
+    "tui"
+  ],
+  "engines": {
+    "bun": ">=1.3.14"
+  },
+  "bin": {
+    "guillaumecatel": "bin/guillaumecatel.js"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "clean": "shx rm -rf {node_modules,dist,.turbo}",
+    "prepublishOnly": "bun run build",
+    "start": "bun src/index.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@opentui/core": "0.9.17",
+    "web-tree-sitter": "0.25.10"
+  },
+  "devDependencies": {
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "colorjs.io": "0.7.1"
+  }
+}

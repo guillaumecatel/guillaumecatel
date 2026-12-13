@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@guillaumecatel/tsconfigs/bun",
+  "include": ["src", "scripts", "bin"]
+}

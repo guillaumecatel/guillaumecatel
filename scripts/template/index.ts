@@ -17,9 +17,11 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     author: { type: 'string' },
+    commit: { type: 'string' },
     email: { type: 'string' },
     help: { type: 'boolean', short: 'h' },
     install: { type: 'boolean', default: true },
+    list: { type: 'boolean' },
     locales: { type: 'string' },
     name: { type: 'string' },
     repository: { type: 'string' },
@@ -39,6 +41,16 @@ const listOf = (value: string | undefined) =>
     .map((item) => item.trim())
     .filter(Boolean)
 
+// For the CLI, which asks the questions.
+if (values.list) {
+  const parts = Object.entries(config.parts).map(([name, { description }]) => ({
+    name,
+    description,
+  }))
+  console.log(JSON.stringify({ ...offered, parts }))
+  process.exit(0)
+}
+
 if (values.help || !positionals[0]) {
   console.log(`Usage: bun run template <directory> --author <name> --email <address>
 
@@ -56,7 +68,9 @@ ${Object.entries(config.parts)
   )
   .join('\n')}
   --no-skills            Do not download the skills of the AI agents
-  --no-install           Write the files only`)
+  --no-install           Write the files only
+  --commit <sha>         Version of the template, outside of a Git repository
+  --list                 What there is to choose from, in JSON`)
   process.exit(values.help ? 0 : 1)
 }
 
@@ -65,6 +79,28 @@ const name = values.name ?? basename(directory)
 const without = listOf(values.without) ?? []
 const unknown = without.filter((part) => !offered.parts.includes(part))
 
+/** The steps after the files, by the name the CLI translates. */
+const steps: [id: string, command: string[]][] = values.install
+  ? [
+      // First: installing sets up the Git hooks.
+      ['git', ['git', 'init', '--quiet', '--initial-branch=main']],
+      ['install', ['bun', 'install']],
+      // The new names change the order of the imports and the length of lines.
+      ['format', ['bun', 'biome', 'check', '--write', '--log-level=error']],
+      ['manifests', ['bun', 'syncpack', 'format']],
+    ]
+  : []
+if (values.install && values.skills) {
+  // Those of `skills-lock.json`, in `.agents/skills` only.
+  steps.push([
+    'skills',
+    ['bunx', 'skills', 'install', '--agent', 'universal', '--yes'],
+  ])
+}
+const announce = (index: number, id: string, detail: string) =>
+  console.log(`[${index + 1}/${steps.length + 1}] ${id}: ${detail}`)
+
+announce(0, 'files', directory)
 try {
   if (unknown.length) {
     throw new Error(
@@ -84,35 +120,23 @@ try {
     locales: listOf(values.locales) ?? offered.locales,
     themes: listOf(values.themes) ?? offered.themes,
     parts: offered.parts.filter((part) => !without.includes(part)),
+    commit: values.commit,
   })
 } catch (error) {
   console.error(error instanceof Error ? error.message : error)
   process.exit(1)
 }
 
-if (values.install) {
-  const steps = [
-    // First: installing sets up the Git hooks.
-    ['git', 'init', '--quiet', '--initial-branch=main'],
-    ['bun', 'install'],
-    // The new names change the order of the imports and the length of lines.
-    ['bun', 'biome', 'check', '--write', '--log-level=error'],
-    ['bun', 'syncpack', 'format'],
-    // Those of `skills-lock.json`, in `.agents/skills` only.
-    ...(values.skills
-      ? [['bunx', 'skills', 'install', '--agent', 'universal', '--yes']]
-      : []),
-  ]
-  for (const command of steps) {
-    const { exitCode } = Bun.spawnSync(command, {
-      cwd: directory,
-      stdout: 'inherit',
-      stderr: 'inherit',
-    })
-    if (exitCode !== 0) {
-      console.error(`Failed in ${directory}: ${command.join(' ')}`)
-      process.exit(exitCode)
-    }
+for (const [index, [id, command]] of steps.entries()) {
+  announce(index + 1, id, command.join(' '))
+  const { exitCode } = Bun.spawnSync(command, {
+    cwd: directory,
+    stdout: 'inherit',
+    stderr: 'inherit',
+  })
+  if (exitCode !== 0) {
+    console.error(`Failed in ${directory}: ${command.join(' ')}`)
+    process.exit(exitCode)
   }
 }
 console.log(

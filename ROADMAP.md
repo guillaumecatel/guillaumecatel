@@ -104,15 +104,15 @@ bunx guillaumecatel@latest   # planned, not published yet
 A command that is also my business card: a full-screen terminal interface, in
 the colors of the themes.
 
-- [ ] Choose the terminal interface library (OpenTUI is the first candidate) and
-      draw it with the design tokens
-- [ ] **Create a project**: ask for the name, the scope, the languages, the themes
-      and the parts, then copy a tagged version of the template
+- [x] Draw it with OpenTUI and the design tokens (`cli/`)
+- [x] **Create a project**: ask for the name, the scope, the languages, the themes
+      and the parts, then copy the template
+- [ ] Copy a tagged version of the template, once there is one, instead of `main`
 - [x] Check in the CI that a generated project installs, builds and passes its
       tests
-- [ ] **Portfolio**: open my website
+- [x] **Portfolio**: open my website
 - [ ] **Resume**: download it as a PDF
-- [ ] **Contact**: write me an email
+- [x] **Contact**: write me an email
 - [ ] **Update a project** to a newer version of the template, from the version
       and the choices kept in its `meta.json`
 - [ ] Publish it from 3.0.0: npm never accepts again the versions of my old
