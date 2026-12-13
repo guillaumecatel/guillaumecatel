@@ -158,7 +158,7 @@ function jsonEdits(
       return {
         ...manifest,
         ...version,
-        workspaces: workspaces?.filter((glob) => has(glob.replace('*', ''))),
+        workspaces: workspaces?.filter((glob) => has(glob.replace(/\*/g, ''))),
         scripts: others,
       }
     },
