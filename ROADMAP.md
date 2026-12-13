@@ -66,7 +66,6 @@ Make the work visible and solid in real conditions.
 - [x] Add screenshots, live links and the main design decisions to the README:
       Storybook at `storybook.guillaumecatel.com`, Tonal at
       `tonal.examples.guillaumecatel.com`
-- [ ] Maybe: a theme editor
 
 **Done when** someone can judge the project without cloning it.
 
@@ -74,10 +73,15 @@ Make the work visible and solid in real conditions.
 
 - [x] Upgrade to Storybook 11, with its patches
 - [x] Document the release process
+- [x] Create a theme editor, in Storybook: the identity of a theme, a live
+      preview, the contrasts checked, the token files to export
+- [ ] Prepare the template for the CLI: list what a project takes, and what
+      stays here
 - [ ] Publish a first tagged version from the pending changesets
 - [ ] Automate releases and deployments
 
-**Done when** a version can be named, installed and compared with the next one.
+**Done when** a version can be named, installed and compared with the next one,
+and a new theme can be made without editing a token by hand.
 
 ## 4. Generators and references
 

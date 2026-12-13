@@ -176,11 +176,13 @@ src/
 ├── helpers/                 # Components used by some stories (hooks that must run at initialization, the All catalogs)
 ├── stories/
 │   ├── Welcome.mdx
+│   ├── ThemeEditor.stories.svelte
 │   ├── foundations/         # Token architecture, colors, typography, spacing, motion, component tokens, themes
 │   ├── layout/              # Layout components (Shell, Box, Container, Grid, Inline, Show, Stack), and All
 │   ├── components/          # One <Component>.stories.svelte per component, and All (live previews, checks every module has a story)
 │   ├── examples/            # Screens composed from the components (ERP admin, landing, studio sites and apps)
 │   └── utilities/           # Utilities (Locale, Portal, VisuallyHidden)
+├── theme-editor/            # Theme editor: settings, live preview, contrasts, export
 ├── styles/
 │   └── preview.css          # Design tokens and Tailwind sources
 └── translations/            # Paraglide output of ../../translations (generated, not committed)

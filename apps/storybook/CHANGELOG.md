@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `Theme editor`: a new theme from the colors, typefaces, corners,
+  rhythm and pace of another one, with a live preview in light and dark, the
+  contrasts checked in the six schemes and the token files to export. It
+  explains each setting, in English, French and Arabic
 - An LCOV report and a badge for the Svelte component coverage
 - `Components/Input`: a "With icon" story (`Input.Group`, `Addon`,
   `Control`)

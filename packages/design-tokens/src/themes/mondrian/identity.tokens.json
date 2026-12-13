@@ -3,6 +3,7 @@
   "palette": {
     "brand": {
       "$type": "color",
+      "$description": "Accent ramp: the yellow plane (400), the same in every mode. On white it needs a black edge to be read (`palette.accent`).",
       "50": {
         "$value": {
           "colorSpace": "oklch",
@@ -68,8 +69,7 @@
           "colorSpace": "oklch",
           "components": [0.235, 0.048, 92]
         }
-      },
-      "$description": "Accent ramp: the yellow plane (400), the same in every mode. On white it needs a black edge to be read (`palette.accent`)."
+      }
     },
     "neutral": {
       "$type": "color",

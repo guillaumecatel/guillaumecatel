@@ -15,6 +15,7 @@ import {
 } from './lib/resolver'
 import figmaPlugin from './plugins/figma'
 import modifiersPlugin from './plugins/modifiers'
+import sourcesPlugin from './plugins/sources'
 import tailwindTheme from './plugins/tailwind-theme'
 
 /**
@@ -271,6 +272,7 @@ export default defineConfig({
     }),
     modifiersPlugin({ filename: 'modifiers.js' }),
     figmaPlugin({ filename: 'figma.js' }),
+    sourcesPlugin({ filename: 'sources.js' }),
     js({
       filename: 'tokens.js',
       // `aliasOf` lets the documentation show which token each one references.

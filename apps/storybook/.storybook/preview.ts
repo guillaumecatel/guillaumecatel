@@ -183,6 +183,7 @@ const preview: Preview = {
       storySort: {
         order: [
           'Welcome',
+          'Theme editor',
           'Foundations',
           [
             'Architecture',
