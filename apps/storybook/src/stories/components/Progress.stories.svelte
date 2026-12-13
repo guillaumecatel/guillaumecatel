@@ -59,7 +59,8 @@
 
     await expect(progressbar).toHaveAttribute('aria-valuenow', '40')
     // Without children, the value text renders the formatted value.
-    await expect(canvas.getByText(value)).toBeVisible()
+    // (Testing Library reads the non-breaking space of French as a space).
+    await expect(canvas.getByText(value.replace(/\s/g, ' '))).toBeVisible()
   }}
 />
 
