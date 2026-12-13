@@ -189,6 +189,8 @@ jobs:
       contents: read
       packages: write
     strategy:
+      # An image that fails does not stop the push of the other.
+      fail-fast: false
       matrix:
         include:
           - name: storybook
@@ -212,13 +214,20 @@ jobs:
           --tag "$IMAGE:$GITHUB_SHA"
           .
 
+      # GitHub may deny the first pushes of a new package, after taking its layers:
+      # the same push passes a moment later.
       - name: Push
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           TOKEN: ${{ github.token }}
         run: |
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker push --all-tags "$IMAGE"
+          for attempt in 1 2 3; do
+            docker push --all-tags "$IMAGE" && exit 0
+            echo "::warning::Push $attempt of $IMAGE failed"
+            sleep 20
+          done
+          exit 1
 
   commitlint:
     name: Commit messages
