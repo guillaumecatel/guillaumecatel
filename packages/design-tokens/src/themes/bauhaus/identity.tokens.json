@@ -3,6 +3,7 @@
   "palette": {
     "brand": {
       "$type": "color",
+      "$description": "Accent ramp: electric acid green (400), the same in every mode. On white it needs an edge or a label in ink to be read (`palette.accent`).",
       "50": {
         "$value": {
           "colorSpace": "oklch",
@@ -68,8 +69,7 @@
           "colorSpace": "oklch",
           "components": [0.235, 0.063, 129.9]
         }
-      },
-      "$description": "Accent ramp: electric acid green (400), the same in every mode. On white it needs an edge or a label in ink to be read (`palette.accent`)."
+      }
     },
     "neutral": {
       "$type": "color",

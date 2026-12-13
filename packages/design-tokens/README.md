@@ -149,6 +149,14 @@ apart.
 
 ### Adding a theme
 
+The theme editor of Storybook (`Theme editor`) makes one without
+editing a token: start from a theme, change its colors, typefaces, corners,
+rhythm and pace, check the contrasts, then export the files for the steps
+below. Its engine is `lib/theme` (`@guillaumecatel/design-tokens/theme`), on the
+sources of the themes (`@guillaumecatel/design-tokens/sources`).
+
+By hand:
+
 1. Copy `src/themes/cherry-blossom/` to `src/themes/<name>/`. `identity.tokens.json` holds the
    neutral and accent ramps, the radii, the fonts, the tracking, the width of the lines, the focus indicator and the shadow of the cards;
    `rhythm.tokens.json` the spacing and the size of the controls; `motion.tokens.json` the pace

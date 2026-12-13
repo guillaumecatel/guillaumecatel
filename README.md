@@ -138,7 +138,7 @@ described in [CONTRIBUTING.md](./CONTRIBUTING.md).
 1. **Foundation**: one open-source typeface, a theme that reaches every
    component, a clearer visual hierarchy
 2. **Showcase**: right-to-left fixes, Storybook and Tonal online
-3. **Releases**: tagged versions and automated publishing
+3. **Releases**: a theme editor, tagged versions and automated publishing
 4. **Generators**: applications and more packages
 5. **CLI**: start a project from this repository with one command
 

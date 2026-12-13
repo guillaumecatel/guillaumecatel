@@ -2,6 +2,9 @@
 @import "@guillaumecatel/fonts/css/geist";
 @import "@guillaumecatel/fonts/css/instrument-serif-static";
 @import "@guillaumecatel/fonts/css/geist-mono";
+/* In no theme yet: the theme editor offers them. */
+@import "@guillaumecatel/fonts/css/hanken-grotesk";
+@import "@guillaumecatel/fonts/css/bricolage-grotesque";
 @import "@guillaumecatel/design-tokens/tailwind.css";
 
 @source "../../node_modules/@guillaumecatel/svelte";

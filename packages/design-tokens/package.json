@@ -15,7 +15,10 @@
   "main": "./dist/tokens.js",
   "types": "./dist/tokens.d.ts",
   "files": [
-    "dist"
+    "contrast.config.ts",
+    "dist",
+    "lib/fluid.ts",
+    "lib/theme"
   ],
   "exports": {
     ".": {
@@ -36,7 +39,15 @@
       "default": "./dist/modifiers.js"
     },
     "./package.json": "./package.json",
-    "./tailwind.css": "./dist/tokens.tailwind.css"
+    "./sources": {
+      "types": "./dist/sources.d.ts",
+      "default": "./dist/sources.js"
+    },
+    "./tailwind.css": "./dist/tokens.tailwind.css",
+    "./theme": {
+      "types": "./lib/theme/index.ts",
+      "default": "./lib/theme/index.ts"
+    }
   },
   "scripts": {
     "build": "tz build && bun run check:tokens",
