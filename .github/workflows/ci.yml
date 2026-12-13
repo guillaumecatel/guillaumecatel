@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # From the Actions tab: runs the checks, publishes nothing.
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
