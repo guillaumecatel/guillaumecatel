@@ -11,7 +11,6 @@ const { values } = parseArgs({
     mode: { type: 'string' },
     motion: { type: 'boolean', default: true },
     template: { type: 'string' },
-    theme: { type: 'string' },
     version: { type: 'boolean', short: 'v' },
   },
   allowNegative: true,
@@ -27,7 +26,6 @@ if (values.version) {
 } else if (values.help) {
   console.log(`Usage: bunx guillaumecatel
 
-  --theme <name>      bauhaus, cherry-blossom or mondrian
   --mode <mode>       light or dark (default: that of the terminal)
   --lang <language>   en or fr (default: that of the system)
   --no-motion         Keep the pictures still
@@ -36,12 +34,11 @@ if (values.version) {
   const m = LANGUAGES[language]
   console.log([`${CARD.name} — ${m.role}`, CARD.website, CARD.email].join('\n'))
 } else {
-  const [{ createCliRenderer }, { App }, { home }, { THEMES }, template] =
+  const [{ createCliRenderer }, { App }, { home }, template] =
     await Promise.all([
       import('@opentui/core'),
       import('./app'),
       import('./screens/home'),
-      import('./skin'),
       import('./template'),
     ])
   const renderer = await createCliRenderer({
@@ -54,7 +51,7 @@ if (values.version) {
       : ((await renderer.waitForThemeMode(250)) ?? 'dark')
   const app = new App(renderer, {
     language,
-    theme: THEMES.find((name) => name === values.theme) ?? 'bauhaus',
+    theme: CARD.theme,
     mode,
     motion: values.motion,
   })

@@ -15,29 +15,27 @@ least. It is at its best from 130 × 40, in 24-bit colors.
 
 ## Keys
 
-| Key     | Use                                           |
-| ------- | --------------------------------------------- |
-| `↑` `↓` | Move                                          |
-| `↵`     | Select, continue                              |
-| `space` | Check                                         |
-| `esc`   | Back                                          |
-| `t`     | Next theme: bauhaus, cherry-blossom, mondrian |
-| `d`     | Light or dark                                 |
-| `l`     | English or French                             |
-| `q`     | Quit                                          |
+| Key     | Use               |
+| ------- | ----------------- |
+| `↑` `↓` | Move              |
+| `↵`     | Select, continue  |
+| `space` | Check             |
+| `esc`   | Back              |
+| `d`     | Light or dark     |
+| `l`     | English or French |
+| `q`     | Quit              |
 
 The mouse works too, on the pictures as well.
 
 ## Options
 
-| Option              | Use                                                 |
-| ------------------- | --------------------------------------------------- |
-| `--theme <name>`    | `bauhaus` (default), `cherry-blossom` or `mondrian` |
-| `--mode <mode>`     | `light` or `dark` (default: that of the terminal)   |
-| `--lang <language>` | `en` or `fr` (default: that of the system)          |
-| `--no-motion`       | Keep the pictures still                             |
-| `--template <path>` | Create projects from a local copy of the template   |
-| `--version`         | Version of the CLI                                  |
+| Option              | Use                                               |
+| ------------------- | ------------------------------------------------- |
+| `--mode <mode>`     | `light` or `dark` (default: that of the terminal) |
+| `--lang <language>` | `en` or `fr` (default: that of the system)        |
+| `--no-motion`       | Keep the pictures still                           |
+| `--template <path>` | Create projects from a local copy of the template |
+| `--version`         | Version of the CLI                                |
 
 ## Development
 
@@ -54,6 +52,7 @@ downloads `main` from GitHub. In both cases it runs the `scripts/template` of th
 version, so the questions always match the template.
 
 - `src/app.ts`: the layout, the keys and the frames
+- `src/identity.ts`: my addresses, and the theme of the card
 - `src/screens`: the card, and the project
 - `src/art`: one animated picture per theme, drawn in half blocks: two square
   pixels per cell

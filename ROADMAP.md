@@ -111,7 +111,7 @@ the colors of the themes.
 - [x] Check in the CI that a generated project installs, builds and passes its
       tests
 - [x] **Portfolio**: open my website
-- [ ] **Resume**: download it as a PDF
+- [x] **Resume**: open its address, `guillaumecatel.com/resume`
 - [x] **Contact**: write me an email
 - [ ] **Update a project** to a newer version of the template, from the version
       and the choices kept in its `meta.json`

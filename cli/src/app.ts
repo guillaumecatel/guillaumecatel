@@ -10,7 +10,7 @@ import { ART, type Art } from './art'
 import { LANGUAGES, type Language, type Messages } from './messages'
 import type { Mode, Rgb } from './palettes'
 import { clamp, easeInOut, easeOut, Pixels } from './pixels'
-import { Skin, THEMES } from './skin'
+import { Skin } from './skin'
 import { drawTitle, TITLE_HEIGHT, TITLE_WIDTH } from './title'
 import { Ui } from './ui'
 
@@ -136,14 +136,8 @@ export class App {
     if (this.screen?.key(key)) return key.preventDefault()
     if (this.screen?.typing || key.ctrl || key.meta) return
     if (key.name === 'q') this.quit()
-    if (key.name === 't') this.nextTheme()
     if (key.name === 'd') this.switchMode()
     if (key.name === 'l') this.switchLanguage()
-  }
-
-  private nextTheme() {
-    const index = THEMES.indexOf(this.skin.theme) + 1
-    this.wear(THEMES[index % THEMES.length] ?? this.skin.theme)
   }
 
   private switchMode() {
@@ -232,15 +226,15 @@ export class App {
         ...body,
         ...this.parts,
         ui.spring(),
-        ...this.footer(content),
+        ...this.footer(),
       ),
     )
     renderer.root.add(this.root)
     this.draw()
   }
 
-  private footer(width: number) {
-    const { ui, messages, skin, screen } = this
+  private footer() {
+    const { ui, messages, screen } = this
     const hints = screen?.hints() ?? []
     const shortcut = (key: string, label: string, onPress?: () => void) =>
       ui.box(
@@ -248,33 +242,18 @@ export class App {
         ui.text(key, 'text', { bold: true }),
         ui.text(label, 'subtle'),
       )
-    const themes = ui.box(
-      { flexDirection: 'row', gap: 2, height: 1, overflow: 'hidden' },
-      ui.text('t', 'text', { bold: true }),
-      ...THEMES.map((theme) =>
-        ui.box(
-          { flexDirection: 'row', gap: 1, onPress: () => this.wear(theme) },
-          ui.text(theme === skin.theme ? '●' : '○', 'text'),
-          ui.text(theme, theme === skin.theme ? 'text' : 'subtle'),
-        ),
-      ),
-      ui.spring(),
-      shortcut(
-        'd',
-        width >= 60 ? messages.key_mode : skin.mode === 'dark' ? '☾' : '☀',
-        () => this.switchMode(),
-      ),
+    const display = ui.box(
+      { flexDirection: 'row', gap: 2, height: 1 },
+      shortcut('d', messages.key_mode, () => this.switchMode()),
+      shortcut('l', messages.key_language, () => this.switchLanguage()),
     )
     return [
       ui.box({ height: 1, border: ['top'], line: 'line' }),
       ui.box(
         { flexDirection: 'row', gap: 2, height: 1, overflow: 'hidden' },
         ...hints.map(([key, label]) => shortcut(key, label)),
-        ui.spring(),
-        !screen?.typing &&
-          shortcut('l', messages.key_language, () => this.switchLanguage()),
       ),
-      screen?.typing ? ui.gap() : themes,
+      screen?.typing ? ui.gap() : display,
     ]
   }
 
