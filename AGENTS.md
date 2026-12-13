@@ -5,10 +5,16 @@ Instructions for AI coding agents working in this repository. Humans: see
 
 ## Project
 
-`guillaumecatel` is the repository Guillaume starts projects from (experiments and
-client work) and a public portfolio. At its center is a token-driven design
-system that each project rebrands. It is a Bun + Turborepo monorepo; what comes
-next is in [ROADMAP.md](./ROADMAP.md):
+<!-- template:if repository -->
+This is the repository Guillaume starts projects from (experiments and client
+work) and a public portfolio. What comes next is in [ROADMAP.md](./ROADMAP.md);
+what a new project takes is in `template.config.ts` ("Template" in
+`CONTRIBUTING.md`): a file that names a theme, a language or an application must
+also work in a project without it.
+<!-- template:end -->
+
+`guillaumecatel` is a Bun + Turborepo monorepo. At its center is a token-driven
+design system:
 
 | Workspace                          | What it is                                                                          |
 | ---------------------------------- | ----------------------------------------------------------------------------------- |
@@ -17,8 +23,8 @@ next is in [ROADMAP.md](./ROADMAP.md):
 | `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                 |
 | `packages/tsconfigs`               | Shared TypeScript presets                                                           |
 | `apps/storybook`                   | Storybook 11: docs, tests in 6 schemes and 3 variants, visual baselines, i18n       |
-| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components   |
-| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components   |
+| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components   | <!-- template:only part:figma-plugin --> |
+| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components   | <!-- template:only part:tonal -->        |
 | `turbo/generators`                 | `typescript-package` and `svelte-component` generators                              |
 
 Each workspace has a README with the details: read it before changing that
@@ -56,15 +62,14 @@ have changed.
   `packages/svelte`: `bun run check:styles` enforces it.
 - A `text-<style>` utility sets the font family of its typography style: do not
   pair it with `font-sans`, `font-mono` or `font-display`.
-- A theme is an identity (`data-theme`: `bauhaus`, `cherry-blossom`,
-  `mondrian`), one folder of
+- A theme is an identity (`data-theme`), one folder of
   `packages/design-tokens/src/themes`. It has modes (`data-mode`: `light`,
   `dark`), and each mode has contrasts (`data-contrast`: `standard`, `high`,
   `low`). A mode in one contrast is a scheme (`dark-high`). Never call light or
   dark a theme.
-- The default theme, `bauhaus`, is about 80% monochrome. `action` (buttons,
-  navigation, selected rows) is the ink each theme sets; `accent` is a touch of
-  color for states (checked, in progress, unread, focus), never a button.
+- `action` (buttons, navigation, selected rows) is the ink each theme
+  sets; `accent` is a touch of color for states (checked, in progress, unread,
+  focus), never a button.
 - Titles: `display-lg` for a page whose subject is its title (album, article),
   `heading-2xl` for a tool (settings, search, lists), `heading-lg` for a section.
   Labels of fields use `text-action-*`; the uppercase `text-label-*` is for
@@ -107,14 +112,15 @@ have changed.
 - Story text comes from the Paraglide messages (`translations/<locale>.json`,
   `import { m } from '…/translations/messages.js'`): flat snake_case keys
   prefixed by the story (`button_save_changes`), `common_*` when shared. Add
-  every message in `en`, `fr` and `ar`. English is the reference: tests run in
-  `en` and once more in `ar`, so play functions query elements by message
+  every message in every language of `project.inlang/settings.json`. The base
+  one is the reference: tests run in it and once more in `ar`, so play functions query elements by message
   (`{ name: m.key() }`).
 - Story names, controls and API descriptions stay in English.
 - `src/translations` is generated (`bun run i18n`): never edit or commit it.
 - After an intended visual change, update the baselines with
   `bun run test:visual:docker -u`, never with a host-OS run.
 
+<!-- template:if part:tonal -->
 ### Astro app
 
 - `examples/music-streaming-service` pages are written with design system
@@ -125,15 +131,28 @@ have changed.
 - An `.astro` file renders each component on its own: a part never sees its
   root's context. Compose context-based components (Ark UI, compound
   components) in a Svelte island (`client:*`).
+<!-- template:end -->
 
 ### Fonts
 
+<!-- template:if themes:all -->
 - One sans typeface per theme, for text and labels: Instrument Sans (`bauhaus`,
   `mondrian`), Geist (`cherry-blossom`). Titles use it too, except in `mondrian`:
-  Instrument Serif, for titles only. Geist Mono is for code only: figures
+  Instrument Serif, for titles only.
+<!-- template:end -->
+- Geist Mono is for code only: figures
   use a sans style with `tabular-nums`.
 - Only add families whose license allows redistribution (SIL OFL).
 - Add a family by following "Adding a family" in `packages/fonts/README.md`.
+
+### Licenses
+
+- Before adding anything made by someone else (dependency, font, image, sound,
+  icon, skill, copied code), check its license at the source and tell the user
+  what it is. No license means no right to copy it.
+- What ends up in the repository must be free to redistribute (MIT, Apache 2.0,
+  ISC, BSD, SIL OFL), with its notice kept. Otherwise, link to it or download it
+  with a command. Ask when in doubt.
 
 ### Git and releases
 
@@ -146,14 +165,13 @@ have changed.
   the `release/*` branch that prepares the tag, when asked. The steps are in
   `CONTRIBUTING.md` ("Releases"); the packages share one version.
 - Hand-written changelogs: the root `CHANGELOG.md` for tooling and the
-  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook,
-  `examples/music-streaming-service/CHANGELOG.md` for the Astro app and
-  `apps/figma-plugin/CHANGELOG.md` for the Figma plugin (all ignored by
-  Changesets).
+  workspace setup, and the `CHANGELOG.md` of each workspace of `apps` and
+  `examples` (all ignored by Changesets).
 
 ### Agent skills
 
-- `.agents/skills` (linked as `.claude/skills`) holds third-party skills,
-  pinned in `skills-lock.json`. Do not edit them by hand; Biome ignores them.
+- `.agents/skills` (linked as `.claude/skills`) holds third-party skills, pinned
+  in `skills-lock.json` (`bunx skills install` downloads them). Do not edit them
+  by hand; Biome ignores them.
 - When a skill disagrees with this file or a workspace README (package manager,
   linter, naming), this repository wins: Bun, Biome, `@guillaumecatel/*`.

@@ -12,11 +12,13 @@ runs:
       working-directory: apps/storybook
       run: |
         version=$(bun -e "console.log(require('./package.json').devDependencies.playwright)")
+        # template:if part:tonal
         example=$(bun -e "console.log(require('../../examples/music-streaming-service/package.json').devDependencies['@playwright/test'])")
         if [ "$version" != "$example" ]; then
           echo "::error::Storybook Playwright $version and example Playwright $example must match"
           exit 1
         fi
+        # template:end
         echo "version=$version" >> "$GITHUB_OUTPUT"
 
     - name: Cache Playwright browsers

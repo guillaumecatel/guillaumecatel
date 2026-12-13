@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `bun run template` creates a project from this repository: its own names, README
+  and `meta.json`, the languages, themes and parts it chooses.
+  `template.config.ts` lists what it takes, and a CI job checks two projects
+- A rule on licenses in `CONTRIBUTING.md` and `AGENTS.md`: what can enter the
+  repository, and what is linked or downloaded instead
 - The release process in `CONTRIBUTING.md`: one tag and one version for the
   repository and its packages
 - Docker images of Storybook and Tonal, built on every CI run and pushed to the

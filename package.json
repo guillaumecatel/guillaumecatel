@@ -24,6 +24,7 @@
     "nuke": "shx rm -f bun.lock && bun run clean",
     "preinstall": "npx only-allow bun",
     "syncpack": "syncpack",
+    "template": "bun scripts/template/index.ts",
     "test": "turbo run test && bun run test:root",
     "test:root": "bun test ./turbo/generators ./scripts",
     "test:unit": "turbo run test --filter=!@guillaumecatel/storybook && bun run test:root",

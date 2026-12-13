@@ -6,8 +6,8 @@ const reports = {
   fonts: 'packages/fonts/coverage/lcov.info',
   'svelte-unit': 'packages/svelte/coverage/lcov.info',
   'svelte-components': 'apps/storybook/coverage/lcov.info',
-  'figma-plugin': 'apps/figma-plugin/coverage/lcov.info',
-  tonal: 'examples/music-streaming-service/coverage/lcov.info',
+  'figma-plugin': 'apps/figma-plugin/coverage/lcov.info', // template:only part:figma-plugin
+  tonal: 'examples/music-streaming-service/coverage/lcov.info', // template:only part:tonal
 }
 
 export function lineCoverage(lcov: string): number {
