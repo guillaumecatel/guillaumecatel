@@ -7,6 +7,7 @@ export const CARD = {
   website: 'https://guillaumecatel.com',
   email: 'hello@guillaumecatel.com',
   repository: 'guillaumecatel/guillaumecatel',
-  /** Address of the PDF, once it is online. */
-  resume: undefined as string | undefined,
+  resume: 'https://guillaumecatel.com/resume',
+  /** The theme of the card: that of my website, once it has its own. */
+  theme: 'bauhaus',
 }

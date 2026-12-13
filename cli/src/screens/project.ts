@@ -129,10 +129,14 @@ export function project(
     app.refresh()
     if (step >= 2) preview()
   }
-  const previous = () => {
-    if (step > 0) return move(step - 1)
+  /** The card has its own theme, whatever the project takes. */
+  const leave = () => {
     app.wear(theme)
     back()
+  }
+  const previous = () => {
+    if (step > 0) return move(step - 1)
+    leave()
   }
   const next = async () => {
     const m = app.messages
@@ -165,7 +169,7 @@ export function project(
       }
       return move(step + 1)
     }
-    app.go(creation(app, template, answers, back))
+    app.go(creation(app, template, answers, leave))
   }
   const toggle = () => {
     const key = choice()
@@ -236,8 +240,11 @@ export function project(
         input,
       )
     })
-    // Once the nodes are on screen.
-    queueMicrotask(() => inputs[asked[focus] as Field]?.focus())
+    // Once the nodes are on screen, unless others took their place meanwhile.
+    const focused = inputs[asked[focus] as Field]
+    queueMicrotask(() => {
+      if (focused && !focused.isDestroyed) focused.focus()
+    })
     return nodes
   }
 
@@ -370,9 +377,6 @@ export function project(
         cursor = (cursor + (key === 'down' ? 1 : count - 1)) % count
         app.refresh()
         if (name() === 'themes') preview()
-      } else if (key === 't') {
-        // The themes are previewed from their list.
-        return name() === 'themes'
       } else return false
       return true
     },

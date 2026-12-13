@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A full-screen card in the terminal: portfolio, project, resume and contact,
   in English and French, with the keyboard or the mouse
-- The three themes of the design system, in light and dark, each with its own
-  animated picture
+- One animated picture per theme of the design system, in light and dark: the
+  card wears one, and a project previews them all
 - "Start a project": the questions of the template, the themes previewed live,
   then the creation step by step

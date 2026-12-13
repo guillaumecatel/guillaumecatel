@@ -1,6 +1,6 @@
 import type { App, Screen } from '../app'
 import { CARD } from '../identity'
-import { open } from '../open'
+import { copy, open } from '../open'
 import { project } from './project'
 
 interface Item {
@@ -17,18 +17,25 @@ export function home(app: App, from?: string, selected = 0): Screen {
     notice = text
     app.refresh()
   }
+  const visit = async (url: string) => {
+    const { opened, not_opened } = app.messages
+    tell((await open(url)) ? opened(url) : not_opened(url))
+  }
+  const write = async () => {
+    // The system says the mail is open even when the application it gives the
+    // address to shows nothing, as a browser without a webmail does.
+    const copied = await copy(CARD.email)
+    open(`mailto:${CARD.email}`)
+    const { mail, mail_copied } = app.messages
+    tell(`${mail(CARD.email)}${copied ? `\n${mail_copied}` : ''}`)
+  }
   const items = (): Item[] => {
     const m = app.messages
     return [
       {
         label: m.portfolio,
         hint: m.portfolio_hint,
-        run: async () =>
-          tell(
-            (await open(CARD.website))
-              ? m.opened(CARD.website)
-              : m.not_opened(CARD.website),
-          ),
+        run: () => visit(CARD.website),
       },
       {
         label: m.project,
@@ -39,24 +46,12 @@ export function home(app: App, from?: string, selected = 0): Screen {
       {
         label: m.resume,
         hint: m.resume_hint,
-        run: async () => {
-          if (!CARD.resume) return tell(m.resume_soon)
-          tell(
-            (await open(CARD.resume))
-              ? m.opened(CARD.resume)
-              : m.not_opened(CARD.resume),
-          )
-        },
+        run: () => visit(CARD.resume),
       },
       {
         label: m.contact,
         hint: m.contact_hint,
-        run: async () =>
-          tell(
-            (await open(`mailto:${CARD.email}`))
-              ? m.mail_opened(CARD.email)
-              : m.mail_not_opened(CARD.email),
-          ),
+        run: write,
       },
     ]
   }
@@ -142,7 +137,7 @@ export function home(app: App, from?: string, selected = 0): Screen {
           )
         }),
         ui.gap(),
-        ui.text(notice || ' ', 'accentText'),
+        ui.text(notice || ' ', 'accentText', { selectable: true }),
       ]
     },
   }

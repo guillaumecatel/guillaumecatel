@@ -53,7 +53,7 @@ describe('home', () => {
           expect(text).toContain(label)
         }
         expect(text).toContain(m.key_quit)
-        expect(text).toContain('mondrian')
+        expect(text).toContain(m.key_language)
       },
     )
   }
@@ -63,12 +63,8 @@ describe('home', () => {
     expect(await frame()).toContain('too small')
   })
 
-  test('changes the theme, the mode and the language with a key', async () => {
+  test('changes the mode and the language with a key', async () => {
     const app = await start([130, 40])
-    for (const theme of [...THEMES.slice(1), THEMES[0]]) {
-      await setup.mockInput.typeText('t')
-      expect(app.skin.theme).toBe(theme as string)
-    }
     await setup.mockInput.typeText('d')
     expect(app.skin.mode).toBe('light')
     await setup.mockInput.typeText('l')
@@ -96,6 +92,25 @@ describe('pictures', () => {
 })
 
 describe('project', () => {
+  test('previews the themes, and gives the card its own back', async () => {
+    const app = await start([130, 40])
+    setup.mockInput.pressArrow('down')
+    for (let n = 0; n < 7; n++) {
+      setup.mockInput.pressEnter()
+      await Bun.sleep(20)
+    }
+    const text = await setup.waitForFrame((value) => value.includes('Mondrian'))
+    expect(text).toContain(en.ask_themes)
+    setup.mockInput.pressArrow('up')
+    expect(app.skin.theme).toBe('mondrian')
+    for (let n = 0; n < 3; n++) {
+      setup.mockInput.pressEscape()
+      await Bun.sleep(80)
+    }
+    expect(app.skin.theme).toBe('bauhaus')
+    expect(await frame()).toContain(en.question)
+  })
+
   test('keeps letters for the fields, and checks them', async () => {
     const app = await start([130, 40])
     setup.mockInput.pressArrow('down')
