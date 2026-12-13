@@ -44,6 +44,13 @@ export const PACES = {
 export type Rhythm = keyof typeof RHYTHMS
 export type Pace = keyof typeof PACES
 
+/** The presets a project can offer: those whose theme it has. */
+export const presetsIn = <Name extends string>(
+  presets: Record<Name, string>,
+  themes: ThemeSources['themes'],
+): Name[] =>
+  (Object.keys(presets) as Name[]).filter((name) => presets[name] in themes)
+
 export interface ThemeSettings {
   accent: RampColor
   neutral: RampColor

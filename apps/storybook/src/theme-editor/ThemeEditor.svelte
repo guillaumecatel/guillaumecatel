@@ -104,29 +104,33 @@
     <div
       class="flex w-full shrink-0 flex-col gap-xl border-border p-lg max-lg:border-b lg:w-auto lg:max-w-layout-sm lg:basis-1/3 lg:overflow-y-auto lg:border-e"
     >
-      <!-- Outside of the blocks below, rendered again in each language: the
-           focus stays on the switch. -->
-      <SegmentGroup.Root
-        size="sm"
-        orientation="horizontal"
-        value={locale}
-        onValueChange={({ value }) => changeLocale(value)}
-      >
-        <SegmentGroup.Label
-          >{m.theme_editor_form_language({}, { locale })}</SegmentGroup.Label
+      {#if locales.length > 1}
+        <!-- Outside of the blocks below, rendered again in each language: the
+             focus stays on the switch. -->
+        <SegmentGroup.Root
+          size="sm"
+          orientation="horizontal"
+          value={locale}
+          onValueChange={({ value }) => changeLocale(value)}
         >
-        <SegmentGroup.Indicator />
-        {#each locales as name (name)}
-          <SegmentGroup.Item
-            value={name}
-            lang={name}
+          <SegmentGroup.Label
+            >{m.theme_editor_form_language({}, { locale })}</SegmentGroup.Label
           >
-            <SegmentGroup.ItemText>{languageName(name)}</SegmentGroup.ItemText>
-            <SegmentGroup.ItemControl />
-            <SegmentGroup.ItemHiddenInput />
-          </SegmentGroup.Item>
-        {/each}
-      </SegmentGroup.Root>
+          <SegmentGroup.Indicator />
+          {#each locales as name (name)}
+            <SegmentGroup.Item
+              value={name}
+              lang={name}
+            >
+              <SegmentGroup.ItemText
+                >{languageName(name)}</SegmentGroup.ItemText
+              >
+              <SegmentGroup.ItemControl />
+              <SegmentGroup.ItemHiddenInput />
+            </SegmentGroup.Item>
+          {/each}
+        </SegmentGroup.Root>
+      {/if}
 
       {#key locale}
         <div class="flex flex-col gap-sm">

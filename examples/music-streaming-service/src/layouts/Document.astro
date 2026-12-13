@@ -7,6 +7,7 @@ import {
   BAR_COLORS,
   preferenceAttributes,
   readPreferences,
+  THEME_FONTS,
 } from '#/lib/preferences'
 
 import {
@@ -56,6 +57,7 @@ const dir = getTextDirection(locale)
 // page), set on `<html>` by the server: the page shows in them from its first frame.
 const preferences = readPreferences(Astro.cookies)
 const modifiers = preferenceAttributes(preferences)
+const fonts = THEME_FONTS[preferences.theme]
 /** The browser's bar: the canvas of the theme, in the mode chosen or the system's. */
 const bar = BAR_COLORS[preferences.theme]
 const barColors: { color: string; media?: string }[] =
@@ -105,15 +107,19 @@ const structuredData = jsonLd
     -->
     <Font
       cssVariable="--font-instrument-sans"
-      preload={preferences.theme !== 'cherry-blossom' && [{ style: 'normal' }]}
+      preload={fonts.includes('--font-instrument-sans') && [
+        { style: 'normal' },
+      ]}
     />
     <Font
       cssVariable="--font-geist"
-      preload={preferences.theme === 'cherry-blossom' && [{ style: 'normal' }]}
+      preload={fonts.includes('--font-geist') && [{ style: 'normal' }]}
     />
     <Font
       cssVariable="--font-instrument-serif"
-      preload={preferences.theme === 'mondrian' && [{ style: 'normal' }]}
+      preload={fonts.includes('--font-instrument-serif') && [
+        { style: 'normal' },
+      ]}
     />
     <meta
       name="description"
@@ -235,9 +241,18 @@ const structuredData = jsonLd
       )
     </script>
     <script>
+      import {
+        baseLocale,
+        locales,
+      } from '../../../../project.inlang/settings.json'
+
+      const prefixes = locales.filter((locale) => locale !== baseLocale)
+      const worker = new URLSearchParams(
+        prefixes.map((locale) => ['locale', locale]),
+      )
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         navigator.serviceWorker
-          .register('/service-worker.js')
+          .register(`/service-worker.js?${worker}`)
           .then(async () => {
             const registration = await navigator.serviceWorker.ready
             const savePage = () =>

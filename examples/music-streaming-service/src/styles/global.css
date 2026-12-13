@@ -8,24 +8,29 @@
  * move when it loads. The app shows no code, so it does not load the mono
  * family.
  */
-:root:not([data-theme]),
+/* template:if theme:bauhaus */
 [data-theme="bauhaus"] {
   --ds-font-family-sans: var(--font-instrument-sans);
   --ds-font-family-display: var(--font-instrument-sans);
   --ds-font-family-label: var(--font-instrument-sans);
 }
+/* template:end */
 
+/* template:if theme:cherry-blossom */
 [data-theme="cherry-blossom"] {
   --ds-font-family-sans: var(--font-geist);
   --ds-font-family-display: var(--font-geist);
   --ds-font-family-label: var(--font-geist);
 }
+/* template:end */
 
+/* template:if theme:mondrian */
 [data-theme="mondrian"] {
   --ds-font-family-sans: var(--font-instrument-sans);
   --ds-font-family-display: var(--font-instrument-serif);
   --ds-font-family-label: var(--font-instrument-sans);
 }
+/* template:end */
 
 /*
  * The design system's modules the app imports, and what they share: Tailwind

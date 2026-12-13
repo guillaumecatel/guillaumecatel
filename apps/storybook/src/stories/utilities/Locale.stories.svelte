@@ -8,6 +8,17 @@
   import type { ComponentProps } from 'svelte'
 
   import { m } from '../../translations/messages.js'
+  import {
+    baseLocale,
+    getTextDirection,
+    locales,
+  } from '../../translations/runtime.js'
+
+  // Another language than the one of the tests, from right to left if any.
+  const translated =
+    locales.find((locale) => getTextDirection(locale) === 'rtl') ??
+    locales.find((locale) => locale !== baseLocale) ??
+    baseLocale
 
   type Args = Omit<ComponentProps<typeof Locale.Provider>, 'children'>
 
@@ -61,13 +72,17 @@
 
 <Story
   name="Toolbar language"
-  globals={{ locale: 'ar' }}
+  globals={{ locale: translated }}
   play={async ({ canvas, canvasElement }) => {
     const html = canvasElement.ownerDocument.documentElement
     // The Language menu translates the messages and sets lang and dir.
-    await expect(html).toHaveAttribute('lang', 'ar')
-    await expect(html).toHaveAttribute('dir', 'rtl')
-    await expect(canvas.getByText('مرحبا بالعالم Ada')).toBeVisible()
+    await expect(html).toHaveAttribute('lang', translated)
+    await expect(html).toHaveAttribute('dir', getTextDirection(translated))
+    await expect(
+      canvas.getByText(
+        m.example_message({ username: 'Ada' }, { locale: translated }),
+      ),
+    ).toBeVisible()
   }}
 >
   {#snippet template()}

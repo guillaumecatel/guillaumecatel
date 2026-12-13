@@ -36,7 +36,7 @@ bunx playwright install chromium
 ## Themes
 
 The toolbar has one menu per choice of the design tokens — **Theme** (the
-identity: bauhaus, cherry-blossom, mondrian), **Mode** (light, dark), **Contrast** (standard, high,
+identity), **Mode** (light, dark), **Contrast** (standard, high,
 low), **Density**, **Motion** — generated from
 `@guillaumecatel/design-tokens/modifiers`, and a **Layout** menu rendering the
 story once per mode and contrast, side by side. The decorator (`.storybook/ThemeRoot.svelte`)
@@ -52,11 +52,11 @@ enter and exit animations do not race the assertions.
 Three more variants cover the other choices, two at a time, without running
 every combination (`VARIANTS` in `vite.config.ts`):
 
-| Project                          | What it runs in                       |
-| -------------------------------- | ------------------------------------- |
-| `storybook:cherry-blossom-phone` | Cherry Blossom on a phone, 320px wide |
-| `storybook:mondrian-compact`     | Mondrian in dark, in compact density  |
-| `storybook:arabic`               | Arabic, from right to left            |
+| Project                           | What it runs in                             |
+| --------------------------------- | ------------------------------------------- |
+| `storybook:<second theme>-phone`  | The second theme on a phone, 320px wide     |
+| `storybook:<third theme>-compact` | The third theme in dark, in compact density |
+| `storybook:arabic`                | Arabic, from right to left                  |
 
 A play function must hold in all of them: query by message, read spacing and
 arrow keys through `src/helpers/play.ts`. When it cannot, a tag leaves the story
@@ -136,8 +136,8 @@ docs, examples and tests can be read in every locale:
 - keys are flat snake_case, prefixed by the story or example that owns them
   (`button_save_changes`, `erp_nav_dashboard`, `landing_hero_title`), or
   `common_` when several stories share them (`common_cancel`, `common_save`);
-- the English text is the reference: tests and visual baselines run
-  in `en`, and once more in `ar`;
+- the base language is the reference: tests and visual baselines run in it, and
+  once more in `ar`;
 - data defined at module level keeps the message function (`title:
   m.accordion_returns_title`) and the template calls it (`{item.title()}`),
   so the text follows the toolbar locale; numbers, currencies and dates are
@@ -211,9 +211,11 @@ scripts/
 - When a story needs a hook that must run during component initialization
   (`useTour`, `useListCollection`…), render an example component from
   `src/helpers`.
+<!-- template:if part:storybook-examples -->
 - Screens composing several components go to `src/stories/examples`, titled
   `Examples/<Name>`, with `layout: 'fullscreen'`. They use the components and
   the design tokens only, and their play function covers the main user path.
+<!-- template:end -->
 
 New components and their story skeleton are created with the
 `svelte-component` generator (`bun run gen` from the root).

@@ -52,6 +52,7 @@ test('a public catalog copy survives offline and returns online', async ({
   await expect(page.getByText('Offline copy')).not.toBeVisible()
 })
 
+// template:if locale:ar
 test('the offline fallback follows the Arabic locale and direction', async ({
   page,
   context,
@@ -75,6 +76,7 @@ test('the offline fallback follows the Arabic locale and direction', async ({
   await page.getByRole('link', { name: /Test Album/ }).click()
   await expect(page.getByText('نسخة دون اتصال')).toBeVisible()
 })
+// template:end
 
 for (const mode of ['unavailable', 'denied', 'success'] as const) {
   test(`copy link reports ${mode}`, async ({ page }) => {

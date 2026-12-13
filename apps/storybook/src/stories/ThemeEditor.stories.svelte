@@ -2,6 +2,7 @@
   lang="ts"
   module
 >
+  import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
   import { defineMeta } from '@storybook/svelte-vite'
   import { strFromU8, unzipSync } from 'fflate'
   import { expect, fireEvent, spyOn, waitFor, within } from 'storybook/test'
@@ -9,7 +10,15 @@
   import { arrowsOf } from '../helpers/play'
   import ThemeEditor from '../theme-editor/ThemeEditor.svelte'
   import { m } from '../translations/messages.js'
-  import { getLocale } from '../translations/runtime.js'
+  import { getLocale, locales } from '../translations/runtime.js'
+
+  /** Themes of the project, the default one first. */
+  const themes: string[] =
+    modifiers.find(({ name }) => name === 'theme')?.contexts ?? []
+  const last = themes.at(-1) ?? ''
+  /** A language in its own name: Français. */
+  const nameOf = (locale: string) =>
+    new Intl.DisplayNames([locale], { type: 'language' }).of(locale)
 
   const { Story } = defineMeta({
     title: 'Theme editor',
@@ -69,6 +78,8 @@
     })
 
     await step('The animations play when they change', async () => {
+      // The slow pace is the one of this theme.
+      if (!themes.slice(1).includes('cherry-blossom')) return
       await userEvent.click(
         canvas.getByRole('button', { name: m.theme_editor_form_rhythm() }),
       )
@@ -89,22 +100,21 @@
     })
 
     await step('Another base resets the settings', async () => {
-      await choose(m.theme_editor_form_base(), 'mondrian')
+      if (themes.length < 2) return
+      await choose(m.theme_editor_form_base(), last)
       await expect(select(m.theme_editor_form_action())).toHaveTextContent(
         m.theme_editor_form_as_base(),
       )
-      await expect(light).toHaveAttribute('data-theme', 'mondrian')
+      await expect(light).toHaveAttribute('data-theme', last)
     })
 
     await step('The name must be new', async () => {
       const name = canvas.getByRole('textbox', {
         name: m.theme_editor_form_name(),
       })
-      await fireEvent.input(name, { target: { value: 'mondrian' } })
+      await fireEvent.input(name, { target: { value: last } })
       await expect(
-        await canvas.findByText(
-          m.theme_editor_form_name_taken({ name: 'mondrian' }),
-        ),
+        await canvas.findByText(m.theme_editor_form_name_taken({ name: last })),
       ).toBeVisible()
       await userEvent.click(
         canvas.getByRole('button', { name: m.theme_editor_form_export() }),
@@ -161,7 +171,9 @@
   tags={['!dev']}
   play={async ({ canvas, canvasElement, userEvent }) => {
     const before = getLocale()
-    const next = before === 'fr' ? 'en' : 'fr'
+    const next = locales.find((locale) => locale !== before)
+    // A project in one language has no switch.
+    if (!next) return
     const hue = () =>
       canvas
         .getByRole('slider', { name: m.theme_editor_form_accent_hue() })
@@ -173,7 +185,7 @@
     await waitFor(() => expect(hue()).toBe('0'))
 
     await userEvent.click(
-      canvas.getByText(next === 'fr' ? 'Français' : 'English'),
+      canvas.getByText(new RegExp(`^${nameOf(next)}$`, 'i')),
     )
     // The messages are now read in the other language.
     await expect(
@@ -190,6 +202,7 @@
   }}
 />
 
+<!-- template:if theme:cherry-blossom -->
 <Story
   name="Low contrasts"
   tags={['!dev']}
@@ -223,3 +236,4 @@
     ).toBeVisible()
   }}
 />
+<!-- template:end -->

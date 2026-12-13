@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The addresses, the offline pages and the settings follow the languages and the
+  themes of the project: without Arabic, the service worker no longer fails to
+  install
 - The settings put each label above its choices on a phone, where it was cut
 - On a 320px screen, the theme choice and the tabs of the search stay in the page
 - The focus ring of the library's groups, in the sidebar, is no longer cut

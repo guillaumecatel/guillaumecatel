@@ -1,7 +1,11 @@
 <script lang="ts">
+  import { themes } from '@guillaumecatel/design-tokens/sources'
   import {
     BORDER_WIDTHS,
+    PACES,
     type Pace,
+    presetsIn,
+    RHYTHMS,
     type Rhythm,
     type ThemeFiles,
     type ThemeSettings,
@@ -103,15 +107,16 @@
     { value: 'normal', label: m.theme_editor_form_pace_normal() },
     { value: 'slow', label: m.theme_editor_form_pace_slow() },
   ]
-  /** Presets, after the base when it matches none of them. */
+  /** Presets of the themes of the project, after the base when it matches none. */
   const presets = <Value extends string>(
     options: { value: Value; label: string }[],
+    available: Value[],
     current: Value | 'base',
   ) => [
     ...(current === 'base'
       ? [{ value: 'base' as const, label: m.theme_editor_form_as_base() }]
       : []),
-    ...options,
+    ...options.filter(({ value }) => available.includes(value)),
   ]
 
   const degrees = (value: number) => `${Math.round(value)}°`
@@ -317,14 +322,14 @@
     label={m.theme_editor_form_spacing()}
     helper={m.theme_editor_form_spacing_help()}
     value={settings.rhythm}
-    options={presets(rhythms, initial.rhythm)}
+    options={presets(rhythms, presetsIn(RHYTHMS, themes), initial.rhythm)}
     onchange={(rhythm) => update({ rhythm })}
   />
   <Choice
     label={m.theme_editor_form_pace()}
     helper={m.theme_editor_form_pace_help()}
     value={settings.pace}
-    options={presets(paces, initial.pace)}
+    options={presets(paces, presetsIn(PACES, themes), initial.pace)}
     onchange={(pace) => update({ pace })}
   />
   <MotionDemo

@@ -10,6 +10,14 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, waitFor } from 'storybook/test'
 
+  // One mode root per theme, in another mode and density each time.
+  const themes = modifiers.find(({ name }) => name === 'theme')?.contexts ?? []
+  const roots = themes.map((theme, index) => ({
+    theme,
+    mode: index % 2 ? 'dark' : 'light',
+    density: index % 2 ? 'compact' : 'comfortable',
+  }))
+
   const { Story } = defineMeta({
     title: 'Foundations/Themes',
     parameters: {
@@ -92,11 +100,7 @@
 <Story name="Nested mode roots">
   {#snippet template()}
     <div class="grid gap-lg md:grid-cols-3">
-      {#each [
-        { theme: 'bauhaus', mode: 'light', density: 'comfortable' },
-        { theme: 'cherry-blossom', mode: 'dark', density: 'compact' },
-        { theme: 'mondrian', mode: 'light', density: 'comfortable' },
-      ] as root (root.theme)}
+      {#each roots as root (root.theme)}
         <section
           data-theme={root.theme}
           data-mode={root.mode}
