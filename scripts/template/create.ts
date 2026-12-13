@@ -3,7 +3,7 @@
  * under the names, in the languages and with the themes of the project.
  * Nothing is installed: `index.ts` is the command, and the CLI will be another.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, lstatSync } from 'node:fs'
 import {
   lstat,
   mkdir,
@@ -27,6 +27,8 @@ export interface Choices {
   themes: string[]
   /** Parts of `template.config.ts` to include. */
   parts: string[]
+  /** Version of the template, when this is a download without its history. */
+  commit?: string
 }
 
 interface Json {
@@ -89,8 +91,23 @@ export function choiceErrors(choices: Choices, offered: Available) {
   return errors
 }
 
-/** The files of Git, with those not committed yet. */
+/**
+ * The files of Git, with those not committed yet. A download of the repository
+ * has no history, and only holds those files.
+ */
 export function repositoryFiles() {
+  if (!existsSync(join(root, '.git'))) {
+    const paths = new Bun.Glob('**/*').scanSync({
+      cwd: root,
+      dot: true,
+      // A link to a folder is a file for Git.
+      onlyFiles: false,
+      followSymlinks: false,
+    })
+    return [...paths].filter(
+      (path) => !lstatSync(join(root, path)).isDirectory(),
+    )
+  }
   const { stdout } = Bun.spawnSync(
     ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
     { cwd: root },
@@ -154,7 +171,7 @@ function jsonEdits(
   return {
     'meta.json': () => meta,
     'package.json': ({ scripts, workspaces, ...manifest }: Manifest) => {
-      const { template: _, ...others } = scripts ?? {}
+      const { cli: _cli, template: _template, ...others } = scripts ?? {}
       return {
         ...manifest,
         ...version,
@@ -175,6 +192,8 @@ function jsonEdits(
       ...others,
       ignore: ignore.filter(
         (name) =>
+          // The CLI, which keeps the name of this repository.
+          name.startsWith('@') &&
           (has('apps/figma-plugin/') || !name.endsWith('/figma-plugin')) &&
           (has('examples/') || !name.endsWith('-example')),
       ),
@@ -245,12 +264,12 @@ const git = (...args: string[]) =>
     .trim()
 
 /** `meta.json` of the project, with where it comes from, to update it later. */
-const metaOf = ({ identity, themes, locales, parts }: Choices) => ({
+const metaOf = ({ identity, themes, locales, parts, commit }: Choices) => ({
   ...identity,
   template: {
     repository: undefined as string | undefined,
-    version: git('describe', '--tags', '--abbrev=0') || null,
-    commit: git('rev-parse', 'HEAD'),
+    version: commit ? null : git('describe', '--tags', '--abbrev=0') || null,
+    commit: commit ?? git('rev-parse', 'HEAD'),
     themes,
     locales,
     parts,

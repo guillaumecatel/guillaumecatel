@@ -12,7 +12,7 @@ export default {
       // still needs the JavaScript API of TypeScript 6 in the packages.
       label: 'TypeScript 7 at the root',
       dependencies: ['typescript'],
-      packages: ['guillaumecatel'],
+      packages: ['@guillaumecatel/monorepo'],
       pinVersion: '7.0.2',
     },
     {

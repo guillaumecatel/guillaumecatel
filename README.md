@@ -27,6 +27,7 @@ performance, SEO, and code that AI agents can work with.
 | [`apps/storybook`](./apps/storybook)                                     | Documentation of the tokens and components, tested in every theme                                                |
 | [`apps/figma-plugin`](./apps/figma-plugin)                               | A Figma plugin that generates the variables, styles and components from the same tokens                          |
 | [`examples/music-streaming-service`](./examples/music-streaming-service) | Tonal, a music app in Astro and Svelte, built with the design system                                             |
+| [`cli`](./cli)                                                           | `bunx guillaumecatel`: my card in the terminal, which also starts projects from the template                     |
 
 ## See it
 

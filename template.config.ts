@@ -26,6 +26,7 @@ export default {
     '.changeset/*.md',
     'README.md',
     'ROADMAP.md',
+    'cli/**',
     'inspirations/**',
     'projects/**',
     'scripts/template/**',
@@ -80,6 +81,7 @@ export default {
       file: 'CONTRIBUTING.md',
       starts: [
         '├── ROADMAP.md',
+        '├── cli/',
         '├── scripts/',
         '│   └── template/',
         '├── template.config.ts',

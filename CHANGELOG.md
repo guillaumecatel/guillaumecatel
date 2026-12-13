@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `cli`: `bunx guillaumecatel`, a card in the terminal which also creates
+  projects. It stays out of them, and the root package is now named
+  `@guillaumecatel/monorepo`
 - `bun run template` creates a project from this repository: its own names, README
   and `meta.json`, the languages, themes and parts it chooses.
   `template.config.ts` lists what it takes, and a CI job checks two projects

@@ -17,6 +17,7 @@
   "ignore": [
     "@guillaumecatel/figma-plugin",
     "@guillaumecatel/music-streaming-service-example",
-    "@guillaumecatel/storybook"
+    "@guillaumecatel/storybook",
+    "guillaumecatel"
   ]
 }

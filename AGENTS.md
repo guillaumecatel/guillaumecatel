@@ -25,6 +25,7 @@ design system:
 | `apps/storybook`                   | Storybook 11: docs, tests in 6 schemes and 3 variants, visual baselines, i18n       |
 | `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components   | <!-- template:only part:figma-plugin --> |
 | `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components   | <!-- template:only part:tonal -->        |
+| `cli`                              | `bunx guillaumecatel`: card in the terminal, creates projects from the template     | <!-- template:only repository -->        |
 | `turbo/generators`                 | `typescript-package` and `svelte-component` generators                              |
 
 Each workspace has a README with the details: read it before changing that
