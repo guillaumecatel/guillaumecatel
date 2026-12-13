@@ -12,6 +12,9 @@
 
   type Args = ComponentProps<typeof Avatar.Root>
 
+  /** An empty image: it fails at once, without waiting for a server. */
+  const BROKEN_IMAGE = 'data:image/png;base64,'
+
   const { Story } = defineMeta({
     title: 'Components/Avatar',
     component: Avatar.Root,
@@ -67,7 +70,7 @@
   }}
 >
   {#snippet template(args)}
-    {@render avatar(args, '/images/missing.png')}
+    {@render avatar(args, BROKEN_IMAGE)}
   {/snippet}
 </Story>
 
@@ -86,7 +89,7 @@
   {#snippet template(args)}
     <Avatar.Root {...args}>
       <Avatar.Image
-        src="/images/missing.png"
+        src={BROKEN_IMAGE}
         alt={m.common_user_name()}
       />
       <Avatar.Fallback
