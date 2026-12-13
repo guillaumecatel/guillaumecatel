@@ -12,9 +12,9 @@ It is also where I practice what I care about: design systems, accessibility,
 performance, SEO, and code that AI agents can work with.
 
 > [!NOTE]
-> This is a work in progress. The design system is usable today; starting a
-> project from it still takes some manual work. The [roadmap](./ROADMAP.md)
-> says what I plan next.
+> This is a work in progress. The design system is usable today, and
+> one command [starts a project](#start-a-project) from it. The
+> [roadmap](./ROADMAP.md) says what I plan next.
 
 ## What is in here
 
@@ -132,6 +132,20 @@ cd examples/music-streaming-service && bun run dev  # Tonal, on localhost:4321
 
 The structure of the repository, its scripts, generators and tests are
 described in [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Start a project
+
+From a clone of this repository:
+
+```bash
+bun run template ../my-project --author "Ada Lovelace" --email ada@example.com \
+  --locales fr,en --themes mondrian,bauhaus --without tonal
+```
+
+The project has its own names, README, languages and themes, with Storybook and
+the whole tooling. It already passes its lint, its tests and its build. Run the
+command without arguments for the options, or read
+[how it works](./CONTRIBUTING.md#template).
 
 ## Roadmap
 

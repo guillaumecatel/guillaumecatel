@@ -121,9 +121,65 @@ jobs:
       - name: Build
         run: bun run build
 
+      # template:if part:tonal
       - name: Browser tests
         working-directory: examples/music-streaming-service
         run: bun run test:e2e
+      # template:end
+  # template:if repository
+  # A project created from this repository passes the same checks: one with
+  # everything, one with the fewest choices, in another language and theme.
+  template:
+    name: Template (${{ matrix.name }})
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: complete
+            options: --themes cherry-blossom,mondrian --locales en,fr
+          - name: smallest
+            options: >-
+              --themes mondrian --locales fr
+              --without tonal,figma-plugin,storybook-examples
+
+    env:
+      PROJECT: ${{ github.workspace }}/../atelier
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Setup Playwright
+        uses: ./.github/actions/playwright
+
+      - name: Create the project
+        run: >
+          bun run template "$PROJECT" --no-skills
+          --author "Ada Lovelace" --email ada@example.com
+          ${{ matrix.options }}
+
+      - name: Lint
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          bun biome ci .
+          bun syncpack format --check && bun syncpack lint
+          bun run check:i18n
+
+      - name: Typecheck, unit tests and build
+        working-directory: ${{ env.PROJECT }}
+        run: bun run typecheck && bun run test:unit && bun run build
+
+      - name: Stories
+        working-directory: ${{ env.PROJECT }}/apps/storybook
+        run: bunx vitest run --project=storybook
+  # template:end
 
   visual:
     name: Visual regression
@@ -178,8 +234,8 @@ jobs:
           path: apps/storybook/.vitest/attachments
           if-no-files-found: ignore
 
-  # Storybook and Tonal as Docker images: built on every run, pushed to the
-  # GitHub registry from main, once the tests pass.
+  # The applications as Docker images: built on every run, pushed to the GitHub
+  # registry from main, once the tests pass.
   images:
     name: Docker image (${{ matrix.name }})
     needs: [quality, stories, build, visual]
@@ -195,8 +251,10 @@ jobs:
         include:
           - name: storybook
             dockerfile: apps/storybook/Dockerfile
+          # template:if part:tonal
           - name: tonal
             dockerfile: examples/music-streaming-service/Dockerfile
+          # template:end
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/${{ matrix.name }}
 

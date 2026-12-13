@@ -38,9 +38,22 @@ against `main`. [Releases](#releases) are cut from a tag.
   build checks the token architecture and WCAG 2.2 AA contrast. Removing or
   renaming a token is a breaking change.
 - **Stories**: one stories file per component. Text comes from the translation
-  messages in `translations/` (English, French and Arabic): see
+  messages in `translations/`, one file per language: see
   [apps/storybook](./apps/storybook/README.md).
 - **Packages**: create them with `bun run gen` (`typescript-package`).
+
+## Licenses
+
+Check the license of anything made by someone else before adding it: a
+dependency, a font, an image, a skill, a piece of code. A public repository
+without a license gives no right to copy it.
+
+- **In the repository**: only what can be redistributed (MIT, Apache 2.0, ISC,
+  BSD, SIL OFL), with its license or notice next to it.
+- **Anything else**: link to it, or download it with a command, like the agent
+  skills (`bunx skills install`).
+
+Name the source and the license in the pull request.
 
 ## Checks
 
@@ -105,7 +118,7 @@ Changes to the tooling and the workspace setup go in the root
 
 A release is a tag on `main`: `v0.2.0` names the state of the whole repository.
 The packages share that version (`fixed` in `.changeset/config.json`), even those
-that did not change. They are not published to npm: a project starts from a tag.
+that did not change. They are not published to npm.
 
 Versions follow [Semantic Versioning](https://semver.org). The changesets choose
 the next one: the highest bump among them.
@@ -128,8 +141,7 @@ the next one: the highest bump among them.
    ```
 
 3. Set the same version in the root `package.json`. In the hand-written
-   changelogs (root, `apps/storybook`, `apps/figma-plugin`,
-   `examples/music-streaming-service`), rename `[Unreleased]` to
+   changelogs (root, `apps/*`, `examples/*`), rename `[Unreleased]` to
    `[0.2.0] - YYYY-MM-DD` and add an empty `[Unreleased]` above it.
 4. Read the changelogs as someone who upgrades: breaking changes first, each with
    what to do.
@@ -150,11 +162,13 @@ changelogs. Never move or reuse a pushed tag: fix it with the next patch.
 
 ### Use and compare
 
+<!-- template:if repository -->
 Start a project from a version:
 
 ```bash
 git clone --depth 1 --branch v0.2.0 https://github.com/guillaumecatel/guillaumecatel.git my-project
 ```
+<!-- template:end -->
 
 Compare two versions, from a clone with the tags:
 
@@ -190,6 +204,8 @@ prepare and tag `v0.2.1` from that branch. Merge it into `main` afterwards.
 │   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
 │   ├── fonts/               # Font files, @font-face stylesheets and manifest
 │   └── tsconfigs/           # Shared TypeScript configurations
+├── scripts/
+│   └── template/            # Creates a project from this repository (see Template)
 ├── turbo/
 │   └── generators/          # Turborepo generators and Handlebars templates
 │       ├── svelte-component.ts      # Ark UI component wrapper generator
@@ -203,6 +219,7 @@ prepare and tag `v0.2.1` from that branch. Merge it into `main` afterwards.
 ├── lefthook.yml             # Git hooks
 ├── meta.json                # Project metadata (scope, author, license...) used by generators
 ├── patches/                 # Bun patches of third-party packages (see below)
+├── template.config.ts      # What a project created from here takes
 ├── syncpack.config.ts       # Dependency version consistency rules
 ├── tsconfig.json            # Root TypeScript configuration
 └── turbo.json               # Turborepo pipeline
@@ -271,7 +288,7 @@ analysis is currently incomplete where source usages cannot be resolved.
 | `packages/fonts`: `bun test`                           | Declared font files exist, weight axes match the files, CSS generation   |
 | `apps/storybook`: `bun run test`                       | Play functions and axe checks of every story in every scheme, coverage   |
 | `apps/storybook`: `bun run test:visual:docker`         | Screenshots against the Linux baselines, in the CI's Playwright image    |
-| `examples/music-streaming-service`: `bun run test:e2e` | Production offline and clipboard journeys in Chromium (build first)      |
+| `examples/music-streaming-service`: `bun run test:e2e` | Production offline and clipboard journeys in Chromium (build first)      | <!-- template:only part:tonal --> |
 
 `bun run typecheck` checks every workspace, then the root configs and the
 generators (`typecheck:root`, TypeScript 7), which belong to no workspace.
@@ -289,8 +306,8 @@ visual change and commit the updated `__screenshots__`.
 | [Svelte](packages/svelte) — components exercised by Storybook                        | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-components.svg) |
 | [Svelte](packages/svelte) — tested scripts and utilities                             | ![Svelte unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-unit.svg)            |
 | [Storybook](apps/storybook) — coverage of Svelte components, not of Storybook itself | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-components.svg) |
-| [Tonal](examples/music-streaming-service) — loaded code in Bun unit tests            | ![Tonal unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/tonal.svg)                   |
-| [Figma plugin](apps/figma-plugin) — loaded code in Bun unit tests                    | ![Figma plugin unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/figma-plugin.svg)     |
+| [Tonal](examples/music-streaming-service) — loaded code in Bun unit tests            | ![Tonal unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/tonal.svg)                   | <!-- template:only part:tonal -->        |
+| [Figma plugin](apps/figma-plugin) — loaded code in Bun unit tests                    | ![Figma plugin unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/figma-plugin.svg)     | <!-- template:only part:figma-plugin --> |
 | [TypeScript configs](packages/tsconfigs) — configuration only                        | Not applicable                                                                                                                             |
 
 Badges show the line coverage from the latest successful CI on `main`, and
@@ -298,14 +315,41 @@ appear after its first publication to the `badges` branch. Bun measures only
 files loaded by the tests: these figures do not represent unimported files.
 Badges use covered lines divided by total lines in LCOV; Bun's console summary
 instead averages per-file percentages, so its number can differ.
-Tonal's unit figure excludes Astro pages and browser journeys. Coverage is not
-a measure of visual, accessibility or end-to-end test completeness.
+Coverage is not a measure of visual, accessibility or end-to-end test completeness.
 
 The CI publishes only the generated SVGs, never the detailed reports, to the
 `badges` branch. Publishing requires Actions to have permission to write that
 branch. Raw badge URLs require a publicly readable repository; private
 repositories need an authenticated badge host. GitHub may cache badge images.
-Template users should replace the repository owner and name in badge URLs.
+
+<!-- template:if repository -->
+### Template
+
+A project takes the design system, Storybook and the tooling of this repository
+under its own names:
+
+```bash
+bun run template ../my-project --author "Ada Lovelace" --email ada@example.com \
+  --locales fr,en --themes mondrian --without tonal,figma-plugin
+```
+
+The first language is the base one, the first theme the default one. Run the
+command without arguments for every option. The project installs, then passes the
+checks of the CI; the `template` job creates two of them on every run.
+
+- **What it takes**: every file of Git, except those `template.config.ts` keeps
+  here or ties to a part, a theme or a language.
+- **Names**: those of `meta.json` are replaced everywhere, and the project gets
+  its own `meta.json`, which the generators read. Its `template` key records the
+  version and the choices, to update the project later.
+- **Blocks**: a comment marks what depends on a choice in a shared file, between
+  `template:if <condition>` and `template:end`, or at the end of a line with
+  `template:only <condition>`. The conditions are `part:<name>`,
+  `theme:<name>`, `locale:<name>`, `themes:all` and `repository` (never in a
+  project). Prefer code that reads the list of themes or languages.
+- **Written for the project**: its README (`scripts/template/files`) and empty
+  changelogs. The MIT notices stay, under the one of the project.
+<!-- template:end -->
 
 ### Dependency updates
 
@@ -315,8 +359,8 @@ requests. Two updates need a manual step, which the CI flags:
 
 - **Storybook** (`@storybook/svelte`, installed by `@storybook/svelte-vite`):
   regenerate the patch for the new version (`bun patch`).
-- **Playwright**: keep Storybook's `playwright` and the example's
-  `@playwright/test` versions aligned, update the image tag and
+- **Playwright**: keep the `playwright` of Storybook and the `@playwright/test` of
+  the applications aligned, update the image tag and
   `PLAYWRIGHT_IMAGE_VERSION` of the `visual` job, then regenerate the
   baselines with `test:visual:docker -u`.
 

@@ -75,8 +75,8 @@ Make the work visible and solid in real conditions.
 - [x] Document the release process
 - [x] Create a theme editor, in Storybook: the identity of a theme, a live
       preview, the contrasts checked, the token files to export
-- [ ] Prepare the template for the CLI: list what a project takes, and what
-      stays here
+- [x] Prepare the template for the CLI: list what a project takes, and what
+      stays here; create one with its own names, languages and themes
 - [ ] Publish a first tagged version from the pending changesets
 - [ ] Automate releases and deployments
 
@@ -101,11 +101,22 @@ the CI in one command.
 bunx guillaumecatel@latest   # planned, not published yet
 ```
 
-- [ ] Ask for the project name, the package scope and the parts to include
-- [ ] Copy a tagged version of the template, without my projects
-- [ ] Rename the packages and the metadata
-- [ ] Check in the CI that a generated project installs, builds and passes its
+A command that is also my business card: a full-screen terminal interface, in
+the colors of the themes.
+
+- [ ] Choose the terminal interface library (OpenTUI is the first candidate) and
+      draw it with the design tokens
+- [ ] **Create a project**: ask for the name, the scope, the languages, the themes
+      and the parts, then copy a tagged version of the template
+- [x] Check in the CI that a generated project installs, builds and passes its
       tests
+- [ ] **Portfolio**: open my website
+- [ ] **Resume**: download it as a PDF
+- [ ] **Contact**: write me an email
+- [ ] **Update a project** to a newer version of the template, from the version
+      and the choices kept in its `meta.json`
+- [ ] Publish it from 3.0.0: npm never accepts again the versions of my old
+      `guillaumecatel` package (0.0.0 to 2.4.0)
 
 **Done when** a client project starts in a few minutes, under its own name.
 
@@ -113,7 +124,5 @@ bunx guillaumecatel@latest   # planned, not published yet
 
 - **React components**: only when a project needs them. The tokens already work
   with any framework.
-- **Updating existing projects from the CLI**: it creates projects first;
-  keeping them in sync is another problem.
 - **Publishing the packages to npm**: they are used from source, inside the
   monorepo.
