@@ -32,7 +32,7 @@ const FIELDS: Partial<Record<StepName, Field[]>> = {
 }
 
 const gitConfig = (key: string) =>
-  Bun.spawnSync(['git', 'config', key], { stderr: 'ignore' })
+  Bun.spawnSync(['git', 'config', key], { env: process.env, stderr: 'ignore' })
     .stdout.toString()
     .trim()
 
