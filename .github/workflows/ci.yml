@@ -16,6 +16,61 @@ permissions:
   contents: read
 
 jobs:
+  # What the other jobs need to know: what a pull request can affect (everything,
+  # on `main`), and the Playwright image to run the browsers in.
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 5
+
+    outputs:
+      code: ${{ steps.scope.outputs.code }}
+      stories: ${{ steps.scope.outputs.stories }}
+      image: ${{ steps.playwright.outputs.image }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The merge commit of the pull request, and its base.
+          fetch-depth: 2
+
+      # Lists what is left out, so that a new folder is tested by default.
+      - name: Find what changed
+        id: scope
+        env:
+          PULL_REQUEST: ${{ github.event_name == 'pull_request' }}
+        run: |
+          docs='\.md$|(^|/)LICENSE$|^\.vscode/'
+          other="$docs|^scripts/|^turbo/generators/"
+          other="$other|^apps/cli/" # template:only repository
+          other="$other|^apps/figma-plugin/" # template:only part:figma-plugin
+          other="$other|^examples/" # template:only part:tonal
+          if [ "$PULL_REQUEST" = true ]; then
+            files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          else
+            files=everything
+          fi
+          changed() { if echo "$files" | grep -qvE "$1"; then echo true; else echo false; fi; }
+          echo "code=$(changed "$docs")" >> "$GITHUB_OUTPUT"
+          echo "stories=$(changed "$other")" >> "$GITHUB_OUTPUT"
+
+      # The image has the browsers of one version: that of the lockfile. The
+      # screenshots of `bun run test:visual:docker` are taken in the same one.
+      - name: Find the Playwright image
+        id: playwright
+        run: |
+          version=$(jq -r .devDependencies.playwright apps/storybook/package.json)
+          # template:if part:tonal
+          example=$(jq -r '.devDependencies["@playwright/test"]' examples/music-streaming-service/package.json)
+          if [ "$version" != "$example" ]; then
+            echo "::error::Storybook Playwright $version and example Playwright $example must match"
+            exit 1
+          fi
+          # template:end
+          echo "image=mcr.microsoft.com/playwright:v$version-noble" >> "$GITHUB_OUTPUT"
+
   quality:
     name: Lint, typecheck & unit tests
     runs-on: ubuntu-latest
@@ -43,6 +98,8 @@ jobs:
 
       # The stories have their own job.
       - name: Unit tests
+        # They take seconds: stop early when one hangs.
+        timeout-minutes: 4
         run: bun run test:unit
 
       - name: Upload the coverage
@@ -61,9 +118,14 @@ jobs:
   # between machines, whatever the number of variants.
   stories:
     name: Stories (${{ matrix.name }})
+    needs: plan
+    if: needs.plan.outputs.stories == 'true'
     runs-on: ubuntu-latest
+    container:
+      image: ${{ needs.plan.outputs.image }}
+      options: --ipc=host
 
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false
@@ -87,9 +149,6 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
 
-      - name: Setup Playwright
-        uses: ./.github/actions/playwright
-
       - name: Test
         working-directory: apps/storybook
         run: bun run ${{ matrix.script }}
@@ -104,9 +163,14 @@ jobs:
 
   build:
     name: Build & browser tests
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
+    container:
+      image: ${{ needs.plan.outputs.image }}
+      options: --ipc=host
 
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -114,9 +178,6 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
-
-      - name: Setup Playwright
-        uses: ./.github/actions/playwright
 
       - name: Build
         run: bun run build
@@ -131,6 +192,8 @@ jobs:
   # (`engines` of its package.json), and one that could not write the template.
   cli:
     name: CLI (Bun ${{ matrix.bun }})
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
 
     timeout-minutes: 10
@@ -164,9 +227,14 @@ jobs:
   # everything, one with the fewest choices, in another language and theme.
   template:
     name: Template (${{ matrix.name }})
+    needs: plan
+    if: needs.plan.outputs.code == 'true'
     runs-on: ubuntu-latest
+    container:
+      image: ${{ needs.plan.outputs.image }}
+      options: --ipc=host
 
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false
@@ -180,7 +248,7 @@ jobs:
               --without tonal,figma-plugin,storybook-examples
 
     env:
-      PROJECT: ${{ github.workspace }}/../atelier
+      PROJECT: /tmp/atelier
 
     steps:
       - name: Checkout
@@ -188,9 +256,6 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup
-
-      - name: Setup Playwright
-        uses: ./.github/actions/playwright
 
       - name: Create the project
         run: >
@@ -216,43 +281,23 @@ jobs:
 
   visual:
     name: Visual regression
+    needs: plan
+    if: needs.plan.outputs.stories == 'true'
     runs-on: ubuntu-latest
     # Same image as `bun run test:visual:docker`, which generates the committed
     # Linux baselines: fonts and rendering match pixel for pixel.
-    # The image tag must match the `playwright` version of apps/storybook:
-    # the first step checks it.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      image: ${{ needs.plan.outputs.image }}
       options: --ipc=host
-    env:
-      PLAYWRIGHT_IMAGE_VERSION: 1.65.2
 
-    timeout-minutes: 20
+    timeout-minutes: 12
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # setup-bun extracts Bun with `unzip`, which the Playwright image lacks.
-      - name: Install unzip
-        run: apt-get update -qq && apt-get install -y -qq unzip
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version-file: package.json
-
-      - name: Check the Playwright image
-        working-directory: apps/storybook
-        run: |
-          expected=$(bun -e "console.log(require('./package.json').devDependencies.playwright)")
-          if [ "$expected" != "$PLAYWRIGHT_IMAGE_VERSION" ]; then
-            echo "::error::Playwright $expected in apps/storybook, image v$PLAYWRIGHT_IMAGE_VERSION: update the visual job image and env"
-            exit 1
-          fi
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      - name: Setup
+        uses: ./.github/actions/setup
 
       - name: Visual tests
         working-directory: apps/storybook
@@ -271,7 +316,9 @@ jobs:
   # registry from main, once the tests pass.
   images:
     name: Docker image (${{ matrix.name }})
-    needs: [quality, stories, build, visual]
+    needs: [plan, quality, stories, build, visual]
+    # A job left out by the plan does not stop this one, a failed one does.
+    if: ${{ !failure() && !cancelled() && needs.plan.outputs.code == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

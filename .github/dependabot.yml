@@ -29,9 +29,8 @@ updates:
     groups:
       storybook:
         patterns: ["storybook", "@storybook/*"]
-      # A Playwright update also needs the image and PLAYWRIGHT_IMAGE_VERSION of
-      # the `visual` job of ci.yml (its first step fails until they match),
-      # then new baselines: `bun run test:visual:docker -u` in apps/storybook.
+      # A Playwright update also changes the image the CI runs the browsers in:
+      # take new baselines, `bun run test:visual:docker -u` in apps/storybook.
       vitest:
         patterns: ["vitest", "@vitest/*", "playwright", "@playwright/test"]
       svelte:
