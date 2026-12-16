@@ -9,7 +9,7 @@ import {
   generateComponent,
 } from './svelte-component'
 
-/** Shape of `turbo/generators/config.json`, injected into every template as `org`. */
+/** Shape of `meta.json`, injected into every template as `org`. */
 interface OrganizationConfig {
   name: string
   scope: string
@@ -25,7 +25,7 @@ const PACKAGE_NAME_PATTERN = /^[a-z][a-z0-9-]*$/
 export default function generator(plop: PlopTypes.NodePlopAPI): void {
   // Turborepo bundles this plopfile into a temporary file and makes
   // `getPlopfilePath()` return that file's *directory* (i.e. `turbo/generators`),
-  // which is also the safest way to locate the sibling `config.json`.
+  // which is also the safest way to locate the other folders.
   const generatorsDir = plop.getPlopfilePath()
   const packagesDir = join(generatorsDir, '..', '..', 'packages')
   const rootDir = join(generatorsDir, '..', '..')

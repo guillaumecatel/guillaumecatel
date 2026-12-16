@@ -143,6 +143,7 @@ the next one: the highest bump among them.
 3. Set the same version in the root `package.json`. In the hand-written
    changelogs (root, `apps/*`, `examples/*`), rename `[Unreleased]` to
    `[0.2.0] - YYYY-MM-DD` and add an empty `[Unreleased]` above it.
+   Leave the one of the CLI, which [has its own version](#release-the-cli). <!-- template:only repository -->
 4. Read the changelogs as someone who upgrades: breaking changes first, each with
    what to do.
 5. Commit as `chore(release): v0.2.0`, and open a pull request against `main`.
@@ -163,10 +164,11 @@ changelogs. Never move or reuse a pushed tag: fix it with the next patch.
 ### Use and compare
 
 <!-- template:if repository -->
-Start a project from a version:
+Start a project from a version, from a clone with the tags:
 
 ```bash
-git clone --depth 1 --branch v0.2.0 https://github.com/guillaumecatel/guillaumecatel.git my-project
+git switch --detach v0.2.0 && bun install
+bun run template ../my-project --author "Ada Lovelace" --email ada@example.com
 ```
 <!-- template:end -->
 
@@ -186,6 +188,33 @@ When `main` already holds changes that are not ready, branch from the tag
 (`git switch -c fix/<topic> v0.2.0`), add the fix and its `patch` changeset, then
 prepare and tag `v0.2.1` from that branch. Merge it into `main` afterwards.
 
+<!-- template:if repository -->
+### Release the CLI
+
+`apps/cli` is the only package published to npm. It has its own version, without
+a changeset nor a tag:
+
+1. On a branch, set the version in `apps/cli/package.json`, run `bun install`, and
+   date the `[Unreleased]` section of `apps/cli/CHANGELOG.md`. Commit as
+   `chore(cli): prepare the <version> release`.
+2. Once it is merged and the CI of `main` passed, publish from `main`:
+
+   ```bash
+   cd apps/cli && npm publish --tag beta   # without --tag for a stable version
+   ```
+
+3. `bunx guillaumecatel` takes the `latest` tag. Until a stable version is out,
+   move it to the new beta:
+
+   ```bash
+   npm dist-tag add guillaumecatel@<version> latest
+   ```
+
+The published CLI downloads the template from `main`: what changes in
+`scripts/template` reaches it once merged, what changes in `apps/cli` once
+published.
+<!-- template:end -->
+
 ## Reference
 
 ### Project structure
@@ -196,7 +225,7 @@ prepare and tag `v0.2.1` from that branch. Merge it into `main` afterwards.
 ├── .claude/skills           # Link to .agents/skills for Claude Code
 ├── apps/
 │   ├── cli/                 # bunx guillaumecatel: card in the terminal, project creation
-│   ├── figma-plugin/            # Figma plugin: variables, styles and components from the tokens
+│   ├── figma-plugin/        # Figma plugin: variables, styles and components from the tokens
 │   └── storybook/           # Token and component documentation, tests in every scheme
 ├── examples/
 │   └── music-streaming-service/ # Astro app built only from the design system components
@@ -220,7 +249,7 @@ prepare and tag `v0.2.1` from that branch. Merge it into `main` afterwards.
 ├── lefthook.yml             # Git hooks
 ├── meta.json                # Project metadata (scope, author, license...) used by generators
 ├── patches/                 # Bun patches of third-party packages (see below)
-├── template.config.ts      # What a project created from here takes
+├── template.config.ts       # What a project created from here takes
 ├── syncpack.config.ts       # Dependency version consistency rules
 ├── tsconfig.json            # Root TypeScript configuration
 └── turbo.json               # Turborepo pipeline
@@ -261,6 +290,7 @@ All scripts are run from the repository root.
 | `bun run build`            | Build all workspaces                                     |
 | `bun run dev`              | Start development tasks                                  |
 | `bun run test`             | Run all tests                                            |
+| `bun run test:unit`        | Run all tests but the stories                            |
 | `bun run check:i18n`       | Check translations and message usage                     |
 | `bun run typecheck`        | Type-check all workspaces                                |
 | `bun run lint`             | Lint with Biome                                          |
@@ -268,6 +298,8 @@ All scripts are run from the repository root.
 | `bun run format`           | Check formatting (Biome and Syncpack)                    |
 | `bun run format:fix`       | Apply formatting (Biome and Syncpack)                    |
 | `bun run gen`              | Run a generator, then install                            |
+| `bun run template`         | Create a project (see [Template](#template))             | <!-- template:only repository --> |
+| `bun run cli`              | Run the CLI from its source                              | <!-- template:only repository --> |
 | `bun run clean`            | Remove build caches and `node_modules`                   |
 | `bun run changeset`        | Describe a change for the next release                   |
 | `bun run version-packages` | Apply the changesets: bump versions and write changelogs |
@@ -282,7 +314,7 @@ analysis is currently incomplete where source usages cannot be resolved.
 | ------------------------------------------------------ | ------------------------------------------------------------------------ |
 | `bun run test`                                         | Unit, style and Storybook tests through Turborepo                        |
 | `bun run test:unit`                                    | The same without the stories, as in the CI's first job                   |
-| `bun run test:root`                                    | Tests of the generator and coverage badge tooling                        |
+| `bun run test:root`                                    | Tests of the generators, the template and the coverage badges            |
 | `packages/*`: `bun test`                               | Unit tests of the build scripts (`scripts/lib`), 90 % coverage threshold |
 | `packages/design-tokens`: `bun run check`              | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
 | `packages/svelte`: `bun run check:styles`              | Classes compile against the token theme and only use tokens              |

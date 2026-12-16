@@ -49,9 +49,10 @@ Run from the root unless stated otherwise. Bun is the only package manager
 | `apps/storybook`: `bun run test:visual:docker [-u]` | Visual tests in the CI's Linux image (`-u` updates baselines) |
 
 Before handing work back, run the checks the CI runs: `bun biome ci .`,
-`bun syncpack format --check && bun syncpack lint`, `bun run typecheck`,
-`bun run test`, `bun run build`, and the visual tests when the rendering may
-have changed.
+`bun syncpack format --check && bun syncpack lint`, `bun run check:i18n`,
+`bun run typecheck`, `bun run test`, `bun run build`, and the visual tests when
+the rendering may have changed.
+After a build, the browser tests: `bun run test:e2e` in `examples/music-streaming-service`. <!-- template:only part:tonal -->
 
 ## Rules
 

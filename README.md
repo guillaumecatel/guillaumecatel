@@ -136,7 +136,13 @@ described in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Start a project
 
-From a clone of this repository:
+```bash
+bunx guillaumecatel
+```
+
+[My card](./apps/cli) opens in the terminal: "Start a project" asks for its name,
+its themes, its languages and its contents, then creates it. From a clone of this
+repository, one command does the same:
 
 ```bash
 bun run template ../my-project --author "Ada Lovelace" --email ada@example.com \
