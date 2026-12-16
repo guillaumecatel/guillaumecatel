@@ -1,6 +1,6 @@
 {
   "name": "@guillaumecatel/tsconfigs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared TypeScript configurations for packages and apps of this monorepo.",
   "type": "module",
   "license": "MIT",

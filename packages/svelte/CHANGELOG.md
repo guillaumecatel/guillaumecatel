@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+### Patch Changes
+
+- 922bb77: Update Ark UI to 5.25.4.
+- @guillaumecatel/design-tokens@0.1.1
+
 ## 0.1.0
 
 ### Breaking Changes
