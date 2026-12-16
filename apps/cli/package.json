@@ -33,6 +33,7 @@
   },
   "scripts": {
     "build": "bun scripts/build.ts",
+    "check:download": "bun scripts/check-download.ts",
     "clean": "shx rm -rf {node_modules,dist,.turbo}",
     "prepublishOnly": "bun run build",
     "start": "bun src/index.ts",
