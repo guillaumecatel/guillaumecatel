@@ -129,6 +129,12 @@ the colors of the themes.
 
 Not planned yet, in no particular order.
 
+- **Faster CI**: start with the setup of Playwright, which sometimes takes 5 to
+  13 minutes instead of 30 seconds, then run the stories and the screenshots only
+  when a change can affect them.
+- **Fewer tokens for AI agents**: measure what Claude reads to work here
+  (`AGENTS.md`, the READMEs, the skills, the output of the commands), then
+  shorten it.
 - **Theme editor**: improve it, and give it its own address,
   `themes.guillaumecatel.com`. Like the CLI, it stays in this repository: a
   project created with `bunx guillaumecatel` does not include it.
