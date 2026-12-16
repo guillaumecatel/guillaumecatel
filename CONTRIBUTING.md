@@ -113,6 +113,9 @@ Changes to the tooling and the workspace setup go in the root
 - Describe what changed and why, and how you checked it.
 - The CI runs the lint, type, unit, story, visual and build checks, validates
   the commit messages, and reports the design token diff.
+- It leaves out what a pull request cannot affect: only the first checks for the
+  documentation, no story nor screenshot without a change to what they show. The
+  `plan` job of `ci.yml` decides; `main` always runs everything.
 
 ## Releases
 
@@ -394,9 +397,8 @@ requests. Two updates need a manual step, which the CI flags:
 - **Storybook** (`@storybook/svelte`, installed by `@storybook/svelte-vite`):
   regenerate the patch for the new version (`bun patch`).
 - **Playwright**: keep the `playwright` of Storybook and the `@playwright/test` of
-  the applications aligned, update the image tag and
-  `PLAYWRIGHT_IMAGE_VERSION` of the `visual` job, then regenerate the
-  baselines with `test:visual:docker -u`.
+  the applications aligned (the CI runs the browsers in the image of that
+  version), then regenerate the baselines with `test:visual:docker -u`.
 
 ### Patched dependencies
 

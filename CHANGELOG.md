@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `bun run template --version`: the tag of a downloaded template, kept in the
   `meta.json` of the project. `--list` gives the options of the command
 
+### Changed
+
+- The CI runs the browsers in the Playwright image, instead of installing them in
+  each job, which could take minutes. The image follows the version of the
+  `package.json`
+- A pull request only runs the checks its changes can affect, and the unit tests
+  stop after 4 minutes
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
