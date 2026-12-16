@@ -56,10 +56,12 @@ async function download(): Promise<{ directory: string; commit: string }> {
   const directory = await mkdtemp(join(tmpdir(), 'guillaumecatel-'))
   downloads.push(directory)
   const archive = join(directory, 'template.tar.gz')
-  await Bun.write(
-    archive,
-    await get(`https://codeload.github.com/${CARD.repository}/tar.gz/${sha}`),
+  const response = await get(
+    `https://codeload.github.com/${CARD.repository}/tar.gz/${sha}`,
   )
+  // Read first: given the response itself, `Bun.write` never ends in some
+  // versions of Bun (1.3.14, 1.4.0), not even when the signal times out.
+  await Bun.write(archive, await response.arrayBuffer())
   const { exitCode, stderr } = Bun.spawnSync(
     ['tar', '-xzf', 'template.tar.gz', '--strip-components=1'],
     { cwd: directory },
@@ -96,7 +98,12 @@ export async function isFree(directory: string) {
 export function createProject(
   template: Template,
   project: Project,
-  on: { step(step: Step): void; line(text: string): void },
+  on: {
+    step(step: Step): void
+    /** A step that failed without stopping the others. */
+    skip(id: string): void
+    line(text: string): void
+  },
 ) {
   const { name, scope, author, email, website } = project
   const repository = `https://github.com/${name}/${name}`
@@ -145,7 +152,9 @@ export function createProject(
   const tell = (line: string) => {
     const text = Bun.stripANSI(line).trim()
     const [, index, count, id] = /^\[(\d+)\/(\d+)\] (\w+)/.exec(text) ?? []
+    const [, skipped] = /^\[skipped\] (\w+)/.exec(text) ?? []
     if (id) on.step({ index: Number(index), count: Number(count), id })
+    else if (skipped) on.skip(skipped)
     else if (text) on.line(text)
   }
   return {

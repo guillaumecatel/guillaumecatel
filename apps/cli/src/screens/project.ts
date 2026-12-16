@@ -446,6 +446,7 @@ function creation(
   const { ui } = app
   const started = Date.now()
   const steps: Step[] = []
+  const skipped = new Set<string>()
   const lines: string[] = []
   let state: 'running' | 'done' | 'failed' = 'running'
   let frame = 0
@@ -453,6 +454,10 @@ function creation(
   const run = createProject(template, answers, {
     step(step) {
       steps.push(step)
+      app.refresh()
+    },
+    skip(id) {
+      skipped.add(id)
       app.refresh()
     },
     line(text) {
@@ -522,17 +527,24 @@ function creation(
           const last = index === steps.length - 1
           const busy = last && state === 'running'
           const broken = last && state === 'failed'
+          const missed = skipped.has(item.id)
           const mark = busy
             ? (SPINNER[frame % SPINNER.length] ?? '')
-            : broken
+            : broken || missed
               ? '✕'
               : '✓'
           const label =
             m[`run_${item.id}` as keyof Messages]?.toString() ?? item.id
           return ui.box(
             { flexDirection: 'row', gap: 2 },
-            ui.text(mark, broken ? 'danger' : busy ? 'heading' : 'success'),
-            ui.text(label, busy ? 'text' : 'muted'),
+            ui.text(
+              mark,
+              broken || missed ? 'danger' : busy ? 'heading' : 'success',
+            ),
+            ui.text(
+              missed ? `${label} · ${m.skipped}` : label,
+              busy ? 'text' : 'muted',
+            ),
           )
         }),
         ui.gap(),
