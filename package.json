@@ -6,7 +6,6 @@
   "packageManager": "bun@1.4.5",
   "workspaces": [
     "apps/*",
-    "cli",
     "examples/*",
     "packages/*"
   ],
@@ -16,7 +15,7 @@
     "changeset": "changeset",
     "check:i18n": "inlang check --project ./project.inlang",
     "clean": "turbo run clean && shx rm -rf {node_modules,.turbo}",
-    "cli": "bun cli/src/index.ts",
+    "cli": "bun apps/cli/src/index.ts",
     "dev": "turbo run dev",
     "format": "biome format . && syncpack format --check",
     "format:fix": "biome format --write . && syncpack format",

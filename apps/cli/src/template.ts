@@ -37,7 +37,7 @@ const downloads: string[] = []
 
 /** The repository the CLI runs from, while it is developed. */
 const checkout = () => {
-  const root = join(import.meta.dir, '../..')
+  const root = join(import.meta.dir, '../../..')
   return existsSync(join(root, COMMAND)) ? root : undefined
 }
 
