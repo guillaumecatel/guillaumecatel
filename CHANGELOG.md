@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-16
+
 ### Added
 
 - The CI tests the CLI with the oldest version of Bun it accepts
@@ -98,4 +100,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Biome no longer formats `.changeset/*.md` (it broke their front matter)
 - `nuke` no longer fails without a lockfile
 
-[Unreleased]: https://github.com/guillaumecatel/guillaumecatel/commits/main
+[Unreleased]: https://github.com/guillaumecatel/guillaumecatel/compare/v0.1.0...main
+[0.1.0]: https://github.com/guillaumecatel/guillaumecatel/releases/tag/v0.1.0

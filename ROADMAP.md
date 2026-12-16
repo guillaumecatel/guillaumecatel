@@ -77,7 +77,7 @@ Make the work visible and solid in real conditions.
       preview, the contrasts checked, the token files to export
 - [x] Prepare the template for the CLI: list what a project takes, and what
       stays here; create one with its own names, languages and themes
-- [ ] Publish a first tagged version from the pending changesets
+- [x] Publish a first tagged version, `v0.1.0`, from the pending changesets
 - [ ] Automate releases and deployments
 
 **Done when** a version can be named, installed and compared with the next one,

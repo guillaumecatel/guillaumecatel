@@ -7,38 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- Settings, search, library and the offline page have a smaller title than an
-  album or an artist; section titles are larger, the sidebar's smaller
-- The sign-in providers are tinted buttons, no longer outlined like the fields
-- English is the language of the addresses without a prefix; French moves to `/fr`
-- The settings choose the theme (Bauhaus, Cherry Blossom, Mondrian), the mode (system, light,
-  dark) and the contrast (system, high, soft) separately; a high
-  contrast is available in dark, and follows the system
-- Covers follow the corners of the theme: square in Bauhaus and Mondrian, round in Cherry Blossom
-- The default theme of the settings is named Bauhaus, with an acid green
-  accent for the states; the logo is ink on acid green, the app icons acid
-  green on black
-
-### Fixed
-
-- The addresses, the offline pages and the settings follow the languages and the
-  themes of the project: without Arabic, the service worker no longer fails to
-  install
-- The settings put each label above its choices on a phone, where it was cut
-- On a 320px screen, the theme choice and the tabs of the search stay in the page
-- The focus ring of the library's groups, in the sidebar, is no longer cut
-- Arabic reads from right to left everywhere: tabs, shelves, search, library and
-  choices were still laid out from left to right. The player keeps its timeline
-  from left to right, and titles in another language are cut at their own end
-- "Next", pressed while a track still loads, plays the next one instead of
-  stopping the music
-- The sign-in pages have a main landmark, and the sidebar's groups are no longer
-  landmarks named like sections of the page
-- Restoring a shuffled player keeps its remaining queue when shuffle is disabled
-- Bound the catalog cache and prevent an older failed request evicting its replacement
-- Report a failed or unavailable clipboard instead of claiming the link was copied
+## [0.1.0] - 2026-12-16
 
 ### Added
 
@@ -117,8 +86,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - French, English and Arabic (right to left), with Paraglide
 - 404 and 500 pages in the frame of the app
 
+### Changed
+
+- Settings, search, library and the offline page have a smaller title than an
+  album or an artist; section titles are larger, the sidebar's smaller
+- The sign-in providers are tinted buttons, no longer outlined like the fields
+- English is the language of the addresses without a prefix; French moves to `/fr`
+- The settings choose the theme (Bauhaus, Cherry Blossom, Mondrian), the mode (system, light,
+  dark) and the contrast (system, high, soft) separately; a high
+  contrast is available in dark, and follows the system
+- Covers follow the corners of the theme: square in Bauhaus and Mondrian, round in Cherry Blossom
+- The default theme of the settings is named Bauhaus, with an acid green
+  accent for the states; the logo is ink on acid green, the app icons acid
+  green on black
+
 ### Fixed
 
+- The addresses, the offline pages and the settings follow the languages and the
+  themes of the project: without Arabic, the service worker no longer fails to
+  install
+- The settings put each label above its choices on a phone, where it was cut
+- On a 320px screen, the theme choice and the tabs of the search stay in the page
+- The focus ring of the library's groups, in the sidebar, is no longer cut
+- Arabic reads from right to left everywhere: tabs, shelves, search, library and
+  choices were still laid out from left to right. The player keeps its timeline
+  from left to right, and titles in another language are cut at their own end
+- "Next", pressed while a track still loads, plays the next one instead of
+  stopping the music
+- The sign-in pages have a main landmark, and the sidebar's groups are no longer
+  landmarks named like sections of the page
+- Restoring a shuffled player keeps its remaining queue when shuffle is disabled
+- Bound the catalog cache and prevent an older failed request evicting its replacement
+- Report a failed or unavailable clipboard instead of claiming the link was copied
 - Images at the size they are shown: covers and pictures asked of the
   Deezer CDN in WebP at the widths of their layout (`srcset` and `sizes`,
   a JPEG fallback), not a 1000 px JPEG scaled down in the browser; the
