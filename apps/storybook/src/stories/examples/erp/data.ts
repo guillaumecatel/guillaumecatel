@@ -11,11 +11,7 @@ import { m } from '../../../translations/messages.js'
 import { getLocale } from '../../../translations/runtime.js'
 
 export type OrderStatus =
-  | 'pending'
-  | 'processing'
-  | 'shipped'
-  | 'delivered'
-  | 'cancelled'
+  'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
 
 export interface Order {
   id: string
