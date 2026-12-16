@@ -10,10 +10,14 @@ export interface Offer {
   themes: string[]
   locales: string[]
   parts: { name: string; description: string }[]
+  /** What the command accepts. `v0.1.0` does not say it. */
+  options?: string[]
 }
 export interface Template extends Offer {
   directory: string
   commit?: string
+  /** Tag of the version, when it is downloaded. */
+  version?: string
 }
 export interface Project {
   name: string
@@ -41,10 +45,23 @@ const checkout = () => {
   return existsSync(join(root, COMMAND)) ? root : undefined
 }
 
+interface Tag {
+  name: string
+  commit: { sha: string }
+}
+
+/** The highest version among the tags, without the previews (`v1.0.0-beta.0`). */
+export const lastVersion = (tags: Tag[]) =>
+  tags
+    .filter(({ name }) => /^v\d+\.\d+\.\d+$/.test(name))
+    .sort((a, b) => Bun.semver.order(b.name.slice(1), a.name.slice(1)))
+    .at(0)
+
 /** The last version of the template, in a temporary folder. */
 export async function download(): Promise<{
   directory: string
   commit: string
+  version: string
 }> {
   const get = async (url: string) => {
     const response = await fetch(url, {
@@ -54,9 +71,10 @@ export async function download(): Promise<{
     if (!response.ok) throw new Error(`${response.status} ${url}`)
     return response
   }
-  const { sha } = (await (
-    await get(`https://api.github.com/repos/${CARD.repository}/commits/main`)
-  ).json()) as { sha: string }
+  const tags = `https://api.github.com/repos/${CARD.repository}/tags?per_page=100`
+  const last = lastVersion((await (await get(tags)).json()) as Tag[])
+  if (!last) throw new Error(`No version: ${tags}`)
+  const { sha } = last.commit
   const directory = await mkdtemp(join(tmpdir(), 'guillaumecatel-'))
   downloads.push(directory)
   const archive = join(directory, 'template.tar.gz')
@@ -72,7 +90,7 @@ export async function download(): Promise<{
   )
   if (exitCode !== 0) throw new Error(stderr.toString())
   await rm(archive)
-  return { directory, commit: sha }
+  return { directory, commit: sha, version: last.name }
 }
 
 /**
@@ -125,6 +143,9 @@ export function createProject(
     locales: project.locales.join(),
     without: without.join(),
     ...(template.commit && { commit: template.commit }),
+    // An option it does not know would stop the command of an older version.
+    ...(template.version &&
+      template.options?.includes('version') && { version: template.version }),
   }
   const child = Bun.spawn(
     [

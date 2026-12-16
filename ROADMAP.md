@@ -109,7 +109,7 @@ the colors of the themes.
 - [x] Draw it with OpenTUI and the design tokens (`apps/cli`)
 - [x] **Create a project**: ask for the name, the scope, the languages, the themes
       and the parts, then copy the template
-- [ ] Copy a tagged version of the template, once there is one, instead of `main`
+- [x] Copy the last tagged version of the template, instead of `main`
 - [x] Check in the CI that a generated project installs, builds and passes its
       tests
 - [x] **Portfolio**: open my website

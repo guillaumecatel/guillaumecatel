@@ -210,9 +210,10 @@ a changeset nor a tag:
    npm dist-tag add guillaumecatel@<version> latest
    ```
 
-The published CLI downloads the template from `main`: what changes in
-`scripts/template` reaches it once merged, what changes in `apps/cli` once
-published.
+The published CLI downloads the last [version](#releases) of the template, the
+highest tag: what changes in the template reaches it once tagged, what changes
+in `apps/cli` once published. `scripts/template` runs with every later CLI: keep
+its options, and add the new ones to what `--list` gives.
 <!-- template:end -->
 
 ## Reference

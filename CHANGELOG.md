@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `bun run template --version`: the tag of a downloaded template, kept in the
+  `meta.json` of the project. `--list` gives the options of the command
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

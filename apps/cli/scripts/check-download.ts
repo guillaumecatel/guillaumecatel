@@ -9,7 +9,9 @@ const { fetch } = globalThis
 // The API allows few requests without an account: the CI would run out of them.
 globalThis.fetch = ((url: string, init?: RequestInit) =>
   url.startsWith('https://api.github.com/')
-    ? Promise.resolve(Response.json({ sha: 'main' }))
+    ? Promise.resolve(
+        Response.json([{ name: 'v0.1.0', commit: { sha: 'v0.1.0' } }]),
+      )
     : fetch(url, init)) as typeof fetch
 
 setTimeout(() => {

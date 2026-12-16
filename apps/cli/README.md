@@ -49,8 +49,9 @@ cd apps/cli && bun run check:download # the real download, with the Bun you run
 ```
 
 Run from the repository, "Start a project" copies the working tree. Published, it
-downloads `main` from GitHub. In both cases it runs the `scripts/template` of that
-version, so the questions always match the template.
+downloads the last version of the template from GitHub (the highest `v*` tag). In
+both cases it runs the `scripts/template` of that version, so the questions
+always match the template.
 
 - `src/app.ts`: the layout, the keys and the frames
 - `src/identity.ts`: my addresses, and the theme of the card
