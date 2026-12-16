@@ -28,13 +28,6 @@
       "source": "agents-inc/skills",
       "sourceType": "github"
     },
-    "infra-ci-cd-turborepo-ci": {
-      "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "computedHash": "bd976a55fdce08f4cf1f0257a9c9340c2260294364b9a4556ff4b56695f07853",
-      "skillPath": "src/skills/infra-ci-cd-turborepo-ci/SKILL.md",
-      "source": "agents-inc/skills",
-      "sourceType": "github"
-    },
     "meta-design-composable-components": {
       "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
       "computedHash": "63638d2386bd9267fd1c6f66e5f19e36b0a713e510fbb3be9f6f49523d9dab5c",
@@ -42,38 +35,10 @@
       "source": "agents-inc/skills",
       "sourceType": "github"
     },
-    "meta-design-expressive-typescript": {
-      "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "computedHash": "d87c453fa102fbdcecca23901d5d65287a1e135c8b7a24a11509adb8450c1ef0",
-      "skillPath": "src/skills/meta-design-expressive-typescript/SKILL.md",
-      "source": "agents-inc/skills",
-      "sourceType": "github"
-    },
-    "meta-methodology-research-methodology": {
-      "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "computedHash": "85c6c6e8c481d5c4cd31d973e99fab7134981ea55a33ca890136b5347cf0f7d8",
-      "skillPath": "src/skills/meta-methodology-research-methodology/SKILL.md",
-      "source": "agents-inc/skills",
-      "sourceType": "github"
-    },
-    "meta-planning-web-planning": {
-      "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "computedHash": "4f06f154d7529cba24f77eee3794eb97d717100ccd03b8d11ddb9679649b89ba",
-      "skillPath": "src/skills/meta-planning-web-planning/SKILL.md",
-      "source": "agents-inc/skills",
-      "sourceType": "github"
-    },
     "meta-reviewing-infra-reviewing": {
       "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
       "computedHash": "293701e07bb12c13352f53b85539c8b2b67406bbd9b0dbc14d60b95b07ad657d",
       "skillPath": "src/skills/meta-reviewing-infra-reviewing/SKILL.md",
-      "source": "agents-inc/skills",
-      "sourceType": "github"
-    },
-    "meta-reviewing-reviewing": {
-      "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "computedHash": "d3eed85539ca6a634c1f76629790cbb04a38de7921f186339e476b11184c83b6",
-      "skillPath": "src/skills/meta-reviewing-reviewing/SKILL.md",
       "source": "agents-inc/skills",
       "sourceType": "github"
     },
@@ -98,13 +63,6 @@
       "source": "agents-inc/skills",
       "sourceType": "github"
     },
-    "shared-tooling-git-hooks": {
-      "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "computedHash": "4b2f97aa581d5466dda9bbc5c7934fffb3afbc9059dc6537c6c41f5bad290662",
-      "skillPath": "src/skills/shared-tooling-git-hooks/SKILL.md",
-      "source": "agents-inc/skills",
-      "sourceType": "github"
-    },
     "shared-tooling-typescript-config": {
       "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
       "computedHash": "12e599303be1d90a0d06eb7e173d961a5ffd818519187e8a4de77bc5138b114a",
@@ -119,13 +77,6 @@
       "source": "sveltejs/ai-tools",
       "sourceType": "github"
     },
-    "svelte-components": {
-      "commit": "b4e6fd3b3947dd80bd5143035ad27c919625a071",
-      "computedHash": "02fd0db7c44db96567368051e7d42ac0a0024537cd9f14b3dc922d49c90fa5e5",
-      "skillPath": ".claude/skills/svelte-components/SKILL.md",
-      "source": "spences10/svelte-claude-skills",
-      "sourceType": "github"
-    },
     "svelte5-best-practices": {
       "commit": "6e805e4cc8a4378444c791d4a08e304347152bd0",
       "computedHash": "c359b90d6dac172ce05639f3391e505512135f7b208c6496f0897504f03e0684",
@@ -138,13 +89,6 @@
       "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
       "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
       "source": "wshobson/agents",
-      "sourceType": "github"
-    },
-    "tailwindcss": {
-      "commit": "ffa1f904012f48f5bdf34ebb692daa09c778d47f",
-      "computedHash": "a7ad5b9be2a266f7f7c972bdc1d167c82088b1e11b64127ebe3037f0597d25c3",
-      "skillPath": "skills/tailwindcss/SKILL.md",
-      "source": "hairyf/skills",
       "sourceType": "github"
     },
     "turborepo": {
@@ -228,13 +172,6 @@
       "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
       "computedHash": "7dd18867c815b9ace57f2ad576933f4c691a6469f2e852cd39627cc44c695f10",
       "skillPath": "src/skills/web-testing-vitest/SKILL.md",
-      "source": "agents-inc/skills",
-      "sourceType": "github"
-    },
-    "web-tooling-component-library": {
-      "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "computedHash": "d25538a4c121d1fcce00023fa39c8377fc0202516189da80c04b57c536f247ee",
-      "skillPath": "src/skills/web-tooling-component-library/SKILL.md",
       "source": "agents-inc/skills",
       "sourceType": "github"
     },
