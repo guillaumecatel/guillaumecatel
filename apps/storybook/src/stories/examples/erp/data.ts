@@ -92,8 +92,15 @@ export const NAVIGATION = [
 
 export type PageId = (typeof NAVIGATION)[number]['id']
 
-/** Locale of the formats: the message locale, British formats in English. */
-const formatLocale = () => (getLocale() === 'en' ? 'en-GB' : getLocale())
+/**
+ * Locale of the formats: the message locale, British formats in English. It is
+ * a `string`, since a project may leave English out.
+ */
+const formatLocale = () => {
+  const locale: string = getLocale()
+
+  return locale === 'en' ? 'en-GB' : locale
+}
 
 export const formatCurrency = (value: number) =>
   new Intl.NumberFormat(formatLocale(), {
