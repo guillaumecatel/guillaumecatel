@@ -116,7 +116,7 @@
     },
     "packages/design-tokens": {
       "name": "@guillaumecatel/design-tokens",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@terrazzo/token-types": "2.11.0",
       },
@@ -136,7 +136,7 @@
     },
     "packages/fonts": {
       "name": "@guillaumecatel/fonts",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "devDependencies": {
         "@guillaumecatel/tsconfigs": "workspace:*",
         "@types/bun": "1.4.5",
@@ -145,7 +145,7 @@
     },
     "packages/svelte": {
       "name": "@guillaumecatel/svelte",
-      "version": "0.0.1",
+      "version": "0.1.0",
       "dependencies": {
         "@ark-ui/svelte": "5.25.3",
         "@guillaumecatel/design-tokens": "workspace:*",
@@ -166,7 +166,7 @@
     },
     "packages/tsconfigs": {
       "name": "@guillaumecatel/tsconfigs",
-      "version": "0.0.0",
+      "version": "0.1.0",
     },
   },
   "patchedDependencies": {

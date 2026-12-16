@@ -1,6 +1,6 @@
 {
   "name": "@guillaumecatel/design-tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A modular design token pipeline for validating, transforming, and distributing DTCG-compliant tokens across platforms and design systems.",
   "type": "module",
   "license": "MIT",

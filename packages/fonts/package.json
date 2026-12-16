@@ -1,6 +1,6 @@
 {
   "name": "@guillaumecatel/fonts",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Font files (woff2, ttf), @font-face stylesheets for the variable and static faces, and a typed manifest of the font families.",
   "type": "module",
   "license": "MIT",
