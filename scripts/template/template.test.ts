@@ -202,6 +202,15 @@ describe('a project', () => {
     expect(template.commit).toMatch(/^[0-9a-f]{40}$/)
   })
 
+  test('keeps the version of a download', async () => {
+    const other = mkdtempSync(join(tmpdir(), 'template-'))
+    afterAll(() => rmSync(other, { recursive: true, force: true }))
+    const from = { commit: 'abc123', version: 'v1.2.3' }
+    await createProject(other, { ...smallest, ...from })
+    const meta = JSON.parse(readFileSync(join(other, 'meta.json'), 'utf8'))
+    expect(meta.template).toMatchObject(from)
+  })
+
   test('has its names, and the notice of the MIT license', async () => {
     await create
     const { name } = JSON.parse(read('packages/svelte/package.json'))

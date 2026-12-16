@@ -11,26 +11,28 @@ import { parseArgs } from 'node:util'
 import config from '../../template.config'
 import { available, createProject } from './create'
 
+const options = {
+  author: { type: 'string' },
+  commit: { type: 'string' },
+  email: { type: 'string' },
+  help: { type: 'boolean', short: 'h' },
+  install: { type: 'boolean', default: true },
+  list: { type: 'boolean' },
+  locales: { type: 'string' },
+  name: { type: 'string' },
+  repository: { type: 'string' },
+  scope: { type: 'string' },
+  skills: { type: 'boolean', default: true },
+  themes: { type: 'string' },
+  version: { type: 'string' },
+  website: { type: 'string' },
+  without: { type: 'string', default: '' },
+} as const
 const { values, positionals } = parseArgs({
   // Bun gives `bun run template ../x` the arguments after the script.
   args: Bun.argv.slice(2),
   allowPositionals: true,
-  options: {
-    author: { type: 'string' },
-    commit: { type: 'string' },
-    email: { type: 'string' },
-    help: { type: 'boolean', short: 'h' },
-    install: { type: 'boolean', default: true },
-    list: { type: 'boolean' },
-    locales: { type: 'string' },
-    name: { type: 'string' },
-    repository: { type: 'string' },
-    scope: { type: 'string' },
-    skills: { type: 'boolean', default: true },
-    themes: { type: 'string' },
-    website: { type: 'string' },
-    without: { type: 'string', default: '' },
-  },
+  options,
   allowNegative: true,
 })
 
@@ -47,7 +49,9 @@ if (values.list) {
     name,
     description,
   }))
-  console.log(JSON.stringify({ ...offered, parts }))
+  console.log(
+    JSON.stringify({ ...offered, parts, options: Object.keys(options) }),
+  )
   process.exit(0)
 }
 
@@ -69,7 +73,8 @@ ${Object.entries(config.parts)
   .join('\n')}
   --no-skills            Do not download the skills of the AI agents
   --no-install           Write the files only
-  --commit <sha>         Version of the template, outside of a Git repository
+  --commit <sha>         Commit of the template, outside of a Git repository
+  --version <tag>        Version of the template, with --commit
   --list                 What there is to choose from, in JSON`)
   process.exit(values.help ? 0 : 1)
 }
@@ -122,6 +127,7 @@ try {
     themes: listOf(values.themes) ?? offered.themes,
     parts: offered.parts.filter((part) => !without.includes(part)),
     commit: values.commit,
+    version: values.version,
   })
 } catch (error) {
   console.error(error instanceof Error ? error.message : error)

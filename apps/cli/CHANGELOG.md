@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- "Start a project" copies the last tagged version of the template, no longer
+  the state of `main`, and the project keeps its number in `meta.json`
+
 ## [3.0.0-beta.1] - 2026-12-16
 
 ### Fixed

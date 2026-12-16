@@ -27,8 +27,10 @@ export interface Choices {
   themes: string[]
   /** Parts of `template.config.ts` to include. */
   parts: string[]
-  /** Version of the template, when this is a download without its history. */
+  /** Commit of the template, when this is a download without its history. */
   commit?: string
+  /** Its tag, with `commit`. */
+  version?: string
 }
 
 interface Json {
@@ -264,11 +266,19 @@ const git = (...args: string[]) =>
     .trim()
 
 /** `meta.json` of the project, with where it comes from, to update it later. */
-const metaOf = ({ identity, themes, locales, parts, commit }: Choices) => ({
+const metaOf = ({
+  identity,
+  themes,
+  locales,
+  parts,
+  commit,
+  version,
+}: Choices) => ({
   ...identity,
   template: {
     repository: undefined as string | undefined,
-    version: commit ? null : git('describe', '--tags', '--abbrev=0') || null,
+    version:
+      (commit ? version : git('describe', '--tags', '--abbrev=0')) || null,
     commit: commit ?? git('rev-parse', 'HEAD'),
     themes,
     locales,
