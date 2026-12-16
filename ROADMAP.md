@@ -78,6 +78,10 @@ Make the work visible and solid in real conditions.
 - [x] Prepare the template for the CLI: list what a project takes, and what
       stays here; create one with its own names, languages and themes
 - [x] Publish a first tagged version, `v0.1.0`, from the pending changesets
+- [x] Make the CI steady: the browsers come with the Playwright image, and a
+      pull request only runs what its changes can affect
+- [x] Spend fewer tokens on AI agents: `bun run check` only prints what fails,
+      and the skills that repeated others are gone
 - [ ] Automate releases and deployments
 
 **Done when** a version can be named, installed and compared with the next one,
@@ -129,12 +133,8 @@ the colors of the themes.
 
 Not planned yet, in no particular order.
 
-- **Faster CI**: start with the setup of Playwright, which sometimes takes 5 to
-  13 minutes instead of 30 seconds, then run the stories and the screenshots only
-  when a change can affect them.
-- **Fewer tokens for AI agents**: measure what Claude reads to work here
-  (`AGENTS.md`, the READMEs, the skills, the output of the commands), then
-  shorten it.
+- **Faster CI**: split the screenshots between two machines, like the stories.
+  They are the longest job, almost 5 minutes of the 6 that a full run takes.
 - **Theme editor**: improve it, and give it its own address,
   `themes.guillaumecatel.com`. Like the CLI, it stays in this repository: a
   project created with `bunx guillaumecatel` does not include it.
