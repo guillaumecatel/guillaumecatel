@@ -7,8 +7,8 @@ This badge measures the Svelte component library, not Storybook itself.
 Documentation and test bench of the `@guillaumecatel/svelte` library, built
 with [Storybook](https://storybook.js.org) for Svelte and Vite.
 
-This app is private and is not deployed: it consumes the components and the
-design tokens through the workspace protocol.
+This app is private: it consumes the components and the design tokens through
+the workspace protocol. The CI builds it as a [Docker image](#docker-image).
 
 ## Scripts
 
@@ -181,7 +181,7 @@ src/
 │   ├── layout/              # Layout components (Shell, Box, Container, Grid, Inline, Show, Stack), and All
 │   ├── components/          # One <Component>.stories.svelte per component, and All (live previews, checks every module has a story)
 │   ├── examples/            # Screens composed from the components (ERP admin, landing, studio sites and apps)
-│   └── utilities/           # Utilities (Locale, Portal, VisuallyHidden)
+│   └── utilities/           # Utilities (Headroom, Locale, Portal, VisuallyHidden)
 ├── theme-editor/            # Theme editor: settings, live preview, contrasts, export
 ├── styles/
 │   └── preview.css          # Design tokens and Tailwind sources

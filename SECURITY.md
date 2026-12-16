@@ -15,7 +15,8 @@ within 5 business days and will keep you informed until the issue is resolved.
 
 ## Supported versions
 
-The project is in early development: only the `main` branch is supported.
+The project is in early development: only the `main` branch and the latest
+version are supported.
 
 ## Scope
 
@@ -26,6 +27,7 @@ CI workflows). Reports about the following are especially welcome:
 - the CI workflows (untrusted input, permissions, unpinned actions);
 - the generators and build scripts (paths, shell commands);
 - the dependencies and their pinned versions;
+- the CLI published to npm, `apps/cli` (what it downloads, writes and runs); <!-- template:only repository -->
 - the components (XSS through props or slots, accessibility issues that
   expose content).
 

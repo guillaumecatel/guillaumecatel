@@ -355,7 +355,8 @@ are fluid; the headings and the interface text keep fixed sizes.
 
 Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
 `tokens.d.ts` (resolver of every theme × scheme × density), `modifiers.js` /
-`modifiers.d.ts`.
+`modifiers.d.ts`, `figma.js` / `figma.d.ts` (variables and styles for Figma) and
+`sources.js` / `sources.d.ts` (token files the theme editor starts from).
 
 ## How it is built
 
@@ -367,6 +368,7 @@ Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
   variables in `@theme inline`, so utilities follow nested mode roots
   (`@terrazzo/plugin-tailwind` writes resolved values instead).
 - `plugins/modifiers.ts` — emits `modifiers.js`.
+- `plugins/sources.ts` — emits `sources.js`.
 - `plugins/figma.ts` — emits `figma.js`, the tokens as Figma variables and
   styles; its conversions live in `lib/figma.ts` (unit tested) and its format
   in `lib/figma-format.ts` (copied as `figma.d.ts`).
