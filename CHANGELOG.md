@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
 ### Added
 
 - `bun run template --version`: the tag of a downloaded template, kept in the
@@ -25,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stop after 4 minutes
 - `bun run typecheck` no longer prints hundreds of lines on `@astrojs/svelte` nor
   the hints of the generated files
+- Updated Playwright to 1.66.0, Svelte to 5.61.0, Astro to 7.5.1 and Biome to 2.6.11,
+  which formats some union types on one line
 
 ### Removed
 

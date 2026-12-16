@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
 ### Fixed
 
 - `bun run typecheck` checks the props of the design system components in the

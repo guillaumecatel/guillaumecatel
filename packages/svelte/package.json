@@ -1,6 +1,6 @@
 {
   "name": "@guillaumecatel/svelte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Svelte 5 component library of the design system, built on Ark UI and styled with the design tokens.",
   "type": "module",
   "license": "MIT",
