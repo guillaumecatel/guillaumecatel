@@ -41,7 +41,11 @@ const checkout = () => {
   return existsSync(join(root, COMMAND)) ? root : undefined
 }
 
-async function download(): Promise<{ directory: string; commit: string }> {
+/** The last version of the template, in a temporary folder. */
+export async function download(): Promise<{
+  directory: string
+  commit: string
+}> {
   const get = async (url: string) => {
     const response = await fetch(url, {
       headers: { 'User-Agent': 'guillaumecatel-cli' },
