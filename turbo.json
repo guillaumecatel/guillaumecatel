@@ -1,6 +1,11 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
+  "globalDependencies": [
+    "patches/**",
+    "project.inlang/settings.json",
+    "translations/**"
+  ],
   "tasks": {
     "build": {
       "outputs": ["dist/**", "storybook-static/**"],
@@ -15,18 +20,6 @@
       "outputs": ["coverage/**"],
       "cache": true,
       "dependsOn": ["^build"]
-    },
-    "lint": {
-      "cache": true
-    },
-    "lint:fix": {
-      "cache": false
-    },
-    "format": {
-      "cache": true
-    },
-    "format:fix": {
-      "cache": false
     },
     "typecheck": {
       "cache": true,
