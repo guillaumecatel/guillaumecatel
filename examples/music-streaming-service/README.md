@@ -31,6 +31,10 @@ Run from this folder (or with `--filter` from the root):
 | `bun run test`      | Unit tests (`bun test src`)                         |
 | `bun run test:e2e`  | Journeys, layout, offline and budgets (build first) |
 
+`astro check` checks the props of the design system components in the pages,
+with the types of `src/types/svelte-shims.d.ts`: the package of Astro's Svelte
+integration cannot be resolved from the design system.
+
 `astro check` does not type the inside of `.svelte` files thoroughly:
 `svelte-check` does. Run the one of the repository (`bun run typecheck`):
 `bunx` may resolve another install, with its own types of Svelte, and

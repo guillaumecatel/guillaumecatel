@@ -3,7 +3,9 @@
   "compilerOptions": {
     "types": ["bun"],
     "paths": {
-      "#/*": ["./src/*"]
+      "#/*": ["./src/*"],
+      "@astrojs/svelte/svelte-shims.d.ts": ["./src/types/svelte-shims.d.ts"],
+      "astro-svelte-shims": ["./node_modules/@astrojs/svelte/svelte-shims.d.ts"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
