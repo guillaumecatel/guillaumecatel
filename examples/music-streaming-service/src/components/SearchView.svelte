@@ -4,12 +4,7 @@
 >
   /** A tab of the results: every kind, or one. */
   export type SearchTab =
-    | 'all'
-    | 'tracks'
-    | 'artists'
-    | 'albums'
-    | 'playlists'
-    | 'radios'
+    'all' | 'tracks' | 'artists' | 'albums' | 'playlists' | 'radios'
 
   export const SEARCH_TABS: readonly SearchTab[] = [
     'all',

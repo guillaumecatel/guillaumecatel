@@ -14,8 +14,7 @@ export type Breakpoint = (typeof BREAKPOINTS)[number]
 
 /** A value, or one value per breakpoint from the smallest screen up. */
 export type Responsive<T extends string | number> =
-  | T
-  | ({ base?: T } & { [B in Breakpoint]?: T })
+  T | ({ base?: T } & { [B in Breakpoint]?: T })
 
 /** One class per breakpoint. */
 export type ResponsiveVariable = Record<'base' | Breakpoint, string>
