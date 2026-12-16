@@ -60,14 +60,12 @@ Name the source and the license in the pull request.
 Run what the CI runs before opening a pull request:
 
 ```bash
-bun biome ci .
-bun syncpack format --check && bun syncpack lint
-bun run check:i18n
-bun run typecheck
-bun run test
-bun run build
+bun run check --stories   # lint, types, tests and build
 (cd examples/music-streaming-service && bun run test:e2e)
 ```
+
+`bun run check` prints one line per check and the output of those that fail.
+Without `--stories`, it leaves out the stories, which take minutes.
 
 When the rendering may have changed, run the visual tests in the CI's
 Playwright image, from `apps/storybook`:
@@ -295,6 +293,7 @@ All scripts are run from the repository root.
 | `bun run dev`              | Start development tasks                                  |
 | `bun run test`             | Run all tests                                            |
 | `bun run test:unit`        | Run all tests but the stories                            |
+| `bun run check`            | Every check but the stories, and only what fails         |
 | `bun run check:i18n`       | Check translations and message usage                     |
 | `bun run typecheck`        | Type-check all workspaces                                |
 | `bun run lint`             | Lint with Biome                                          |
