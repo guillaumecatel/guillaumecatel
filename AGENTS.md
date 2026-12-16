@@ -39,6 +39,7 @@ Run from the root unless stated otherwise. Bun is the only package manager
 | Command                                             | Use                                                           |
 | --------------------------------------------------- | ------------------------------------------------------------- |
 | `bun install`                                       | Install, build the tokens and fonts, set up the git hooks     |
+| `bun run check [--stories]`                         | Lint, types, unit tests and build: only prints what fails     |
 | `bun run typecheck`                                 | Every workspace, then the root configs and generators         |
 | `bun run test`                                      | Unit tests, token and style checks, stories in every variant  |
 | `bun run build`                                     | Build every workspace                                         |
@@ -48,10 +49,10 @@ Run from the root unless stated otherwise. Bun is the only package manager
 | `bun run changeset`                                 | Describe a package change                                     |
 | `apps/storybook`: `bun run test:visual:docker [-u]` | Visual tests in the CI's Linux image (`-u` updates baselines) |
 
-Before handing work back, run the checks the CI runs: `bun biome ci .`,
-`bun syncpack format --check && bun syncpack lint`, `bun run check:i18n`,
-`bun run typecheck`, `bun run test`, `bun run build`, and the visual tests when
-the rendering may have changed.
+Before handing work back, run `bun run check`: one line per check that passes,
+the output of those that fail. Prefer it to the separate commands, whose output
+is long. Add `--stories` when a component, a token, a message or a story changed
+(minutes), and the visual tests when the rendering may have changed.
 After a build, the browser tests: `bun run test:e2e` in `examples/music-streaming-service`. <!-- template:only part:tonal -->
 
 ## Rules

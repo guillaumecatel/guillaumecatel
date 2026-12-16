@@ -13,6 +13,7 @@
     "biome": "biome",
     "build": "turbo run build",
     "changeset": "changeset",
+    "check": "bun scripts/check.ts",
     "check:i18n": "inlang check --project ./project.inlang",
     "clean": "turbo run clean && shx rm -rf {node_modules,.turbo}",
     "cli": "bun apps/cli/src/index.ts",

@@ -12,7 +12,7 @@
     "start": "node server.mjs",
     "test": "bun test src",
     "test:e2e": "playwright test",
-    "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json"
+    "typecheck": "NODE_PATH=./node_modules astro check --minimumSeverity warning && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
     "@astrojs/node": "11.2.0",
