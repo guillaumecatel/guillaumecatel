@@ -157,7 +157,7 @@ command without arguments for the options, or read
 4. **Generators**: applications and more packages
 5. **CLI**: start a project from this repository with one command
 
-Details, and what is out of scope for now: [ROADMAP.md](./ROADMAP.md).
+Details, and what may come later: [ROADMAP.md](./ROADMAP.md).
 
 ## License
 

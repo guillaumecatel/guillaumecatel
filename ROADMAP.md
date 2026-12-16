@@ -61,8 +61,8 @@ Make the work visible and solid in real conditions.
 - [x] Cover Tonal's main journeys end to end: play, search, sign in
 - [x] Add the missing common components: alert, breadcrumb, empty state
 - [x] Set performance, accessibility and SEO budgets in the CI
-- [ ] Put Storybook and Tonal online. There is no server yet: the CI builds
-      their Docker images and pushes them to GitHub
+- [ ] Put Storybook and Tonal online. On hold until I have a server: the CI
+      already builds their Docker images and pushes them to GitHub
 - [x] Add screenshots, live links and the main design decisions to the README:
       Storybook at `storybook.guillaumecatel.com`, Tonal at
       `tonal.examples.guillaumecatel.com`
@@ -91,6 +91,8 @@ and a new theme can be made without editing a token by hand.
       what works, what to keep). Screenshots stay out of Git: they belong to
       their authors
 - [ ] `projects/`: a home for my own projects, apart from the examples
+- [ ] My website, the first of them: created with the CLI, in my own theme, with
+      the `/resume` page that the CLI opens
 
 **Done when** a new application starts with the design system, the tests and
 the CI in one command.
@@ -98,7 +100,7 @@ the CI in one command.
 ## 5. CLI
 
 ```bash
-bunx guillaumecatel@latest   # planned, not published yet
+bunx guillaumecatel@latest   # a beta for now
 ```
 
 A command that is also my business card: a full-screen terminal interface, in
@@ -115,14 +117,28 @@ the colors of the themes.
 - [x] **Contact**: write me an email
 - [ ] **Update a project** to a newer version of the template, from the version
       and the choices kept in its `meta.json`
-- [ ] Publish it from 3.0.0: npm never accepts again the versions of my old
-      `guillaumecatel` package (0.0.0 to 2.4.0)
+- [x] Fix the endless loading of the published CLI, and the install of the
+      agent skills in development
+- [x] Publish a beta, `3.0.0-beta.0`: npm never accepts again the versions of my
+      old `guillaumecatel` package (0.0.0 to 2.4.0)
+- [ ] Publish 3.0.0, once my website is online
 
 **Done when** a client project starts in a few minutes, under its own name.
 
-## Not for now
+## Later
 
-- **React components**: only when a project needs them. The tokens already work
-  with any framework.
+Not planned yet, in no particular order.
+
+- **Theme editor**: improve it, and give it its own address,
+  `themes.guillaumecatel.com`. Like the CLI, it stays in this repository: a
+  project created with `bunx guillaumecatel` does not include it.
+- **React and Vue components**: only when a project needs them. The tokens
+  already work with any framework. The recipes (`packages/svelte/src/recipes`)
+  would move to a shared package, and one Storybook would bring together those
+  of each framework.
+- **Astro components**: shared between projects, such as Open Graph images
+  generated on the server.
+- **More components**: drag and drop, sortable lists, kanban boards, when a
+  project needs them.
 - **Publishing the packages to npm**: they are used from source, inside the
   monorepo.
