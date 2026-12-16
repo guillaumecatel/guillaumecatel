@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The CI tests the CLI with the oldest version of Bun it accepts
 - `apps/cli`: `bunx guillaumecatel`, a card in the terminal which also creates
   projects. It stays out of them, and the root package is now named
   `@guillaumecatel/monorepo`
@@ -68,6 +69,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Turborepo runs the tasks again when the translations, the languages or the
+  patches change: it served them from its cache
+- Dependabot leaves `web-tree-sitter` at the version OpenTUI asks for, and
+  Playwright out of the grouped updates
 - A theme is an identity (`data-theme`: `bauhaus`, `cherry-blossom`) with a light and a dark
   mode (`data-mode`), each in standard, high and low contrast (`data-contrast`).
   It replaces the former `theme` (light, dark, high contrast) and `brand`

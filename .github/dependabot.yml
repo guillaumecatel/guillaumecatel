@@ -21,6 +21,11 @@ updates:
       prefix: chore
       include: scope
     open-pull-requests-limit: 5
+    # template:if repository
+    ignore:
+      # OpenTUI, which draws the CLI, asks for one exact version.
+      - dependency-name: web-tree-sitter
+    # template:end
     groups:
       storybook:
         patterns: ["storybook", "@storybook/*"]
@@ -46,3 +51,5 @@ updates:
           ]
       minor-and-patch:
         update-types: ["minor", "patch"]
+        # They need manual steps: see the `vitest` group.
+        exclude-patterns: ["playwright", "@playwright/test"]
