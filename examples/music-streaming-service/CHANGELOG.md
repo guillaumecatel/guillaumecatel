@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `bun run typecheck` checks the props of the design system components in the
+  `.astro` pages: a wrong one was accepted without a word
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
