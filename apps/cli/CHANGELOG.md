@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- "Fetching the template" no longer lasts forever with some versions of Bun,
+  1.3.14 among them
+- A project whose agent skills cannot be downloaded is still created: the step
+  says that it failed
+
 ## [3.0.0-beta.0] - 2026-12-13
 
 ### Added

@@ -91,10 +91,11 @@ const steps: [id: string, command: string[]][] = values.install
     ]
   : []
 if (values.install && values.skills) {
-  // Those of `skills-lock.json`, in `.agents/skills` only.
+  // Those of `skills-lock.json`, in `.agents/skills` only. The version is set:
+  // the options of this command change from one to the next.
   steps.push([
     'skills',
-    ['bunx', 'skills', 'install', '--agent', 'universal', '--yes'],
+    ['bunx', 'skills@1.11.0', 'install', '--agent', 'universal'],
   ])
 }
 const announce = (index: number, id: string, detail: string) =>
@@ -131,10 +132,14 @@ for (const [index, [id, command]] of steps.entries()) {
   announce(index + 1, id, command.join(' '))
   const { exitCode } = Bun.spawnSync(command, {
     cwd: directory,
+    stdin: 'ignore',
     stdout: 'inherit',
     stderr: 'inherit',
   })
-  if (exitCode !== 0) {
+  // The project works without its skills: the CLI shows that they are missing.
+  if (exitCode !== 0 && id === 'skills') {
+    console.error(`[skipped] ${id}: run \`${command.join(' ')}\` again later`)
+  } else if (exitCode !== 0) {
     console.error(`Failed in ${directory}: ${command.join(' ')}`)
     process.exit(exitCode)
   }
