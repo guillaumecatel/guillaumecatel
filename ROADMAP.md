@@ -104,7 +104,7 @@ bunx guillaumecatel@latest   # planned, not published yet
 A command that is also my business card: a full-screen terminal interface, in
 the colors of the themes.
 
-- [x] Draw it with OpenTUI and the design tokens (`cli/`)
+- [x] Draw it with OpenTUI and the design tokens (`apps/cli`)
 - [x] **Create a project**: ask for the name, the scope, the languages, the themes
       and the parts, then copy the template
 - [ ] Copy a tagged version of the template, once there is one, instead of `main`

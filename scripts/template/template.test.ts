@@ -144,9 +144,12 @@ describe('template.config.ts', () => {
         /^(apps|examples|packages)\/[^/]+\/package\.json$/.test(file),
       )
       .filter(
-        (file) => !optional.some((glob) => new Bun.Glob(glob).match(file)),
+        (file) =>
+          ![...optional, ...config.stays].some((glob) =>
+            new Bun.Glob(glob).match(file),
+          ),
       )
-    // A new workspace must be added to this list, or to the parts.
+    // A new workspace must be added to this list, to the parts or to what stays.
     expect(workspaces.sort()).toEqual([
       'apps/storybook/package.json',
       'packages/design-tokens/package.json',
@@ -224,7 +227,12 @@ describe('a project', () => {
     const messages = JSON.parse(read('translations/fr.json'))
     expect(messages.examples).toBeUndefined()
     expect(messages.button_save_changes).toBeString()
-    for (const path of ['examples', 'ROADMAP.md', 'template.config.ts']) {
+    for (const path of [
+      'apps/cli',
+      'examples',
+      'ROADMAP.md',
+      'template.config.ts',
+    ]) {
       expect(existsSync(join(directory, path))).toBe(false)
     }
     expect(read('.github/workflows/ci.yml')).not.toContain('tonal')

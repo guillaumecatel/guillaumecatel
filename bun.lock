@@ -21,6 +21,22 @@
         "typescript": "7.0.2",
       },
     },
+    "apps/cli": {
+      "name": "guillaumecatel",
+      "version": "3.0.0-beta.0",
+      "bin": {
+        "guillaumecatel": "bin/guillaumecatel.js",
+      },
+      "dependencies": {
+        "@opentui/core": "0.9.17",
+        "web-tree-sitter": "0.25.10",
+      },
+      "devDependencies": {
+        "@guillaumecatel/design-tokens": "workspace:*",
+        "@guillaumecatel/tsconfigs": "workspace:*",
+        "colorjs.io": "0.7.1",
+      },
+    },
     "apps/figma-plugin": {
       "name": "@guillaumecatel/figma-plugin",
       "version": "0.0.0",
@@ -68,22 +84,6 @@
         "typescript": "6.0.3",
         "vite": "8.4.2",
         "vitest": "5.1.2",
-      },
-    },
-    "cli": {
-      "name": "guillaumecatel",
-      "version": "3.0.0-beta.0",
-      "bin": {
-        "guillaumecatel": "bin/guillaumecatel.js",
-      },
-      "dependencies": {
-        "@opentui/core": "0.9.17",
-        "web-tree-sitter": "0.25.10",
-      },
-      "devDependencies": {
-        "@guillaumecatel/design-tokens": "workspace:*",
-        "@guillaumecatel/tsconfigs": "workspace:*",
-        "colorjs.io": "0.7.1",
       },
     },
     "examples/music-streaming-service": {
@@ -1429,7 +1429,7 @@
 
     "graceful-fs": ["graceful-fs@4.2.12", "", {}, "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="],
 
-    "guillaumecatel": ["guillaumecatel@workspace:cli"],
+    "guillaumecatel": ["guillaumecatel@workspace:apps/cli"],
 
     "h3": ["h3@2.1.1", "", { "dependencies": { "rou3": "^1.0.0", "srvx": "^1.0.10" }, "peerDependencies": { "crossws": "^0.4.12", "ocache": ">=0.3.0" }, "optionalPeers": ["crossws", "ocache"], "bin": { "h3": "./bin/h3.mjs" } }, "sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA=="],
 

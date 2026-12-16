@@ -42,9 +42,9 @@ The mouse works too, on the pictures as well.
 From the root of the repository:
 
 ```bash
-bun run cli                 # the CLI, from its source
-cd cli && bun test          # every screen size, in an in-memory terminal
-cd cli && bun run build     # dist/index.js, what npm serves
+bun run cli                  # the CLI, from its source
+cd apps/cli && bun test      # every screen size, in an in-memory terminal
+cd apps/cli && bun run build # dist/index.js, what npm serves
 ```
 
 Run from the repository, "Start a project" copies the working tree. Published, it

@@ -195,6 +195,7 @@ prepare and tag `v0.2.1` from that branch. Merge it into `main` afterwards.
 ├── .agents/skills/          # Third-party agent skills, pinned in skills-lock.json
 ├── .claude/skills           # Link to .agents/skills for Claude Code
 ├── apps/
+│   ├── cli/                 # bunx guillaumecatel: card in the terminal, project creation
 │   ├── figma-plugin/            # Figma plugin: variables, styles and components from the tokens
 │   └── storybook/           # Token and component documentation, tests in every scheme
 ├── examples/
@@ -204,7 +205,6 @@ prepare and tag `v0.2.1` from that branch. Merge it into `main` afterwards.
 │   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
 │   ├── fonts/               # Font files, @font-face stylesheets and manifest
 │   └── tsconfigs/           # Shared TypeScript configurations
-├── cli/                     # bunx guillaumecatel: card in the terminal, project creation
 ├── scripts/
 │   └── template/            # Creates a project from this repository (see Template)
 ├── turbo/

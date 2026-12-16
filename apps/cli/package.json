@@ -5,11 +5,11 @@
   "type": "module",
   "license": "MIT",
   "author": "Guillaume Catel",
-  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/cli#readme",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/apps/cli#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/guillaumecatel/guillaumecatel.git",
-    "directory": "cli"
+    "directory": "apps/cli"
   },
   "keywords": [
     "cli",
