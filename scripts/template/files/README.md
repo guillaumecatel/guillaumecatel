@@ -9,6 +9,7 @@ A design system, its components and the applications built with them.
 | [`packages/design-tokens`](./packages/design-tokens)                     | Colors, type, spacing and motion, built into CSS and JavaScript |
 | [`packages/svelte`](./packages/svelte)                                   | Accessible Svelte 5 components, styled only with the tokens     |
 | [`packages/fonts`](./packages/fonts)                                     | Self-hosted fonts                                               |
+| [`packages/motion`](./packages/motion)                                   | Animations and timelines, at the pace of the tokens             |
 | [`packages/tsconfigs`](./packages/tsconfigs)                             | Shared TypeScript presets                                       |
 | [`apps/storybook`](./apps/storybook)                                     | Documentation and tests of the components, and the theme editor |
 | [`apps/figma-plugin`](./apps/figma-plugin)                               | Figma plugin generating the library from the tokens             | <!-- template:only part:figma-plugin --> |

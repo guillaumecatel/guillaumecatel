@@ -235,6 +235,7 @@ its options, and add the new ones to what `--list` gives.
 │   ├── svelte/              # Svelte 5 component library built on Ark UI (internal)
 │   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
 │   ├── fonts/               # Font files, @font-face stylesheets and manifest
+│   ├── motion/              # Animations and timelines for any framework, on anime.js
 │   └── tsconfigs/           # Shared TypeScript configurations
 ├── scripts/
 │   └── template/            # Creates a project from this repository (see Template)
@@ -322,6 +323,7 @@ analysis is currently incomplete where source usages cannot be resolved.
 | `packages/design-tokens`: `bun run check`              | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
 | `packages/svelte`: `bun run check:styles`              | Classes compile against the token theme and only use tokens              |
 | `packages/fonts`: `bun test`                           | Declared font files exist, weight axes match the files, CSS generation   |
+| `packages/motion`: `bun test`                          | Reading of the tokens; the animations are tested by their stories        |
 | `apps/storybook`: `bun run test`                       | Play functions and axe checks of every story in every scheme, coverage   |
 | `apps/storybook`: `bun run test:visual:docker`         | Screenshots against the Linux baselines, in the CI's Playwright image    |
 | `examples/music-streaming-service`: `bun run test:e2e` | Production offline and clipboard journeys in Chromium (build first)      | <!-- template:only part:tonal --> |
@@ -339,6 +341,7 @@ visual change and commit the updated `__screenshots__`.
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Design tokens](packages/design-tokens) — tested build helpers                       | ![Design tokens unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/design-tokens.svg)   |
 | [Fonts](packages/fonts) — tested code                                                | ![Fonts unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/fonts.svg)                   |
+| [Motion](packages/motion) — reading of the tokens                                    | ![Motion unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/motion.svg)                 |
 | [Svelte](packages/svelte) — components exercised by Storybook                        | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-components.svg) |
 | [Svelte](packages/svelte) — tested scripts and utilities                             | ![Svelte unit coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-unit.svg)            |
 | [Storybook](apps/storybook) — coverage of Svelte components, not of Storybook itself | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-components.svg) |

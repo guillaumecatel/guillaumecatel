@@ -1373,5 +1373,9 @@
   "theme_editor_form_export_context_code": "سياق السمة",
   "theme_editor_form_export_fonts": "حمّل خطوطها في ورقة أنماط التطبيق:",
   "theme_editor_form_export_fonts_code": "خطوط السمة",
-  "theme_editor_form_export_build": "ابنِ الرموز، وهذا يتحقق منها ومن تباينها:"
+  "theme_editor_form_export_build": "ابنِ الرموز، وهذا يتحقق منها ومن تباينها:",
+  "common_replay": "إعادة التشغيل",
+  "sequence_reverse": "تشغيل بالعكس",
+  "sequence_title": "كل جزء يصل في دوره",
+  "sequence_text": "العنوان ثم النص ثم الأزرار: خط زمني واحد على إيقاع السمة."
 }

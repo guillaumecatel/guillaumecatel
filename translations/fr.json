@@ -1369,5 +1369,9 @@
   "theme_editor_form_export_context_code": "Contexte du thème",
   "theme_editor_form_export_fonts": "Chargez ses polices dans la feuille de style de l’application :",
   "theme_editor_form_export_fonts_code": "Polices du thème",
-  "theme_editor_form_export_build": "Construisez les tokens, ce qui les vérifie avec leurs contrastes :"
+  "theme_editor_form_export_build": "Construisez les tokens, ce qui les vérifie avec leurs contrastes :",
+  "common_replay": "Rejouer",
+  "sequence_reverse": "Revenir en arrière",
+  "sequence_title": "Chaque partie arrive à son tour",
+  "sequence_text": "Le titre, puis le texte, puis les boutons : une seule timeline, au rythme du thème."
 }

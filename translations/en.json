@@ -1369,5 +1369,9 @@
   "theme_editor_form_export_context_code": "Context of the theme",
   "theme_editor_form_export_fonts": "Load its typefaces in the stylesheet of the app:",
   "theme_editor_form_export_fonts_code": "Typefaces of the theme",
-  "theme_editor_form_export_build": "Build the tokens, which checks them and their contrasts:"
+  "theme_editor_form_export_build": "Build the tokens, which checks them and their contrasts:",
+  "common_replay": "Replay",
+  "sequence_reverse": "Reverse",
+  "sequence_title": "Every part arrives in its turn",
+  "sequence_text": "The title, then the text, then the buttons: one timeline, at the pace of the theme."
 }
