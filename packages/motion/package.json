@@ -18,6 +18,8 @@
   "exports": {
     "./attach": "./src/attach.ts",
     "./package.json": "./package.json",
+    "./page": "./src/page.ts",
+    "./page.css": "./src/page.css",
     "./reveal": "./src/reveal.ts",
     "./sequence": "./src/sequence.ts",
     "./tokens": "./src/tokens.ts"
@@ -35,5 +37,7 @@
     "@types/bun": "1.4.5",
     "typescript": "6.0.3"
   },
-  "sideEffects": false
+  "sideEffects": [
+    "**/*.css"
+  ]
 }

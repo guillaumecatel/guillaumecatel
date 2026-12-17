@@ -50,7 +50,7 @@ const font = (family: FontFamily, cssVariable: `--font-${string}`) => {
  * none of the islands' code (Svelte, the components), and runs at once.
  */
 const PAGE_SCRIPT =
-  /\.astro\?|[\\/]astro[\\/]dist[\\/]|[\\/]lib[\\/]server-islands/
+  /\.astro\?|[\\/]astro[\\/]dist[\\/]|[\\/]lib[\\/](?:server-islands|page-transitions)|[\\/]motion[\\/]src[\\/]/
 
 /**
  * The islands' chunks, by the islands that import them, the small ones

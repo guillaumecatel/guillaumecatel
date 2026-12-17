@@ -91,7 +91,9 @@ After a build, the browser tests: `bun run test:e2e` in `examples/music-streamin
   or `motion.*`: density and reduced motion always have the last word.
 - The states of components move in CSS, with the motion utilities. Entrances and
   timelines come from `packages/motion`: no framework import there, and no
-  duration, easing or distance that is not a token.
+  duration, easing or distance that is not a token. Page transitions are the view
+  transitions of the browser (`page.css`): never a fixed `view-transition-name` on
+  an element a page can show twice.
 - Change the look through tokens, not component classes. Removing or renaming
   a token is a breaking change.
 - Accessibility target: WCAG 2.2 AA in every scheme, low contrast included, and

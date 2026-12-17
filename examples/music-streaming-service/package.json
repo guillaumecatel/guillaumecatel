@@ -19,6 +19,7 @@
     "@astrojs/svelte": "9.1.7",
     "@guillaumecatel/design-tokens": "workspace:*",
     "@guillaumecatel/fonts": "workspace:*",
+    "@guillaumecatel/motion": "workspace:*",
     "@guillaumecatel/svelte": "workspace:*",
     "@lucide/svelte": "1.91.0",
     "astro": "7.5.1",

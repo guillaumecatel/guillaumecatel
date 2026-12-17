@@ -1373,5 +1373,6 @@
   "common_replay": "Replay",
   "sequence_reverse": "Reverse",
   "sequence_title": "Every part arrives in its turn",
-  "sequence_text": "The title, then the text, then the buttons: one timeline, at the pace of the theme."
+  "sequence_text": "The title, then the text, then the buttons: one timeline, at the pace of the theme.",
+  "page_transition_title": "All albums"
 }

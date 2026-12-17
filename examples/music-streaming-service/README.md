@@ -123,7 +123,9 @@ islands, in the locale of the page.
 opened back by its button, its width kept for the session in a cookie
 (`sidebar`) so the server renders every page with it, a bottom tab bar below, and the
 player in the footer. `<ClientRouter />` swaps the pages and keeps the
-player (`transition:persist`), so playback goes on.
+player (`transition:persist`), so playback goes on. The cover of a card goes to
+the header of its page, and back when the card shows there
+(`src/lib/page-transitions.ts`, on `@guillaumecatel/motion`).
 
 The player (`PlayerBar`) plays the previews with the design system
 `MediaPlayer`: previous and next, shuffle, repeat, seek, volume and the

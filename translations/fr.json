@@ -1373,5 +1373,6 @@
   "common_replay": "Rejouer",
   "sequence_reverse": "Revenir en arrière",
   "sequence_title": "Chaque partie arrive à son tour",
-  "sequence_text": "Le titre, puis le texte, puis les boutons : une seule timeline, au rythme du thème."
+  "sequence_text": "Le titre, puis le texte, puis les boutons : une seule timeline, au rythme du thème.",
+  "page_transition_title": "Tous les albums"
 }

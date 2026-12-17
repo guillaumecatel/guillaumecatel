@@ -79,6 +79,7 @@
 >
   <MediaCard.Media>
     <Picture
+      data-cover={`${type}/${id}`}
       src={cover}
       {sizes}
       {priority}
