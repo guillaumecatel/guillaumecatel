@@ -30,7 +30,7 @@
         },
       },
     },
-    args: { duration: 'long', easing: 'decelerate' } satisfies Args as Args,
+    args: { duration: 'long', easing: 'emphasized' } satisfies Args as Args,
     argTypes: {
       duration: {
         control: 'inline-radio',
@@ -66,7 +66,7 @@
         expect(canvas.getByText(write(LISTENERS))).toBeVisible()
         expect(canvas.getByText(write(RATING, 2))).toBeVisible()
       },
-      { timeout: 3000 },
+      { timeout: 5000 },
     )
   }}
 >

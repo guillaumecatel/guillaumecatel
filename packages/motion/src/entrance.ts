@@ -12,8 +12,11 @@ export type Side = 'top' | 'bottom' | 'start' | 'end' | 'none'
 
 /** How elements come into view. Every value is the name of a design token. */
 export interface Entrance {
-  /** Elements to animate inside the root, as a selector. The root without it. */
-  targets?: string
+  /**
+   * Elements to animate: a selector inside the root, or the elements themselves.
+   * The root without it.
+   */
+  targets?: string | HTMLElement[]
   /** @default 'bottom' */
   from?: Side
   /** Space they cross (`space.*`). @default 'md' */
@@ -57,9 +60,10 @@ export function resolveEntrance(
 ) {
   const gap = stagger ? readDuration(root, stagger) : 0
   return {
-    elements: targets
-      ? [...root.querySelectorAll<HTMLElement>(targets)]
-      : [root],
+    elements:
+      typeof targets === 'string'
+        ? [...root.querySelectorAll<HTMLElement>(targets)]
+        : (targets ?? [root]),
     duration: readDuration(root, duration),
     bezier: readEasing(root, easing),
     delay: (_: unknown, index = 0) => index * gap,

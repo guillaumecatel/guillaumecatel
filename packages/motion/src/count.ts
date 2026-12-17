@@ -16,7 +16,7 @@ export interface CountOptions {
   format?: (value: number) => string
   /** @default 'long' */
   duration?: Duration
-  /** @default 'decelerate' */
+  /** @default 'emphasized' */
   easing?: Easing
   /** `visible`: on scroll. `false`: with `play()`. @default true */
   autoplay?: Autoplay
@@ -37,7 +37,7 @@ export function count(
     from = 0,
     format,
     duration = 'long',
-    easing = 'decelerate',
+    easing = 'emphasized',
     autoplay = true,
   }: CountOptions,
 ): Motion {
@@ -53,15 +53,6 @@ export function count(
     ).format
   const { promise, resolve } = Promise.withResolvers<void>()
   const nodes = [...root.childNodes]
-  const { display, inlineSize, minInlineSize, whiteSpace, fontVariantNumeric } =
-    root.style
-  const before = {
-    display,
-    inlineSize,
-    minInlineSize,
-    whiteSpace,
-    fontVariantNumeric,
-  }
   const number = { value: from }
   let animation: ReturnType<typeof animate> | undefined
   let over = false
@@ -74,7 +65,6 @@ export function count(
     if (animation) {
       animation.cancel()
       root.replaceChildren(...nodes)
-      Object.assign(root.style, before)
     }
     resolve()
   }
@@ -85,21 +75,21 @@ export function count(
       animation.play()
       return
     }
-    // The box keeps the size of the number, with digits of one width: nothing moves
-    // around it while it counts.
-    const width = `${root.getBoundingClientRect().width}px`
-    Object.assign(root.style, {
-      display: getComputedStyle(root).display.replace(
-        /^inline$/,
-        'inline-block',
-      ),
-      inlineSize: width,
-      minInlineSize: width,
+    // A box of the size of the number, with digits of one width, aligned on the last
+    // one: neither what is around it nor its unit moves while it counts.
+    const range = document.createRange()
+    range.selectNodeContents(root)
+    const box = document.createElement('span')
+    Object.assign(box.style, {
+      display: 'inline-block',
+      inlineSize: `${range.getBoundingClientRect().width}px`,
+      textAlign: 'right',
       whiteSpace: 'nowrap',
       fontVariantNumeric: 'tabular-nums',
     })
     const text = new Text(write(from))
-    root.replaceChildren(text)
+    box.append(text)
+    root.replaceChildren(box)
     animation = animate(number, {
       value: to,
       duration: time,

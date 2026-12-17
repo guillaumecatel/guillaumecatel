@@ -55,6 +55,9 @@ They all return `play`, `pause`, `finished` and `revert`, which stops the animat
 and gives the elements back as they were. With `autoplay: false`, the content is
 hidden until `play()`.
 
+In a long list, `reveal` takes `autoplay: 'each'`: each element comes as it scrolls
+into view, those that show together one after the other.
+
 With `autoplay: 'visible'`, it plays once the content scrolls into view, or
 appears at once when the page is printed. Keep it for what is below the first
 screen: the top of the page would show, hide, then come back.
