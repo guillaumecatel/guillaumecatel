@@ -55,8 +55,10 @@ export default {
     {
       // They find the controls by their English name, at the base address.
       files: [
+        'examples/music-streaming-service/e2e/entrances.spec.ts',
         'examples/music-streaming-service/e2e/journeys.spec.ts',
         'examples/music-streaming-service/e2e/offline.spec.ts',
+        'examples/music-streaming-service/e2e/transitions.spec.ts',
       ],
       baseLocale: 'en',
     },
