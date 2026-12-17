@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The cover of an album, a playlist, an artist or a mix goes from its card to its
+  page, and back. The pages fade at the pace of the theme, and change at once with
+  the reduced motion of the settings
+
 ## [0.1.1] - 2026-12-16
 
 ### Fixed

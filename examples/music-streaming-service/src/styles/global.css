@@ -1,4 +1,5 @@
 @import "@guillaumecatel/design-tokens/tailwind.css";
+@import "@guillaumecatel/motion/page.css";
 
 /*
  * The typeface of each theme's tokens (Instrument Sans, Geist, Instrument

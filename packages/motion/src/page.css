@@ -1,0 +1,64 @@
+/*
+ * Page transitions, on the view transitions of the browser: at the pace of the
+ * theme, and at once with reduced motion (the durations are then 0). They work
+ * with any router that calls `document.startViewTransition()` (Astro's client
+ * router, SvelteKit's `onNavigate`) and with `changePage`.
+ *
+ * Without support, the page changes without an effect.
+ */
+
+/* By default, the browser fades from one page to the other. */
+::view-transition-group(*) {
+  animation-duration: var(--ds-duration-normal);
+  animation-timing-function: var(--ds-easing-standard);
+}
+
+/* The element the two pages share (`shareElement`) goes from one to the other. */
+::view-transition-group(ds-shared) {
+  z-index: 1;
+  /* It is scaled from the size of the old element (`page.ts`). */
+  transform-origin: 0 0;
+  animation-duration: var(--ds-duration-slow);
+  animation-timing-function: var(--ds-easing-emphasized);
+}
+::view-transition-old(ds-shared),
+::view-transition-new(ds-shared) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* `slide`: the pages also move, towards the start, or the end to go back. */
+[data-page-transition="slide"] {
+  --ds-page-move: var(--ds-space-3xl);
+
+  &:is([data-page-direction="back"], :dir(rtl)) {
+    --ds-page-move: calc(var(--ds-space-3xl) * -1);
+  }
+  &[data-page-direction="back"]:dir(rtl) {
+    --ds-page-move: var(--ds-space-3xl);
+  }
+  &::view-transition-group(root) {
+    animation-duration: var(--ds-duration-slow);
+    animation-timing-function: var(--ds-easing-emphasized);
+  }
+  &::view-transition-old(root) {
+    animation-name: ds-page-out;
+  }
+  &::view-transition-new(root) {
+    animation-name: ds-page-in;
+  }
+}
+
+@keyframes ds-page-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--ds-page-move) * -1);
+  }
+}
+@keyframes ds-page-in {
+  from {
+    opacity: 0;
+    translate: var(--ds-page-move);
+  }
+}

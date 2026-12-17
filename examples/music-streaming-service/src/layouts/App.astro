@@ -125,6 +125,8 @@ const current = sectionOf(path)
    */
   import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
 
+  import { startPageTransitions } from '#/lib/page-transitions'
+
   const KEY = 'shell-main-scroll'
 
   const mainElement = () =>
@@ -179,6 +181,8 @@ const current = sectionOf(path)
     if (main) main.scrollTop = traverse ? (positions()[entry()] ?? 0) : 0
   })
   document.addEventListener('astro:page-load', track)
+  // After the scroll is restored.
+  startPageTransitions()
 
   // A reload, or a page the browser takes back from its cache.
   const [load] = performance.getEntriesByType(

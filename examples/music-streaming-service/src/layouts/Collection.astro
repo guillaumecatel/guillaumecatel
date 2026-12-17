@@ -48,6 +48,7 @@ const liked = readLiked(Astro.cookies)
           <PageHeader.Root>
             <PageHeader.Media>
               <Picture
+                data-cover={`${type}/${collection.id}`}
                 src={collection.cover}
                 sizes={COVER_SIZES}
                 priority

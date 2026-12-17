@@ -10,6 +10,8 @@ only knows the DOM: no framework is imported.
 | --------------------------------- | ------------------------------------------------------------------ | ------------- |
 | `@guillaumecatel/motion/reveal`   | One entrance, for an element or a list, off the main thread        | 5.5 KB        |
 | `@guillaumecatel/motion/sequence` | Several entrances on a timeline: pause, reverse, position          | 19 KB         |
+| `@guillaumecatel/motion/page.css` | The pace and the effects of the page transitions                   | under 1 KB    |
+| `@guillaumecatel/motion/page`     | An element shared by two pages, `changePage` without a router      | under 1 KB    |
 | `@guillaumecatel/motion/attach`   | Ties an animation to the life of an element                        | under 1 KB    |
 | `@guillaumecatel/motion/tokens`   | Reads the durations, easings and spaces, for an animation of yours | under 1 KB    |
 
@@ -71,6 +73,49 @@ const revealItems = attach(reveal, { targets: 'li', stagger: 'fast' })
 ```
 
 In Vue, call it in `onMounted` and `revert()` in `onUnmounted`.
+
+## Page transitions
+
+They are the [view transitions](https://developer.mozilla.org/docs/Web/API/View_Transition_API)
+of the browser, which keeps the old page on screen while the new one arrives.
+anime.js is not loaded. Import the stylesheet once, with the design tokens:
+
+```css
+@import "@guillaumecatel/motion/page.css";
+```
+
+**With a router that uses view transitions** (Astro's `ClientRouter`, SvelteKit's
+`onNavigate`), the pages fade at the pace of the theme. To make an element go
+from one page to the other, name it around the navigation:
+
+```ts
+import { shareElement } from '@guillaumecatel/motion/page'
+
+const shared = shareElement(cardCover) // before the router captures the page
+shared.enter(headerCover) // once the new page is in place
+shared.follow(viewTransition) // the one the router started
+```
+
+`follow` replaces the animation of the size, which would jerk while the scripts of
+the new page run, by a scale the browser runs apart from them.
+
+Until the picture of the new page loads, it shows the one of the old page.
+Example with Astro: `examples/music-streaming-service/src/lib/page-transitions.ts`. <!-- template:only part:tonal -->
+
+**Without one**, `changePage` does it all:
+
+```ts
+import { changePage } from '@guillaumecatel/motion/page'
+
+await changePage(() => render(album), {
+  effect: 'slide', // or 'fade'
+  direction: 'forward', // or 'back'
+  from: cardCover,
+  to: () => document.querySelector('header img'),
+})
+```
+
+In a browser without view transitions, the page changes at once.
 
 ## What it guarantees
 
