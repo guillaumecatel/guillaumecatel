@@ -299,6 +299,7 @@ describe('typography and shapes', () => {
       fast: 180,
       normal: 300,
       slow: 450,
+      long: 1200,
     })
     expect(variables('bauhaus', files)).toMatchObject({
       '--ds-motion-slow': '450ms',

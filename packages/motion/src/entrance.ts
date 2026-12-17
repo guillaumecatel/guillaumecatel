@@ -75,3 +75,5 @@ export function resolveEntrance(
     },
   }
 }
+
+export type ResolvedEntrance = ReturnType<typeof resolveEntrance>

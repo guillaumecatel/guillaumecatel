@@ -14,6 +14,9 @@
     },
     "slow": {
       "$value": "{motion.slow}"
+    },
+    "long": {
+      "$value": "{motion.long}"
     }
   }
 }

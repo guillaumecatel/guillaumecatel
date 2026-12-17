@@ -26,6 +26,13 @@
         "value": 120,
         "unit": "ms"
       }
+    },
+    "long": {
+      "$description": "For what plays once on a page (a count, a large entrance), never for a component.",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      }
     }
   },
   "easing": {

@@ -8,8 +8,10 @@ only knows the DOM: no framework is imported.
 
 | Import                            | What it is                                                         | Size, gzipped |
 | --------------------------------- | ------------------------------------------------------------------ | ------------- |
-| `@guillaumecatel/motion/reveal`   | One entrance, for an element or a list, off the main thread        | 5.5 KB        |
+| `@guillaumecatel/motion/reveal`   | One entrance, for an element or a list, off the main thread        | 6 KB          |
 | `@guillaumecatel/motion/sequence` | Several entrances on a timeline: pause, reverse, position          | 19 KB         |
+| `@guillaumecatel/motion/text`     | A title or a short text, word by word or line by line              | 6.5 KB        |
+| `@guillaumecatel/motion/count`    | A number that counts up to its value                               | 15 KB         |
 | `@guillaumecatel/motion/page.css` | The pace and the effects of the page transitions                   | under 1 KB    |
 | `@guillaumecatel/motion/page`     | An element shared by two pages, `changePage` without a router      | under 1 KB    |
 | `@guillaumecatel/motion/attach`   | Ties an animation to the life of an element                        | under 1 KB    |
@@ -37,13 +39,30 @@ intro.seek(0.5) // from 0, the start, to 1, the end
 intro.reverse()
 ```
 
+```ts
+import { count } from '@guillaumecatel/motion/count'
+import { revealText } from '@guillaumecatel/motion/text'
+
+revealText(title) // or { by: 'lines' }
+count(total, { to: 1284300, autoplay: 'visible' })
+```
+
 Every option is the name of a token. They are listed in
 [`src/entrance.ts`](./src/entrance.ts), and can be tried in Storybook
-(`Motion/Reveal`, `Motion/Sequence`).
+(`Motion`).
 
-Both return `play`, `pause`, `finished` and `revert`, which stops the animation
+They all return `play`, `pause`, `finished` and `revert`, which stops the animation
 and gives the elements back as they were. With `autoplay: false`, the content is
 hidden until `play()`.
+
+With `autoplay: 'visible'`, it plays once the content scrolls into view, or
+appears at once when the page is printed. Keep it for what is below the first
+screen: the top of the page would show, hide, then come back.
+
+`revealText` works on a copy of the words, then puts the nodes of the page back, so
+a framework can still update them. A text mixing both directions (Latin and Arabic)
+comes in one piece. `count` leaves the number in the page until it plays: write the
+final one in the HTML, as `format` does (by default, in the language of the page).
 
 ## In a framework
 

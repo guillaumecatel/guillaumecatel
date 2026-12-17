@@ -1374,5 +1374,11 @@
   "sequence_reverse": "Reverse",
   "sequence_title": "Every part arrives in its turn",
   "sequence_text": "The title, then the text, then the buttons: one timeline, at the pace of the theme.",
-  "page_transition_title": "All albums"
+  "page_transition_title": "All albums",
+  "motion_scroll_hint": "Scroll down: the list comes into view when it shows.",
+  "motion_text_title": "A title arrives word by word, and stays easy to read",
+  "motion_text_lines": "A longer text comes line by line, whatever the width of the page. The words are put back as they were at the end, so nothing changes for those who read it, copy it or listen to it.",
+  "motion_text_mixed": "This title names عنوان in Arabic",
+  "motion_count_listeners": "Listeners a month",
+  "motion_count_rating": "Average rating"
 }

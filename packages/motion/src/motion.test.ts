@@ -4,6 +4,7 @@ import { attach } from './attach'
 import { resolveEntrance, translation } from './entrance'
 import { still } from './motion'
 import { parseBezier, parseTime } from './tokens'
+import { isMixed, linesOf, wordsOf } from './words'
 
 /** An element whose styles are these, as the browser computes them. */
 const styled = (variables: Record<string, string>, direction = 'ltr') => {
@@ -75,6 +76,33 @@ describe('entrance', () => {
     expect(entrance.elements).toEqual([root])
     expect(entrance.duration).toBe(0)
     expect(entrance.styles).toEqual({ opacity: [0, 1] })
+  })
+})
+
+describe('text', () => {
+  test('words keep their punctuation and their no-break spaces', () => {
+    expect(wordsOf('Déjà là\u00a0? Oui.')).toEqual([
+      'Déjà',
+      ' ',
+      'là\u00a0?',
+      ' ',
+      'Oui.',
+    ])
+  })
+
+  test('only words of the other direction keep a text whole', () => {
+    expect(isMixed('A title, 2026', 'ltr')).toBe(false)
+    expect(isMixed('عنوان 2026', 'rtl')).toBe(false)
+    expect(isMixed('عنوان Tonal', 'rtl')).toBe(true)
+    expect(isMixed('Title عنوان', 'ltr')).toBe(true)
+  })
+
+  test('lines, with words of several sizes', () => {
+    const box = (top: number, height = 20) => ({ top, height })
+    expect(
+      linesOf([box(0), box(4, 12), box(20), box(22, 16), box(40)]),
+    ).toEqual([0, 0, 1, 1, 2])
+    expect(linesOf([])).toEqual([])
   })
 })
 
