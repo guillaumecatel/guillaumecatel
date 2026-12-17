@@ -66,8 +66,8 @@ Make the work visible and solid in real conditions.
 - [x] Add screenshots, live links and the main design decisions to the README:
       Storybook at `storybook.guillaumecatel.com`, Tonal at
       `tonal.examples.guillaumecatel.com`
-- [ ] Create `@guillaumecatel/motion`, an animation package that contains
-      animations and timelines and works with any framework (GSAP or anime.js)
+- [ ] Create `@guillaumecatel/motion`, an animation package built on anime.js
+      (MIT), with animations and timelines that work with any framework
 - [ ] Integrate the animation package with the examples
 
 **Done when** someone can judge the project without cloning it.
