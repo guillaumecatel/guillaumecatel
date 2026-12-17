@@ -21,6 +21,7 @@ design system:
 | `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS |
 | `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with tokens                        |
 | `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                 |
+| `packages/motion`                  | Framework-agnostic animations and timelines on anime.js, paced by the tokens        |
 | `packages/tsconfigs`               | Shared TypeScript presets                                                           |
 | `apps/storybook`                   | Storybook 11: docs, tests in 6 schemes and 3 variants, visual baselines, i18n       |
 | `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components   | <!-- template:only part:figma-plugin --> |
@@ -88,6 +89,9 @@ After a build, the browser tests: `bun run test:e2e` in `examples/music-streamin
   pace and easings (`motion.tokens.json`), the tint of its shadows and its focus
   ring. Components use `control.*`, `inset.*` and `duration.*`, never `rhythm.*`
   or `motion.*`: density and reduced motion always have the last word.
+- The states of components move in CSS, with the motion utilities. Entrances and
+  timelines come from `packages/motion`: no framework import there, and no
+  duration, easing or distance that is not a token.
 - Change the look through tokens, not component classes. Removing or renaming
   a token is a breaking change.
 - Accessibility target: WCAG 2.2 AA in every scheme, low contrast included, and
@@ -110,7 +114,7 @@ After a build, the browser tests: `bun run test:e2e` in `examples/music-streamin
 
 - One stories file per module, titled and filed after its group
   (`Layout/<Name>`, `Components/<Name>`, `Utilities/<Name>`, like the
-  `src/<group>/` folders of the library): never group components in one story. Compositions go to `src/stories/examples`
+  `src/<group>/` folders of the library; `Motion/<Name>` for `packages/motion`): never group components in one story. Compositions go to `src/stories/examples`
   (`Examples/<Name>`).
 - Story text comes from the Paraglide messages (`translations/<locale>.json`,
   `import { m } from '…/translations/messages.js'`): flat snake_case keys

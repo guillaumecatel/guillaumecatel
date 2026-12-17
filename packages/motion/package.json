@@ -1,0 +1,39 @@
+{
+  "name": "@guillaumecatel/motion",
+  "version": "0.1.1",
+  "description": "Animations and timelines for any framework, built on anime.js and paced by the design tokens.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/motion#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
+    "directory": "packages/motion"
+  },
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./attach": "./src/attach.ts",
+    "./package.json": "./package.json",
+    "./reveal": "./src/reveal.ts",
+    "./sequence": "./src/sequence.ts",
+    "./tokens": "./src/tokens.ts"
+  },
+  "scripts": {
+    "clean": "shx rm -rf {node_modules,.turbo,coverage}",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "animejs": "5.1.0"
+  },
+  "devDependencies": {
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@types/bun": "1.4.5",
+    "typescript": "6.0.3"
+  },
+  "sideEffects": false
+}

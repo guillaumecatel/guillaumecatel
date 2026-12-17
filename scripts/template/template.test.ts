@@ -154,6 +154,7 @@ describe('template.config.ts', () => {
       'apps/storybook/package.json',
       'packages/design-tokens/package.json',
       'packages/fonts/package.json',
+      'packages/motion/package.json',
       'packages/svelte/package.json',
       'packages/tsconfigs/package.json',
     ])
