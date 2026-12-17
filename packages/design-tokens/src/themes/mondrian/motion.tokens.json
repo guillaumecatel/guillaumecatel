@@ -30,7 +30,7 @@
     "long": {
       "$description": "For what plays once on a page (a count, a large entrance), never for a component.",
       "$value": {
-        "value": 400,
+        "value": 1000,
         "unit": "ms"
       }
     }

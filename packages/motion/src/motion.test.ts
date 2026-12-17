@@ -60,6 +60,7 @@ describe('entrance', () => {
       '--ds-space-md': '1rem',
     })
     const entrance = resolveEntrance(root, { targets: 'li', stagger: 'fast' })
+    expect(resolveEntrance(root, { targets: [root] }).elements).toEqual([root])
     expect(entrance.elements).toHaveLength(2)
     expect(entrance.duration).toBe(240)
     expect(entrance.bezier).toEqual([0, 0, 0, 1])

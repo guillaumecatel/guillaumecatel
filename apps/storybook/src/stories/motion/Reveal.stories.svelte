@@ -21,7 +21,7 @@
       docs: {
         description: {
           component:
-            'Brings an element, or the ones `targets` selects in it, into view: a fade and a short move, once, or when it scrolls into view (`autoplay: "visible"`). Every option is the name of a token, so the pace follows the theme, and nothing moves with reduced motion (Motion menu of the toolbar). `@guillaumecatel/motion` only knows the DOM: `attach(reveal, options)` is a Svelte attachment and a React 19 `ref`; `reveal(element, options)` works anywhere.',
+            'Brings an element, or the ones `targets` selects in it, into view: a fade and a short move, once, or when it scrolls into view (`autoplay: "visible"`), each element on its own with `autoplay: "each"`. Every option is the name of a token, so the pace follows the theme, and nothing moves with reduced motion (Motion menu of the toolbar). `@guillaumecatel/motion` only knows the DOM: `attach(reveal, options)` is a Svelte attachment and a React 19 `ref`; `reveal(element, options)` works anywhere.',
         },
       },
     },
@@ -211,6 +211,44 @@
           targets: '[data-item]',
           stagger: 'fast',
           autoplay: 'visible',
+        })}
+      >
+        {@render items()}
+      </Stack.Root>
+    </Box.Root>
+  {/snippet}
+</Story>
+
+<Story
+  name="Each on scroll"
+  play={async ({ canvasElement }) => {
+    const area = canvasElement.querySelector('[data-motion]') as HTMLElement
+    const opacities = () =>
+      itemsOf(canvasElement).map((item) =>
+        Number(getComputedStyle(item).opacity),
+      )
+    // The first ones come at once, the last one waits for the scroll.
+    await waitFor(() => expect(opacities()[0]).toBe(1))
+    await expect(opacities().at(-1)).toBe(0)
+    area.scrollTo(0, area.scrollHeight)
+    await waitFor(() => expect(opacities().at(-1)).toBe(1))
+  }}
+>
+  {#snippet template()}
+    <Box.Root
+      as="section"
+      data-motion="no-preference"
+      border="all"
+      padding="md"
+      tabindex={0}
+      aria-label={m.motion_scroll_hint()}
+      style="block-size: 8rem; overflow: auto"
+    >
+      <Stack.Root
+        {@attach attach(reveal, {
+          targets: '[data-item]',
+          stagger: 'fast',
+          autoplay: 'each',
         })}
       >
         {@render items()}
