@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The cover of an album, a playlist, an artist or a mix goes from its card to its
   page, and back. The pages fade at the pace of the theme, and change at once with
   the reduced motion of the settings
+- Every page opened comes in reading order: its texts, its tracks row by row, its
+  cards one by one, the fans of an artist counting up. What is below comes as it is
+  scrolled to. Going back shows the page as it was left
+- The results come in again when a tab of the search, or a filter or the sort of the
+  library, changes them
+- The bar of the player slides up over the page, which no longer jumps to make room
+- The player opens part by part (record, title, controls), and the title of the
+  next track comes word by word
 
 ## [0.1.1] - 2026-12-16
 

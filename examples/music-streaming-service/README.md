@@ -125,7 +125,12 @@ opened back by its button, its width kept for the session in a cookie
 player in the footer. `<ClientRouter />` swaps the pages and keeps the
 player (`transition:persist`), so playback goes on. The cover of a card goes to
 the header of its page, and back when the card shows there
-(`src/lib/page-transitions.ts`, on `@guillaumecatel/motion`).
+(`src/lib/page-transitions.ts`, on `@guillaumecatel/motion`). The parts of the
+new page then come in reading order, and the shelves as they are scrolled to
+(`src/lib/entrances.ts`); nothing moves on the way back. The bar of the player
+slides over the page before taking its room (`src/lib/player/arrival.ts`). The count and the
+timeline of the player (`src/lib/player/opening.ts`) only load when needed, to
+keep the scripts in their budget.
 
 The player (`PlayerBar`) plays the previews with the design system
 `MediaPlayer`: previous and next, shuffle, repeat, seek, volume and the

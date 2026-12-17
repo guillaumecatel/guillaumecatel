@@ -11,9 +11,11 @@
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import ArrowDownUpIcon from '@lucide/svelte/icons/arrow-down-up'
   import CheckIcon from '@lucide/svelte/icons/check'
+  import { tick } from 'svelte'
   import AppLocale from '#/components/AppLocale.svelte'
 
   import type { LibraryItem, MediaType } from '#/lib/catalog/types'
+  import { enterResults } from '#/lib/entrances'
   import { CARD_SIZES } from '#/lib/images'
   import { initLibrary, library } from '#/lib/stores/library'
   import { initLiked } from '#/lib/stores/liked'
@@ -148,6 +150,7 @@
           value={filter}
           onValueChange={(details) => {
             filter = details.value as Filter
+            void tick().then(enterResults)
           }}
           aria-label={m['examples.music-streaming-app.library.filter']()}
         >
@@ -184,6 +187,7 @@
                   value={sort}
                   onValueChange={(details) => {
                     sort = details.value as Sort
+                    void tick().then(enterResults)
                   }}
                 >
                   <Menu.ItemGroupLabel

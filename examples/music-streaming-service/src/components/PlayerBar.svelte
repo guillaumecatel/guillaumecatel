@@ -16,17 +16,20 @@
   import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
   import Volume2Icon from '@lucide/svelte/icons/volume-2'
   import VolumeXIcon from '@lucide/svelte/icons/volume-x'
+  import { untrack } from 'svelte'
   import AppLocale from '#/components/AppLocale.svelte'
-
   import Hint from '#/components/Hint.svelte'
   import LikeButton from '#/components/LikeButton.svelte'
   import Player from '#/components/Player.svelte'
   import PlayerQueue from '#/components/PlayerQueue.svelte'
   import PlayerView from '#/components/PlayerView.svelte'
+
   import { playable } from '#/helpers'
   import type { TrackPage } from '#/lib/catalog/types'
   import { imageSources } from '#/lib/images'
+  import { enterBar } from '#/lib/player/arrival'
   import { listenMediaSession } from '#/lib/player/media-session'
+  import { prepareOpening } from '#/lib/player/opening'
   import { persistPlayer, restorePlayer } from '#/lib/player/persist'
   import { back } from '#/lib/player/position.svelte'
   import { listenRadio } from '#/lib/player/radio'
@@ -79,6 +82,14 @@
     }
   })
   $effect(() => listenTrackRoute())
+  // The view the server rendered, until it closes.
+  let served = $state(untrack(() => initial !== undefined))
+  $effect(() => {
+    if ($player.current && !$player.expanded) served = false
+  })
+  $effect(() => {
+    if ($player.current) prepareOpening().catch(() => {})
+  })
   $effect(() => persistPlayer())
   $effect(() => listenMediaSession())
   $effect(() => listenRadio())
@@ -92,6 +103,13 @@
   const t = (key: keyof typeof MESSAGES) => MESSAGES[key]()
 
   let bar = $state<HTMLElement | null>(null)
+  // It slides in with the first track, unless the player opens over it.
+  $effect(() => {
+    const element = bar
+    return untrack(() =>
+      element && !served && !$player.expanded ? enterBar(element) : undefined,
+    )
+  })
   let queueOpen = $state(false)
   let closeButton = $state<HTMLButtonElement | null>(null)
 
@@ -352,6 +370,7 @@
           <Drawer.Content aria-label={t('now_playing')}>
             <PlayerView
               {track}
+              {served}
               {liked}
               bind:closeButton
               onclose={closePlayer}
