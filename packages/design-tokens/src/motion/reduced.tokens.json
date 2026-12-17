@@ -26,6 +26,12 @@
         "value": 0,
         "unit": "ms"
       }
+    },
+    "long": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
     }
   }
 }

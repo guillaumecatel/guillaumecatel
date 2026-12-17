@@ -1,11 +1,12 @@
 import { cubicBezier } from 'animejs/easings/cubic-bezier'
 import { createTimeline } from 'animejs/timeline'
 
+import { type Autoplay, onVisible } from './autoplay'
 import { type Entrance, resolveEntrance } from './entrance'
 import { type Motion, still } from './motion'
 import { type Duration, readDuration } from './tokens'
 
-export type { Entrance, Motion }
+export type { Autoplay, Entrance, Motion }
 
 export interface Step extends Entrance {
   /** Starts this long before the end of the previous step: after it without it. */
@@ -13,8 +14,8 @@ export interface Step extends Entrance {
 }
 
 export interface SequenceOptions {
-  /** `false`: hidden until `play()`. @default true */
-  autoplay?: boolean
+  /** `visible`: on scroll. `false`: hidden until `play()`. @default true */
+  autoplay?: Autoplay
 }
 
 export interface Sequence extends Motion {
@@ -100,7 +101,9 @@ export function sequence(
   const position = (progress: number) =>
     timeline.reversed ? 1 - progress : progress
 
+  let unwatch: (() => void) | undefined
   const start = (direction: 'play' | 'reverse') => {
+    unwatch?.()
     // Already there: nothing would play, nor end.
     const end = direction === 'play' ? 1 : 0
     if (over && position(timeline.progress) === end) return
@@ -110,8 +113,17 @@ export function sequence(
     hold()
     timeline[direction]()
   }
+  const revert = () => {
+    unwatch?.()
+    timeline.revert()
+    restore()
+    finish()
+  }
   hold()
-  if (autoplay) timeline.play()
+  if (autoplay === true) timeline.play()
+  if (autoplay === 'visible') {
+    unwatch = onVisible([...elements], () => start('play'), revert)
+  }
 
   return {
     get finished() {
@@ -127,10 +139,6 @@ export function sequence(
       hold()
       timeline.seek(position(progress) * timeline.duration)
     },
-    revert() {
-      timeline.revert()
-      restore()
-      finish()
-    },
+    revert,
   }
 }

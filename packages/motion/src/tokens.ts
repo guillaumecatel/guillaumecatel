@@ -4,7 +4,7 @@
  * `prefers-reduced-motion`) the element is in.
  */
 
-export type Duration = 'instant' | 'fast' | 'normal' | 'slow'
+export type Duration = 'instant' | 'fast' | 'normal' | 'slow' | 'long'
 export type Easing =
   'standard' | 'decelerate' | 'accelerate' | 'emphasized' | 'overshoot'
 export type Space = 'xs' | 'sm' | 'md' | 'lg' | 'xl'

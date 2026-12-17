@@ -249,10 +249,11 @@ minimum target of WCAG 2.5.8).
 
 ### Motion
 
-Each theme sets its pace (`motion.instant` to `motion.slow`) and its curves
+Each theme sets its pace (`motion.instant` to `motion.long`) and its curves
 (`easing.*`) in `motion.tokens.json`. Components use `duration.*`, which reads the
 pace of the theme, or is 0 with reduced motion: a theme can never bring back
-the animations someone turned off.
+the animations someone turned off. `duration.long` is for what plays once on a page
+(a count, a large entrance), never for a component.
 
 ### Depth
 

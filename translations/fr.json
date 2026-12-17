@@ -1374,5 +1374,11 @@
   "sequence_reverse": "Revenir en arrière",
   "sequence_title": "Chaque partie arrive à son tour",
   "sequence_text": "Le titre, puis le texte, puis les boutons : une seule timeline, au rythme du thème.",
-  "page_transition_title": "Tous les albums"
+  "page_transition_title": "Tous les albums",
+  "motion_scroll_hint": "Faites défiler : la liste apparaît quand elle devient visible.",
+  "motion_text_title": "Un titre arrive mot à mot, et reste facile à lire",
+  "motion_text_lines": "Un texte plus long arrive ligne par ligne, quelle que soit la largeur de la page. À la fin, les mots sont remis comme ils étaient : rien ne change pour qui le lit, le copie ou l’écoute.",
+  "motion_text_mixed": "Ce titre cite عنوان en arabe",
+  "motion_count_listeners": "Auditeurs par mois",
+  "motion_count_rating": "Note moyenne"
 }
