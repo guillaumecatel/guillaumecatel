@@ -48,6 +48,9 @@
     new Intl.NumberFormat(getLocale(), {
       minimumFractionDigits: decimals,
     }).format(value)
+
+  /** As the queries read it: French groups digits with a no-break space. */
+  const shown = (text: string) => text.replace(/\s/g, ' ')
 </script>
 
 <script lang="ts">
@@ -63,7 +66,7 @@
     )
     await waitFor(
       () => {
-        expect(canvas.getByText(write(LISTENERS))).toBeVisible()
+        expect(canvas.getByText(shown(write(LISTENERS)))).toBeVisible()
         expect(canvas.getByText(write(RATING, 2))).toBeVisible()
       },
       { timeout: 5000 },
