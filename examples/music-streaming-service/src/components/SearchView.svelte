@@ -29,9 +29,11 @@
   import * as Show from '@guillaumecatel/svelte/layout/show'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import SearchIcon from '@lucide/svelte/icons/search'
+  import { tick } from 'svelte'
   import AppLocale from '#/components/AppLocale.svelte'
 
   import type { CollectionSummary, SearchResults } from '#/lib/catalog/types'
+  import { enterResults } from '#/lib/entrances'
   import { CARD_SIZES } from '#/lib/images'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
@@ -100,6 +102,7 @@
   /** The tab goes in the URL, in place: a click is no navigation. */
   const select = (value: SearchTab) => {
     tab = value
+    void tick().then(enterResults)
     const url = new URL(location.href)
     if (value === 'all') url.searchParams.delete('type')
     else url.searchParams.set('type', value)

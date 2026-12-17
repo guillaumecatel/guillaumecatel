@@ -68,7 +68,7 @@ Make the work visible and solid in real conditions.
       `tonal.examples.guillaumecatel.com`
 - [x] Create `@guillaumecatel/motion`, an animation package built on anime.js
       (MIT), with animations and timelines that work with any framework
-- [ ] Integrate the animation package with the examples
+- [x] Integrate the animation package with the examples
 
 **Done when** someone can judge the project without cloning it.
 

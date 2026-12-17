@@ -80,7 +80,11 @@ const shelves = [
                 {m['examples.music-streaming-app.pages.artist.title']()}
               </PageHeader.Eyebrow>
               <PageHeader.Title>{artist.name}</PageHeader.Title>
-              <PageHeader.Meta>
+              <PageHeader.Meta
+                style="font-variant-numeric: tabular-nums"
+                data-count={artist.fans}
+                data-count-text={compact.format(artist.fans)}
+              >
                 {m['examples.music-streaming-app.artist.meta']({
                   fans: compact.format(artist.fans),
                   albums: artist.albumCount,

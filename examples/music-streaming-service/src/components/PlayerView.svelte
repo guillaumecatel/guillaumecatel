@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { revealText } from '@guillaumecatel/motion/text'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Link from '@guillaumecatel/svelte/components/link'
@@ -18,7 +19,10 @@
   import SkipBackIcon from '@lucide/svelte/icons/skip-back'
   import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
 
+  import { onMount, untrack } from 'svelte'
+
   import { resized } from '#/lib/images'
+  import { enterView } from '#/lib/player/opening'
   import { back } from '#/lib/player/position.svelte'
   import { navigateFromPlayer } from '#/lib/player/track-route'
   import {
@@ -50,6 +54,8 @@
     track: Track
     /** Its close button, for the drawer to focus it. */
     closeButton?: HTMLButtonElement | null
+    /** Rendered by the server, already open: it does not come into view. */
+    served?: boolean
     /** The liked tracks, as the server rendered them. */
     liked?: readonly string[]
     onclose: () => void
@@ -58,6 +64,7 @@
   let {
     track,
     closeButton = $bindable(null),
+    served = false,
     liked = [],
     onclose,
   }: Props = $props()
@@ -89,12 +96,34 @@
     'background-color: color-mix(in oklab, var(--ds-color-bg-canvas) 72%, transparent)',
   ].join('; ')
 
+  /** Opened from the bar: the record, the title, then the controls. */
+  let view = $state<HTMLElement | null>(null)
+  onMount(() => {
+    if (!view || served) return
+    const motion = enterView(view)
+    return () => motion?.revert()
+  })
+
+  /*
+   * The next track: its title comes word by word. Not the first one, which comes
+   * with the player.
+   */
+  let title = $state<HTMLHeadingElement | null>(null)
+  let shown = untrack(() => track.id)
+  $effect(() => {
+    if (!title || track.id === shown) return
+    shown = track.id
+    const motion = revealText(title)
+    return () => motion.revert()
+  })
+
   const artistHref = $derived(
     track.artistId ? localizeHref(`/artist/${track.artistId}`) : null,
   )
 </script>
 
 <Stack.Root
+  bind:ref={view}
   gap="none"
   style={backdrop}
 >
@@ -139,7 +168,10 @@
           </Inline.Root>
 
           <!-- As wide as the column, but never taller than half the view. -->
-          <Box.Root style="width: min(100%, 50dvh); margin-inline: auto">
+          <Box.Root
+            data-enter="record"
+            style="width: min(100%, 50dvh); margin-inline: auto"
+          >
             <Vinyl
               cover={track.cover}
               playing={$player.playing}
@@ -147,11 +179,13 @@
           </Box.Root>
 
           <Stack.Root
+            data-enter="title"
             gap="2xs"
             align="center"
             style="text-align: center"
           >
             <Heading.Root
+              bind:ref={title}
               level={1}
               size="lg"
             >
@@ -176,7 +210,10 @@
             </Text.Root>
           </Stack.Root>
 
-          <Stack.Root gap="sm">
+          <Stack.Root
+            data-enter="controls"
+            gap="sm"
+          >
             <MediaPlayer.Controls>
               <MediaPlayer.Time />
               <MediaPlayer.Seek />
