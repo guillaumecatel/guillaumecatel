@@ -15,14 +15,14 @@
     "typecheck": "NODE_PATH=./node_modules astro check --minimumSeverity warning && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@astrojs/node": "11.2.0",
+    "@astrojs/node": "11.2.1",
     "@astrojs/svelte": "9.1.7",
     "@guillaumecatel/design-tokens": "workspace:*",
     "@guillaumecatel/fonts": "workspace:*",
     "@guillaumecatel/motion": "workspace:*",
     "@guillaumecatel/svelte": "workspace:*",
-    "@lucide/svelte": "1.91.0",
-    "astro": "7.5.1",
+    "@lucide/svelte": "1.94.0",
+    "astro": "7.5.2",
     "compression": "1.8.2",
     "nanostores": "1.5.5",
     "svelte": "5.61.0"
