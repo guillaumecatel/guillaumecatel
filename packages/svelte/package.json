@@ -456,8 +456,8 @@
   "devDependencies": {
     "@guillaumecatel/tsconfigs": "workspace:*",
     "@types/bun": "1.4.5",
-    "svelte": "5.61.0",
-    "svelte-check": "4.8.0",
+    "svelte": "5.61.1",
+    "svelte-check": "4.8.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }
