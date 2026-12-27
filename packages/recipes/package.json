@@ -1,6 +1,6 @@
 {
   "name": "@guillaumecatel/recipes",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Tailwind recipes of the design system, for the components of any framework: their slots, variants and classes, styled only with the design tokens.",
   "type": "module",
   "license": "MIT",

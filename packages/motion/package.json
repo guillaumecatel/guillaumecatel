@@ -1,6 +1,6 @@
 {
   "name": "@guillaumecatel/motion",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Animations and timelines for any framework, built on anime.js and paced by the design tokens.",
   "type": "module",
   "license": "MIT",
