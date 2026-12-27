@@ -56,6 +56,12 @@ const NON_TEXT_COLOR =
 const RADIUS_SCALE =
   /(^|:)rounded(-[a-z]{1,2})?-((xs|sm|md|lg|xl|2xl)$|\(--ds-radius-(?!full))/
 
+/**
+ * A hairline of one pixel (`h-px`, `w-px`, `border-px`): it ignores the line
+ * width of the theme, which may draw its lines thicker.
+ */
+const HAIRLINE = /(^|:)-?(h|w|min-h|min-w|size|border(-[xytrblse])?)-px$/
+
 /** Markers that are not utilities by themselves. */
 const MARKERS = /^(group|peer)(\/[\w-]+)?$/
 
@@ -130,6 +136,11 @@ export function classErrors(
   }
   if (NUMERIC_UTILITY.test(candidate)) {
     errors.push('bypasses the token scale')
+  }
+  if (HAIRLINE.test(candidate)) {
+    errors.push(
+      'draws a one-pixel line: use the line width of the theme (--ds-separator-thickness, border)',
+    )
   }
   if (RADIUS_SCALE.test(candidate)) {
     errors.push(

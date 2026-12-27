@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The disabled controls fade as a whole, as in the code; the disabled options of
+  a list keep their color
+- The empty cells of `Pin input` show a filled dot, as in the code
+
 ### Fixed
 
 - The plugin runs again on a file it already filled: it loads the fonts before it

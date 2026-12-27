@@ -18,7 +18,7 @@ export const styles = tv({
       // The dot: `::after` is the target area (`target-min`).
       'before:block before:size-[40%] before:rounded-full before:bg-transparent data-[state=checked]:before:bg-(--ds-radio-dot-checked)',
       'data-invalid:border-danger-solid',
-      'data-disabled:border-control-border data-disabled:bg-control-bg-disabled data-[state=checked]:data-disabled:before:bg-fg-disabled',
+      'data-disabled:opacity-(--ds-opacity-disabled)',
     ],
     itemHiddenInput: '',
     // Regular: the options stay under the label of their group.

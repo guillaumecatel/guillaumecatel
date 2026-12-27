@@ -91,7 +91,10 @@
   }}
 >
   {#snippet template()}
-    {const api = PinInput.usePinInput({ id: 'pin-input-provider' })}
+    {const api = PinInput.usePinInput({
+      id: 'pin-input-provider',
+      placeholder: '●',
+    })}
 
     <PinInput.RootProvider value={api}>
       <PinInput.Label>{m.pin_input_label()}</PinInput.Label>

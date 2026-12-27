@@ -408,8 +408,9 @@ standard, high and low contrast. Before adding or changing a component, check:
 - **Contrast** — text uses `text-fg*`, `text-<tone>-fg` or
   `text-<tone>-on-solid`; a new color pair is added to
   `packages/design-tokens/contrast.config.ts`.
-- **States** — hover, checked, disabled and invalid use the state tokens;
-  disabled labels stay readable (`text-fg-muted`).
+- **States** — hover, checked and invalid use the state tokens. A disabled
+  control fades as a whole and its label stays readable (`text-fg-muted`); a
+  disabled option of a list takes `text-fg-disabled`.
 - **Target size** — small controls use `target-min`.
 - **Motion** — animations use the duration tokens (0 for reduced motion).
 

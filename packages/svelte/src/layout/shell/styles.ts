@@ -86,15 +86,15 @@ export const styles = tv({
     edge: {
       start: {
         resizeHandle:
-          'inset-y-0 -start-2xs w-xs cursor-col-resize after:inset-y-0 after:start-1/2 after:w-px',
+          'inset-y-0 -start-2xs w-xs cursor-col-resize after:inset-y-0 after:start-1/2 after:w-(--ds-separator-thickness)',
       },
       end: {
         resizeHandle:
-          'inset-y-0 -end-2xs w-xs cursor-col-resize after:inset-y-0 after:start-1/2 after:w-px',
+          'inset-y-0 -end-2xs w-xs cursor-col-resize after:inset-y-0 after:start-1/2 after:w-(--ds-separator-thickness)',
       },
       top: {
         resizeHandle:
-          'inset-x-0 -top-2xs h-xs cursor-row-resize after:inset-x-0 after:top-1/2 after:h-px',
+          'inset-x-0 -top-2xs h-xs cursor-row-resize after:inset-x-0 after:top-1/2 after:h-(--ds-separator-thickness)',
       },
     },
   },
