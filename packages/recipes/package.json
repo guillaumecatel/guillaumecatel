@@ -35,12 +35,12 @@
   },
   "dependencies": {
     "@guillaumecatel/design-tokens": "workspace:*",
-    "tailwind-variants": "4.1.0"
+    "tailwind-variants": "4.2.0"
   },
   "devDependencies": {
     "@guillaumecatel/tsconfigs": "workspace:*",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   }
 }

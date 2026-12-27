@@ -36,21 +36,21 @@
     "version-packages": "changeset version && bun install"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@changesets/cli": "3.2.0",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@guillaumecatel/tsconfigs": "workspace:*",
     "@inlang/cli": "3.9.1",
-    "@turbo/gen": "2.11.14",
-    "@types/bun": "1.4.5",
+    "@turbo/gen": "2.11.17",
+    "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
-    "knip": "6.57.0",
-    "lefthook": "2.3.2",
+    "knip": "6.58.0",
+    "lefthook": "2.3.3",
     "shx": "0.4.0",
-    "syncpack": "15.5.0",
-    "turbo": "2.11.14",
-    "typescript": "7.0.2"
+    "syncpack": "15.6.0",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2"
   },
   "overrides": {
     "css-select": "7.0.0",
