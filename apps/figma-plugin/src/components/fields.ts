@@ -32,17 +32,12 @@ const focusOnClick = {
   ],
 }
 
-/** Icon of a field box: muted, or disabled. */
-function addon(
-  draw: Draw,
-  icon: ComponentNode,
-  name: string,
-  state: FieldState,
-): InstanceNode {
+/** Icon of a field box, muted: a disabled box fades as a whole. */
+function addon(draw: Draw, icon: ComponentNode, name: string): InstanceNode {
   return iconInstance(draw, icon, {
     name,
     size: 'size.icon.sm',
-    color: state === 'disabled' ? 'color.fg.disabled' : 'color.fg.muted',
+    color: 'color.fg.muted',
   })
 }
 
@@ -95,6 +90,7 @@ export const textarea: ComponentDefinition = {
         draw.radius(root, 'input.multiline-radius')
         draw.fill(root, colors.bg)
         draw.stroke(root, colors.border, colors.borderWidth)
+        if (state === 'disabled') draw.disabled(root)
         const text = await fieldText(draw, 'Write a message…', {
           name: 'Text',
           size,
@@ -145,10 +141,10 @@ function chooser(
               }),
             ),
           )
-          const clear = addon(draw, icon, 'Clear', state)
+          const clear = addon(draw, icon, 'Clear')
           clear.visible = false
           root.appendChild(clear)
-          root.appendChild(addon(draw, icon, 'Chevron', state))
+          root.appendChild(addon(draw, icon, 'Chevron'))
           return root
         },
         focusOnClick,
@@ -204,9 +200,9 @@ export const numberInput: ComponentDefinition = {
           await fieldText(draw, '42', { name: 'Value', size, state }),
         )
         value.textAlignHorizontal = 'CENTER'
-        root.appendChild(addon(draw, icon, 'Decrement', state))
+        root.appendChild(addon(draw, icon, 'Decrement'))
         root.appendChild(value)
-        root.appendChild(addon(draw, icon, 'Increment', state))
+        root.appendChild(addon(draw, icon, 'Increment'))
         return root
       },
       focusOnClick,
@@ -238,7 +234,7 @@ export const passwordInput: ComponentDefinition = {
             ),
           ),
         )
-        root.appendChild(addon(draw, icon, 'Visibility', state))
+        root.appendChild(addon(draw, icon, 'Visibility'))
         return root
       },
       {
@@ -341,7 +337,7 @@ export const pinInput: ComponentDefinition = {
           draw.fill(cell, colors.bg)
           draw.stroke(cell, colors.border, colors.borderWidth)
           cell.appendChild(
-            await draw.text(digit || '·', {
+            await draw.text(digit || '●', {
               name: 'Digit',
               style: styles[size],
               color: digit ? colors.fg : 'color.control.placeholder',
@@ -349,6 +345,7 @@ export const pinInput: ComponentDefinition = {
           )
           root.appendChild(cell)
         }
+        if (state === 'disabled') draw.disabled(root)
         return root
       },
     )

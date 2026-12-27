@@ -45,18 +45,14 @@ export function fieldColors(
     hover: 'color.control.border-hover',
     focus: 'color.focus-ring',
     invalid: 'color.danger.solid',
+    // A disabled box keeps its look and fades as a whole (`fieldBox`).
     disabled: 'color.control.border',
   }
   return {
     border: border[state],
     borderWidth: state === 'focus' ? 'focus-ring.width' : 'input.border-width',
-    bg: state === 'disabled' ? 'color.control.bg-disabled' : 'color.control.bg',
-    fg:
-      state === 'disabled'
-        ? 'color.fg.disabled'
-        : placeholder
-          ? 'color.control.placeholder'
-          : 'color.fg.default',
+    bg: 'color.control.bg',
+    fg: placeholder ? 'color.control.placeholder' : 'color.fg.default',
   }
 }
 
@@ -89,6 +85,7 @@ export function fieldBox(
   draw.radius(node, 'input.radius')
   draw.fill(node, colors.bg)
   draw.stroke(node, colors.border, colors.borderWidth)
+  if (state === 'disabled') draw.disabled(node)
   if (height === 'fixed') {
     node.counterAxisSizingMode = 'FIXED'
     draw.bind(node, 'height', `input.height.${size}`)

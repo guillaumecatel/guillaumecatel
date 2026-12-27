@@ -31,13 +31,6 @@ export function checkboxColors(
   checked: Checked,
   state: State,
 ): { bg: string; border?: string; mark: string } {
-  if (state === 'disabled') {
-    return {
-      bg: 'color.control.bg-disabled',
-      border: 'color.control.border',
-      mark: 'color.fg.disabled',
-    }
-  }
   if (checked !== 'false') {
     return {
       bg: 'checkbox.bg-checked',
@@ -94,6 +87,7 @@ export const checkbox: ComponentDefinition = {
         draw.fill(control, colors.bg)
         draw.stroke(control, colors.border, 'control.border-width')
         if (state === 'focus') draw.focusRing(control)
+        if (state === 'disabled') draw.disabled(control)
 
         const indicator = mark(draw, checked, colors.mark)
         control.appendChild(indicator)

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { TagsInput } from '@ark-ui/svelte/tags-input'
+  import { TagsInput, useTagsInputItemContext } from '@ark-ui/svelte/tags-input'
   import { cx } from 'tailwind-variants/utils'
 
   import { useTagsInputVariants } from './context'
@@ -14,9 +14,14 @@
   }: Props = $props()
 
   const tw = useTagsInputVariants()
+  const item = useTagsInputItemContext()
+  // A tag of a disabled field fades with its box: it says it is disabled, as
+  // the input and the buttons around it do.
+  const disabled = $derived(item().disabled || undefined)
 </script>
 
 <TagsInput.ItemPreview
+  aria-disabled={disabled}
   data-component="TagsInput.ItemPreview"
   bind:ref
   class={cx(tw.slots.itemPreview(), className)}

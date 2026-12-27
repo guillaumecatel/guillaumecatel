@@ -14,6 +14,9 @@
     children,
     class: className,
     size,
+    // A filled dot in each empty cell (Ark UI draws a ring, `○`, inside the
+    // round cell).
+    placeholder = '●',
     ...props
   }: Props = $props()
 
@@ -30,6 +33,7 @@
   data-component="PinInput.Root"
   bind:ref
   bind:value
+  {placeholder}
   class={cx(slots.root(), className)}
   {...props}
 >

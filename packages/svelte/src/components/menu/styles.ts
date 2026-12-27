@@ -29,7 +29,8 @@ export const styles = tv({
     positioner: '',
     radioItem: listItem,
     radioItemGroup: 'flex flex-col',
-    separator: 'my-2xs h-px border-0 bg-border',
+    separator:
+      'my-2xs h-(--ds-separator-thickness) border-0 bg-(--ds-separator-color)',
     trigger,
     triggerItem: `${listItem} data-[state=open]:bg-neutral-subtle`,
   },

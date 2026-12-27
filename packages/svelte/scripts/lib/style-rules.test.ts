@@ -90,6 +90,18 @@ describe('classErrors', () => {
     expect(classErrors('opacity-disabled', DEFINED)).toEqual([])
   })
 
+  test('rejects one-pixel lines, which ignore the theme', () => {
+    for (const candidate of ['h-px', 'hover:w-px', 'border-t-px']) {
+      expect(classErrors(candidate, DEFINED)).toHaveLength(1)
+    }
+    expect(
+      classErrors(
+        'h-(--ds-separator-thickness)',
+        new Set(['--ds-separator-thickness']),
+      ),
+    ).toEqual([])
+  })
+
   test('rejects the radius scale, not the roles', () => {
     const defined = new Set(['--ds-radius-sm', '--ds-card-radius'])
     for (const candidate of [

@@ -35,8 +35,7 @@ export const input: ComponentDefinition = {
         const root = draw.component({ name: 'Input' })
         fieldBox(draw, root, { size, state })
 
-        const iconColor =
-          state === 'disabled' ? 'color.fg.disabled' : 'color.fg.muted'
+        const iconColor = 'color.fg.muted'
         const slot = (name: string) => {
           const instance = iconInstance(draw, icon, {
             name,

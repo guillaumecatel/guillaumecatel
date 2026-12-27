@@ -11,7 +11,13 @@ import { tv, type VariantProps } from 'tailwind-variants/lite'
 /** Keyboard focus indicator (`focus-ring` is defined by the design tokens). */
 export const focusRing = 'outline-none focus-visible:focus-ring'
 
-/** Disabled state for elements that cannot use a dedicated disabled color. */
+/**
+ * Disabled state of a control (button, field, checkbox, switch, slider): the
+ * whole control fades, whatever its variant or tone, and its label beside it
+ * turns muted (`labelBase`). A disabled option inside a list, a tree, a set of
+ * tabs or a calendar uses `fg-disabled` instead, so the rest of the list keeps
+ * its contrast.
+ */
 export const disabled =
   'disabled:cursor-not-allowed disabled:opacity-(--ds-opacity-disabled) data-disabled:cursor-not-allowed data-disabled:opacity-(--ds-opacity-disabled)'
 
@@ -187,7 +193,7 @@ export const inputBase = [
   '[&::-webkit-search-cancel-button]:hidden',
   'focus-visible:focus-ring-inset has-[input:focus-visible]:focus-ring-inset',
   'aria-invalid:border-danger-solid data-invalid:border-danger-solid',
-  'disabled:cursor-not-allowed disabled:bg-control-bg-disabled disabled:text-fg-disabled data-disabled:cursor-not-allowed data-disabled:bg-control-bg-disabled data-disabled:text-fg-disabled',
+  disabled,
   // `:read-only` matches every element that is not editable, a `<div>` box
   // too: only an input, or a box holding a read-only input, is read-only.
   '[&:is(input):read-only]:bg-bg-subtle has-[input:read-only]:bg-bg-subtle data-readonly:bg-bg-subtle',
@@ -242,7 +248,7 @@ export const textarea = tv({
     'block w-full min-h-(--ds-input-textarea-min-height) rounded-(--ds-input-multiline-radius) border-(length:--ds-input-border-width) border-control-border bg-control-bg text-fg',
     'transition-control outline-none placeholder:text-control-placeholder hover:border-control-border-hover focus-visible:focus-ring-inset',
     'aria-invalid:border-danger-solid data-invalid:border-danger-solid',
-    'disabled:cursor-not-allowed disabled:bg-control-bg-disabled disabled:text-fg-disabled',
+    disabled,
   ],
   variants: {
     size: {
@@ -256,7 +262,7 @@ export const textarea = tv({
 
 /** Trigger inside a field box (clear button, chevron, stepper…). */
 export const inputAddon =
-  'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted outline-none transition-control hover:text-fg focus-visible:focus-ring disabled:cursor-not-allowed disabled:opacity-(--ds-opacity-disabled) [&_svg]:size-icon-sm'
+  'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted outline-none transition-control hover:text-fg focus-visible:focus-ring disabled:cursor-not-allowed disabled:not-in-data-disabled:opacity-(--ds-opacity-disabled) [&_svg]:size-icon-sm'
 
 // ---------------------------------------------------------------- Field texts
 

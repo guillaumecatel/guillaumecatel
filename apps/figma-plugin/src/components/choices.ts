@@ -73,25 +73,17 @@ export const radio: ComponentDefinition = {
         control.counterAxisSizingMode = 'FIXED'
         draw.size(control, `radio.size.${size}`)
         draw.radius(control, 'radius.full')
-        draw.fill(
-          control,
-          disabled
-            ? 'color.control.bg-disabled'
-            : on
-              ? 'radio.bg-checked'
-              : 'color.control.bg',
-        )
-        const border = disabled
-          ? 'color.control.border'
-          : on
-            ? 'radio.border-checked'
-            : state === 'invalid'
-              ? 'color.danger.solid'
-              : state === 'hover'
-                ? 'color.control.border-hover'
-                : 'color.control.border'
+        draw.fill(control, on ? 'radio.bg-checked' : 'color.control.bg')
+        const border = on
+          ? 'radio.border-checked'
+          : state === 'invalid'
+            ? 'color.danger.solid'
+            : state === 'hover'
+              ? 'color.control.border-hover'
+              : 'color.control.border'
         draw.stroke(control, border, 'control.border-width')
         if (state === 'focus') draw.focusRing(control)
+        if (disabled) draw.disabled(control)
 
         // The dot is 40% of the control, as `before:size-[40%]`. Only shown
         // when checked: an empty control has no child.
@@ -100,7 +92,7 @@ export const radio: ComponentDefinition = {
           dot.name = 'Dot'
           const side = Math.max(1, Math.round(control.width * 0.4))
           dot.resize(side, side)
-          draw.fill(dot, disabled ? 'color.fg.disabled' : 'radio.dot-checked')
+          draw.fill(dot, 'radio.dot-checked')
           control.appendChild(dot)
         }
 
@@ -413,26 +405,19 @@ export const slider: ComponentDefinition = {
           for (const corner of corners) draw.bind(node, corner, 'radius.full')
           return node
         }
-        const range = bar(
-          'Range',
-          disabled ? 'color.fg.disabled' : 'slider.range',
-          'start',
-        )
+        const range = bar('Range', 'slider.range', 'start')
         const thumb = draw.frame({ name: 'Thumb' })
         thumb.primaryAxisSizingMode = 'FIXED'
         thumb.counterAxisSizingMode = 'FIXED'
         draw.size(thumb, `slider.thumb-size.${size}`)
         draw.radius(thumb, 'radius.full')
         draw.fill(thumb, 'slider.thumb')
-        draw.stroke(
-          thumb,
-          disabled ? 'color.fg.disabled' : 'slider.thumb-border',
-          'border-width.md',
-        )
+        draw.stroke(thumb, 'slider.thumb-border', 'border-width.md')
         await draw.shadow(thumb, 'shadow.sm')
         if (state === 'focus') draw.focusRing(thumb)
         const track = bar('Track', 'slider.track', 'end')
         for (const part of [range, thumb, track]) control.appendChild(part)
+        if (disabled) draw.disabled(control)
         root.appendChild(control)
         control.layoutSizingHorizontal = 'FILL'
         // A value of 40%: the range is 40% of the default width.

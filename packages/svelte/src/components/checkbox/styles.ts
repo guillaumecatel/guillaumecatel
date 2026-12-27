@@ -13,7 +13,7 @@ export const styles = tv({
       'data-[state=checked]:border-(--ds-checkbox-border-checked) data-[state=checked]:bg-(--ds-checkbox-bg-checked) data-[state=checked]:text-(--ds-checkbox-fg-checked)',
       'data-[state=indeterminate]:border-(--ds-checkbox-border-checked) data-[state=indeterminate]:bg-(--ds-checkbox-bg-checked) data-[state=indeterminate]:text-(--ds-checkbox-fg-checked)',
       'data-invalid:border-danger-solid',
-      'data-disabled:border-control-border data-disabled:bg-control-bg-disabled data-disabled:text-fg-disabled',
+      'data-disabled:opacity-(--ds-opacity-disabled)',
     ],
     group: 'flex flex-col gap-sm',
     indicator:
