@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-27
+
+The first stable version: the program of 3.0.0-beta.2, unchanged. It creates
+projects from the last version of the template, `v0.2.0` today.
+
 ## [3.0.0-beta.2] - 2026-12-16
 
 ### Changed
