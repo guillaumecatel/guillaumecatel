@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `audit.yml` looks for known vulnerabilities in the dependencies (`bun audit`),
+  every Monday and on each change of the lockfile
+
+### Fixed
+
+- The nine alerts of `bun audit`, two of them high, all brought by `svgo`:
+  `overrides` forces the fixed versions of `css-select` and `css-what`
+
 ## [0.1.1] - 2026-12-16
 
 ### Added

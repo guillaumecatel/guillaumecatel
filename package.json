@@ -50,6 +50,10 @@
     "turbo": "2.11.14",
     "typescript": "7.0.2"
   },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0"
+  },
   "patchedDependencies": {
     "@storybook/svelte@11.0.5": "patches/@storybook%2Fsvelte@11.0.5.patch"
   }
