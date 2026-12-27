@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The player opens part by part (record, title, controls), and the title of the
   next track comes word by word
 
+### Fixed
+
+- The stylesheet only holds the classes of the components the app uses, as
+  intended: it had those of the whole library. It weighs 30 kB instead of 35, and
+  its budget goes down to 31
+
 ## [0.1.1] - 2026-12-16
 
 ### Fixed

@@ -79,4 +79,10 @@ describe('global.css', () => {
   test('reads the recipe of every module the app imports, and no other', () => {
     expect(sourced()).toEqual(recipes())
   })
+
+  test('leaves nothing for Tailwind to look for by itself', () => {
+    // With its own search, a `@source` of one file reads its whole folder.
+    const css = readFileSync(new URL('global.css', import.meta.url), 'utf8')
+    expect(css).toContain('/tailwind.css" source(none);')
+  })
 })
