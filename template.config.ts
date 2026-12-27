@@ -27,6 +27,14 @@ export default {
     'README.md',
     'ROADMAP.md',
     'apps/cli/**',
+    // The theme editor and its engine.
+    'apps/storybook/src/stories/ThemeEditor.stories.svelte',
+    'apps/storybook/src/theme-editor/**',
+    'packages/design-tokens/lib/theme/create.ts',
+    'packages/design-tokens/lib/theme/preview.ts',
+    'packages/design-tokens/lib/theme/theme.test.ts',
+    'packages/design-tokens/lib/theme/tree.ts',
+    'packages/design-tokens/plugins/sources.ts',
     'inspirations/**',
     'projects/**',
     'scripts/template/**',
@@ -47,11 +55,6 @@ export default {
     },
   },
   needs: [
-    {
-      // They compare the three themes with each other.
-      files: ['packages/design-tokens/lib/theme/theme.test.ts'],
-      themes: ['bauhaus', 'cherry-blossom', 'mondrian'],
-    },
     {
       // They find the controls by their English name, at the base address.
       files: [
@@ -93,6 +96,10 @@ export default {
       file: 'apps/storybook/README.md',
       part: 'storybook-examples',
       starts: ['│   ├── examples/'],
+    },
+    {
+      file: 'apps/storybook/README.md',
+      starts: ['│   ├── ThemeEditor.stories.svelte', '├── theme-editor/'],
     },
   ],
   changelogs: '**/CHANGELOG.md',

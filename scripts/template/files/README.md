@@ -11,7 +11,7 @@ A design system, its components and the applications built with them.
 | [`packages/fonts`](./packages/fonts)                                     | Self-hosted fonts                                               |
 | [`packages/motion`](./packages/motion)                                   | Animations and timelines, at the pace of the tokens             |
 | [`packages/tsconfigs`](./packages/tsconfigs)                             | Shared TypeScript presets                                       |
-| [`apps/storybook`](./apps/storybook)                                     | Documentation and tests of the components, and the theme editor |
+| [`apps/storybook`](./apps/storybook)                                     | Documentation and tests of the components                       |
 | [`apps/figma-plugin`](./apps/figma-plugin)                               | Figma plugin generating the library from the tokens             | <!-- template:only part:figma-plugin --> |
 | [`examples/music-streaming-service`](./examples/music-streaming-service) | Tonal, an example application in Astro and Svelte               | <!-- template:only part:tonal -->        |
 
@@ -29,8 +29,10 @@ cd apps/storybook && bun run dev   # on localhost:6006
 
 ## Make it yours
 
-1. **Create your theme**: open _Theme editor_ in Storybook, start from
-   `{{theme}}`, then export the files. The editor says where to put them.
+1. **Create your theme**: start from a copy of `{{theme}}`, as "Adding a theme"
+   says in the [README of the tokens](./packages/design-tokens/README.md). The
+   Storybook of [the template]({{template}}) has a theme editor that makes the
+   files.
 2. **Write the texts**: the messages of the stories are in `translations/`, one
    file per language.
 3. **Add a component or a package**: `bun run gen`. It signs the files with the

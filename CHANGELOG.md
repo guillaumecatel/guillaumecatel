@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `audit.yml` looks for known vulnerabilities in the dependencies (`bun audit`),
   every Monday and on each change of the lockfile
 
+### Changed
+
+- A project created from the template no longer takes the theme editor of
+  Storybook, its engine nor its dependency: it stays in this repository. The
+  README of the project says how to make a theme by hand, and where the editor is
+
 ### Fixed
 
 - The nine alerts of `bun audit`, two of them high, all brought by `svgo`:
