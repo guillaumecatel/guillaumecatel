@@ -29,8 +29,14 @@ const config: KnipConfig = {
       entry: ['svelte.config.ts'],
       // The source of a code sample shown in `Layout/Shell`, not an import.
       ignoreUnresolved: ['./queue', MESSAGES],
-      // The MDX pages of the docs render with React.
-      ignoreDependencies: ['react-dom', '@types/react-dom'],
+      ignoreDependencies: [
+        // The MDX pages of the docs render with React.
+        'react-dom',
+        '@types/react-dom',
+        // Without the example screens, only Tailwind reads it (`@source` in
+        // `src/styles/preview.css`).
+        '@guillaumecatel/recipes',
+      ],
     },
     // template:if part:tonal
     'examples/music-streaming-service': {
