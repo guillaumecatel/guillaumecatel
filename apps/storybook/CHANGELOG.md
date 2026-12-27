@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The components of content and navigation: `Components/List`, `DataList`,
+  `FeatureList`, `TaskList`, `Stat`, `StepBar`, `AppBar`, `SegmentNav` and
+  `SkipLink`
 - The assembled fields (`Components/TextField`, `SelectField`, `NumberField`,
   `CodeField`…) and `Utilities/Icons`
 - `Motion/Reveal` and `Motion/Sequence`: the animations of

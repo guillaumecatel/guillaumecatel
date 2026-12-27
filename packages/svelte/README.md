@@ -95,13 +95,16 @@ Available modules:
 - **Layout** (`layout/`) — `shell`, `box`, `stack`, `inline`, `grid`,
   `container`, `show`
 - **Components** (`components/`), by family:
-  - **Navigation** — `nav`, `breadcrumb`
+  - **Navigation** — `nav`, `breadcrumb`, `segment-nav`, `skip-link`,
+    `app-bar`
   - **Content** — `link`, `image`, `item`, `media-card`, `page-header`,
     `section`, `comment`, `chat`,
-    `table`, `alert`, `empty-state`
+    `table`, `list`, `data-list`, `feature-list`, `task-list`, `stat`,
+    `alert`, `empty-state`
   - **Building blocks** — `button`, `input`, `textarea`, `badge`, `card`, `text`,
     `heading`, `icon`, `spinner`, `skeleton`, `separator`
-  - **Disclosure** — `accordion`, `collapsible`, `tabs`, `steps`, `toc`
+  - **Disclosure** — `accordion`, `collapsible`, `tabs`, `steps`, `step-bar`,
+    `toc`
   - **Overlays** — `dialog`, `drawer`, `floating-panel`, `hover-card`, `menu`,
     `navigation-menu`, `popover`, `toast`, `tooltip`, `tour`
   - **Forms** — `checkbox`, `combobox`, `date-picker`, `editable`, `field`,
@@ -116,7 +119,7 @@ Available modules:
     `tree-view`
 - **Utilities** (`utilities/`) — `portal`, `locale` (`Locale.Provider`:
   locale and text direction of the components), `icons`
-  (`Icons.Provider`: the icons of the assembled fields), `visually-hidden`,
+  (`Icons.Provider`: the icons the library draws itself), `visually-hidden`,
   `headroom` (a header that scrolls away with the page and comes back, stuck
   to the top, as it scrolls up)
 
@@ -248,20 +251,34 @@ responsive prop has one of two shapes (`lib/responsive.ts` of the recipes):
 same `layout` to the list and its links. With `shell`, a sidebar holds the
 vertical list and, below `lg`, the footer holds the tabs in a `Show`.
 
+- **`app-bar`** — the top of a screen: `Root`, `Back` (`href`, and a `label`
+  that says where it leads), `Title` (`as`) and `Actions`. It draws no
+  surface: put it in `Shell.Header` or on the page.
+- **`segment-nav`** — `Root` (`label`, `links`, `current`): two or three places
+  as one control. They are links; `segment-field` chooses a value.
+- **`skip-link`** — `Root` (`href="#main"`): the first link of a page, shown
+  with the focus only. Give the content `tabindex="-1"`.
+
 ## Content
 
-| Component     | Parts                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `link`        | `Root` (`current`, `overlay`: the whole card or row is clickable)                                                                        |
-| `image`       | `Root` (`ratio`, thumbnail `size`, `shape`, `bordered`; `alt` required)                                                                  |
-| `item`        | `Root`, `Media`, `MediaOverlay` (`visible`, `shape`), `Content`, `Title`, `Description`, `Actions`                                       |
-| `media-card`  | `Root`, `Media`, `Action`, `Content`, `Title`, `Description`                                                                             |
-| `page-header` | `Root`, `Media`, `Content`, `Eyebrow`, `Title`, `Meta`, `Actions`                                                                        |
-| `section`     | `Root`, `Header`, `Title` (`as`, `size`), `Description`, `Actions`, `Content` (`bleed`, `fade`)                                          |
-| `alert`       | `Root` (`tone`; `role="alert"` or `"status"` when it appears after an action), `Indicator`, `Content`, `Title`, `Description`, `Actions` |
-| `breadcrumb`  | `Root` (`aria-label` required), `List`, `Item`, `Link`, `Page`, `Separator`                                                              |
-| `empty-state` | `Root`, `Media`, `Title` (`as`), `Description`, `Actions`                                                                                |
-| `table`       | `Root`, `Caption`, `Header`, `Body`, `Row`, `HeaderCell`, `Cell` (`hideBelow`)                                                           |
+| Component      | Parts                                                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `link`         | `Root` (`current`, `overlay`: the whole card or row is clickable)                                                                        |
+| `image`        | `Root` (`ratio`, thumbnail `size`, `shape`, `bordered`; `alt` required)                                                                  |
+| `item`         | `Root`, `Media`, `MediaOverlay` (`visible`, `shape`), `Content`, `Title`, `Description`, `Actions`                                       |
+| `media-card`   | `Root`, `Media`, `Action`, `Content`, `Title`, `Description`                                                                             |
+| `page-header`  | `Root`, `Media`, `Content`, `Eyebrow`, `Title`, `Meta`, `Actions`                                                                        |
+| `section`      | `Root`, `Header`, `Title` (`as`, `size`), `Description`, `Actions`, `Content` (`bleed`, `fade`)                                          |
+| `alert`        | `Root` (`tone`; `role="alert"` or `"status"` when it appears after an action), `Indicator`, `Content`, `Title`, `Description`, `Actions` |
+| `breadcrumb`   | `Root` (`aria-label` required), `List`, `Item`, `Link`, `Page`, `Separator`                                                              |
+| `list`         | `Root` (`as`, `variant`: `lines` or `tiles`), `Item`                                                                                     |
+| `data-list`    | `Root` (`layout`: `rows` or `columns`), `Item` (`label`; the value is its content)                                                       |
+| `feature-list` | `Root` (`items`, `indicator`)                                                                                                            |
+| `task-list`    | `Root`, `Item` (`label`, `description`, `done`, `doneLabel`, `icon`, `doneIcon`, `level`; the action is its content)                     |
+| `stat`         | `Root`, `Label` (`as`), `Value` (`size`), `Unit`, `Change` (`tone`)                                                                      |
+| `step-bar`     | `Root` (`label`, `count`, `value`)                                                                                                       |
+| `empty-state`  | `Root`, `Media`, `Title` (`as`), `Description`, `Actions`                                                                                |
+| `table`        | `Root`, `Caption`, `Header`, `Body`, `Row`, `HeaderCell`, `Cell` (`hideBelow`)                                                           |
 
 `Section.Content bleed` fills the gutters of its `Container`
 (`--container-gutter`) while its content stays aligned with the title: a
@@ -332,10 +349,14 @@ error takes the place of the helper and makes the field invalid. For anything
 else (an addon, a group of options, a range), compose the parts.
 
 They draw a few icons (the chevron of a select, the mark of a checkbox, the
-buttons of a number), which the application gives once:
+buttons of a number), which the application gives once. `AppBar.Back` takes its
+arrow there too (`back`), `FeatureList` and `TaskList` their mark (`check`):
 
 ```svelte
 <Icons.Provider>
+  {#snippet back()}
+    <ArrowLeftIcon />
+  {/snippet}
   {#snippet expand()}
     <ChevronDownIcon />
   {/snippet}
@@ -353,7 +374,7 @@ buttons of a number), which the application gives once:
 </Icons.Provider>
 ```
 
-Each field also takes its own icon as a snippet. In Astro, each island needs its
+Each component also takes its own icon as a snippet. In Astro, each island needs its
 provider.
 
 ## Input with addons
