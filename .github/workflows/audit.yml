@@ -1,0 +1,37 @@
+name: Audit
+
+# Apart from `ci.yml`: an alert published overnight on a tool must not block a
+# change that has nothing to do with it.
+on:
+  schedule:
+    # Every Monday, 6:00 UTC: an alert may come without any change here.
+    - cron: "0 6 * * 1"
+  push:
+    branches: [main]
+    paths: [bun.lock, .github/workflows/audit.yml]
+  pull_request:
+    paths: [bun.lock, .github/workflows/audit.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Known vulnerabilities
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      # Reads the lockfile: nothing to install.
+      - name: Audit the dependencies
+        run: bun audit --audit-level=moderate

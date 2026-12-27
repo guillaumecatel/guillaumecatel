@@ -402,6 +402,19 @@ requests. Two updates need a manual step, which the CI flags:
   the applications aligned (the CI runs the browsers in the image of that
   version), then regenerate the baselines with `test:visual:docker -u`.
 
+### Vulnerable dependencies
+
+`audit.yml` runs `bun audit` every Monday and on each change of the lockfile,
+and fails on an alert of moderate severity or more. It is apart from `ci.yml`,
+so that an alert published overnight blocks no other change.
+
+Update the package at fault, or the one that brings it (`bun pm why <name>`).
+When that one has no fixed version yet, `overrides` in the root `package.json`
+forces it: check that what uses it still works, and remove the line once it is
+no longer needed. Dependabot may not update these:
+
+- `css-select` and `css-what`: brought by `svgo`, itself by Astro
+
 ### Patched dependencies
 
 `patches/` holds [Bun patches](https://bun.sh/docs/install/patch), applied on
