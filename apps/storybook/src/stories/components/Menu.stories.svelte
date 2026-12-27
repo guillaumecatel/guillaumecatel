@@ -2,8 +2,6 @@
   lang="ts"
   module
 >
-  import * as Menu from '@guillaumecatel/svelte/components/menu'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import CircleSmallIcon from '@lucide/svelte/icons/circle-small'
@@ -13,6 +11,9 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Menu from '@guillaumecatel/svelte/components/menu'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../translations/messages.js'
 

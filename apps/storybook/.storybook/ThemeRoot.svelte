@@ -1,7 +1,8 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte'
+
   import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
   import * as Locale from '@guillaumecatel/svelte/utilities/locale'
-  import type { Snippet } from 'svelte'
 
   import { getTextDirection } from '../src/translations/runtime.js'
 

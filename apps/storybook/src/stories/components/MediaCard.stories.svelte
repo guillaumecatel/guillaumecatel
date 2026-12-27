@@ -2,15 +2,16 @@
   lang="ts"
   module
 >
+  import PlayIcon from '@lucide/svelte/icons/play'
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, waitFor } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Image from '@guillaumecatel/svelte/components/image'
   import * as Link from '@guillaumecatel/svelte/components/link'
   import * as MediaCard from '@guillaumecatel/svelte/components/media-card'
   import * as Grid from '@guillaumecatel/svelte/layout/grid'
-  import PlayIcon from '@lucide/svelte/icons/play'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, waitFor } from 'storybook/test'
-  import type { ComponentProps } from 'svelte'
 
   import { m } from '../../translations/messages.js'
 

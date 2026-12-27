@@ -2,13 +2,14 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, waitFor } from 'storybook/test'
+
   import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Card from '@guillaumecatel/svelte/components/card'
   import * as Field from '@guillaumecatel/svelte/components/field'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, waitFor } from 'storybook/test'
 
   // One mode root per theme, in another mode and density each time.
   const themes = modifiers.find(({ name }) => name === 'theme')?.contexts ?? []

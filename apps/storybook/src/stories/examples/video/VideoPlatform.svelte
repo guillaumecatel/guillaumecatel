@@ -1,4 +1,11 @@
 <script lang="ts">
+  import MaximizeIcon from '@lucide/svelte/icons/maximize'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+  import PlusIcon from '@lucide/svelte/icons/plus'
+  import Volume2Icon from '@lucide/svelte/icons/volume-2'
+  import VolumeXIcon from '@lucide/svelte/icons/volume-x'
+
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Field from '@guillaumecatel/svelte/components/field'
@@ -6,12 +13,6 @@
   import * as Toggle from '@guillaumecatel/svelte/components/toggle'
   import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
   import { focusRing } from '@guillaumecatel/svelte/recipes'
-  import MaximizeIcon from '@lucide/svelte/icons/maximize'
-  import PauseIcon from '@lucide/svelte/icons/pause'
-  import PlayIcon from '@lucide/svelte/icons/play'
-  import PlusIcon from '@lucide/svelte/icons/plus'
-  import Volume2Icon from '@lucide/svelte/icons/volume-2'
-  import VolumeXIcon from '@lucide/svelte/icons/volume-x'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

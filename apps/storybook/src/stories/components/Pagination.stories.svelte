@@ -2,7 +2,6 @@
   lang="ts"
   module
 >
-  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import ChevronsLeftIcon from '@lucide/svelte/icons/chevrons-left'
@@ -11,6 +10,8 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
 
   type Args = ComponentProps<typeof Pagination.Root>
 

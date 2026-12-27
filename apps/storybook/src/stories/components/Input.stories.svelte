@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Input from '@guillaumecatel/svelte/components/input'
   import SearchIcon from '@lucide/svelte/icons/search'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Input from '@guillaumecatel/svelte/components/input'
 
   import { m } from '../../translations/messages.js'
 

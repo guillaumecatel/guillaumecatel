@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Checkbox from '@guillaumecatel/svelte/components/checkbox'
   import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Checkbox from '@guillaumecatel/svelte/components/checkbox'
 
   import { m } from '../../translations/messages.js'
 

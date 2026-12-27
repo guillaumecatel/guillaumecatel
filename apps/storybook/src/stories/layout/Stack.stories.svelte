@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Text from '@guillaumecatel/svelte/components/text'
-  import * as Box from '@guillaumecatel/svelte/layout/box'
-  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import { spaceOf } from '../../helpers/play'
   import { m } from '../../translations/messages.js'

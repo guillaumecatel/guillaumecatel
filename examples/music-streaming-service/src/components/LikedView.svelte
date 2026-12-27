@@ -4,8 +4,8 @@
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import type { CollectionTrack } from '#/lib/catalog/types'
   import { initLiked, liked as likedStore } from '#/lib/stores/liked'
   import { m } from '#/messages/messages'

@@ -2,14 +2,15 @@
   lang="ts"
   module
 >
-  import * as Select from '@guillaumecatel/svelte/components/select'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Select from '@guillaumecatel/svelte/components/select'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../translations/messages.js'
 

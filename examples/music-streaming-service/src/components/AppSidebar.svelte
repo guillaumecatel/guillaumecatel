@@ -1,15 +1,16 @@
 <script lang="ts">
+  import PanelLeftCloseIcon from '@lucide/svelte/icons/panel-left-close'
+  import PanelLeftOpenIcon from '@lucide/svelte/icons/panel-left-open'
+  import type { Snippet } from 'svelte'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Icon from '@guillaumecatel/svelte/components/icon'
   import * as Swap from '@guillaumecatel/svelte/components/swap'
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Shell from '@guillaumecatel/svelte/layout/shell'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import PanelLeftCloseIcon from '@lucide/svelte/icons/panel-left-close'
-  import PanelLeftOpenIcon from '@lucide/svelte/icons/panel-left-open'
-  import type { Snippet } from 'svelte'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import { setCookie } from '#/lib/cookies'
   import {
     isCollapsed,

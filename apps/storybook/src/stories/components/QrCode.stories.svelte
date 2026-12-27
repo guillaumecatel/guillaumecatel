@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as QrCode from '@guillaumecatel/svelte/components/qr-code'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as QrCode from '@guillaumecatel/svelte/components/qr-code'
 
   import { m } from '../../translations/messages.js'
 

@@ -2,6 +2,16 @@
   lang="ts"
   module
 >
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
+  import CircleCheckIcon from '@lucide/svelte/icons/circle-check'
+  import GitBranchIcon from '@lucide/svelte/icons/git-branch'
+  import HouseIcon from '@lucide/svelte/icons/house'
+  import LibraryIcon from '@lucide/svelte/icons/library'
+  import SearchIcon from '@lucide/svelte/icons/search'
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, within } from 'storybook/test'
+  import type { Component } from 'svelte'
+
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Nav from '@guillaumecatel/svelte/components/nav'
   import * as Tabs from '@guillaumecatel/svelte/components/tabs'
@@ -12,15 +22,6 @@
   import * as Shell from '@guillaumecatel/svelte/layout/shell'
   import * as Show from '@guillaumecatel/svelte/layout/show'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
-  import CircleCheckIcon from '@lucide/svelte/icons/circle-check'
-  import GitBranchIcon from '@lucide/svelte/icons/git-branch'
-  import HouseIcon from '@lucide/svelte/icons/house'
-  import LibraryIcon from '@lucide/svelte/icons/library'
-  import SearchIcon from '@lucide/svelte/icons/search'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, within } from 'storybook/test'
-  import type { Component } from 'svelte'
 
   import { arrowsOf } from '../../helpers/play'
   import { m } from '../../translations/messages.js'

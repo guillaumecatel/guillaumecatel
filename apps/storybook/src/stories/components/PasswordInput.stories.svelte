@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as PasswordInput from '@guillaumecatel/svelte/components/password-input'
   import EyeIcon from '@lucide/svelte/icons/eye'
   import EyeOffIcon from '@lucide/svelte/icons/eye-off'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as PasswordInput from '@guillaumecatel/svelte/components/password-input'
 
   import { m } from '../../translations/messages.js'
 

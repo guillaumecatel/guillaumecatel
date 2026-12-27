@@ -2,13 +2,14 @@
   lang="ts"
   module
 >
+  import Trash2Icon from '@lucide/svelte/icons/trash-2'
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect } from 'storybook/test'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
-  import Trash2Icon from '@lucide/svelte/icons/trash-2'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect } from 'storybook/test'
 
   import { m } from '../../translations/messages.js'
 

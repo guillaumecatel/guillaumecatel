@@ -6,13 +6,14 @@
 </script>
 
 <script lang="ts">
-  import * as Nav from '@guillaumecatel/svelte/components/nav'
-  import * as Shell from '@guillaumecatel/svelte/layout/shell'
   import HouseIcon from '@lucide/svelte/icons/house'
   import LibraryIcon from '@lucide/svelte/icons/library'
   import SearchIcon from '@lucide/svelte/icons/search'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import * as Nav from '@guillaumecatel/svelte/components/nav'
+  import * as Shell from '@guillaumecatel/svelte/layout/shell'
+
+  import AppLocale from '#/components/AppLocale.svelte'
   import { sidebarCollapsed } from '#/lib/stores/sidebar'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'

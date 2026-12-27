@@ -1,5 +1,4 @@
 import { createRequire } from 'node:module'
-
 import { expect, type Page, test } from '@playwright/test'
 import type { AxeResults } from 'axe-core'
 

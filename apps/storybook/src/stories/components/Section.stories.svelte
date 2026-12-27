@@ -2,6 +2,13 @@
   lang="ts"
   module
 >
+  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
+  import PlayIcon from '@lucide/svelte/icons/play'
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Carousel from '@guillaumecatel/svelte/components/carousel'
   import * as Image from '@guillaumecatel/svelte/components/image'
@@ -10,12 +17,6 @@
   import * as Section from '@guillaumecatel/svelte/components/section'
   import * as Container from '@guillaumecatel/svelte/layout/container'
   import * as Grid from '@guillaumecatel/svelte/layout/grid'
-  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
-  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
-  import PlayIcon from '@lucide/svelte/icons/play'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect } from 'storybook/test'
-  import type { ComponentProps } from 'svelte'
 
   import { m } from '../../translations/messages.js'
 

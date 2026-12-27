@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as Button from '@guillaumecatel/svelte/components/button'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import { type ArtistPage, artistItem } from '#/lib/catalog/types'
   import { isSaved, library } from '#/lib/stores/library'
   import { toggleInLibrary } from '#/lib/stores/library-actions'

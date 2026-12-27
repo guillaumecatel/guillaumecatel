@@ -1,6 +1,7 @@
+import Color from 'colorjs.io'
+
 import { resolver } from '@guillaumecatel/design-tokens'
 import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
-import Color from 'colorjs.io'
 
 /** The colors of the interface, by role, and the tokens they come from. */
 const ROLES = {

@@ -1,7 +1,6 @@
 // Serves the build with compressed responses (gzip or Brotli). The
 // standalone server of `@astrojs/node` sends pages and assets uncompressed.
 import { createServer } from 'node:http'
-
 import compression from 'compression'
 
 // Imports the request handler without starting the built-in server.

@@ -2,7 +2,6 @@
   lang="ts"
   module
 >
-  import * as Nav from '@guillaumecatel/svelte/components/nav'
   import HouseIcon from '@lucide/svelte/icons/house'
   import LibraryIcon from '@lucide/svelte/icons/library'
   import SearchIcon from '@lucide/svelte/icons/search'
@@ -10,6 +9,8 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { Component } from 'svelte'
+
+  import * as Nav from '@guillaumecatel/svelte/components/nav'
 
   import { m } from '../../translations/messages.js'
 

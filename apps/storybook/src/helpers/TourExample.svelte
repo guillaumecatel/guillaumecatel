@@ -1,9 +1,10 @@
 <script lang="ts">
+  import XIcon from '@lucide/svelte/icons/x'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Input from '@guillaumecatel/svelte/components/input'
   import * as Tour from '@guillaumecatel/svelte/components/tour'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import XIcon from '@lucide/svelte/icons/x'
 
   import { m } from '../translations/messages.js'
 

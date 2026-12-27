@@ -1,4 +1,7 @@
 <script lang="ts">
+  import DownloadIcon from '@lucide/svelte/icons/download'
+  import XIcon from '@lucide/svelte/icons/x'
+
   import type {
     ThemeFiles,
     ThemeSettings,
@@ -7,8 +10,6 @@
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Dialog from '@guillaumecatel/svelte/components/dialog'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import DownloadIcon from '@lucide/svelte/icons/download'
-  import XIcon from '@lucide/svelte/icons/x'
 
   import { m } from '../translations/messages.js'
   import { download, resolverSnippet, themeArchive } from './archive'

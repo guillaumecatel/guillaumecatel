@@ -2,6 +2,9 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, waitFor } from 'storybook/test'
+
   import {
     type Sequence,
     type Step,
@@ -12,8 +15,6 @@
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Inline from '@guillaumecatel/svelte/layout/inline'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, waitFor } from 'storybook/test'
 
   import { m } from '../../translations/messages.js'
 

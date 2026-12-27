@@ -1,4 +1,10 @@
 <script lang="ts">
+  import BellIcon from '@lucide/svelte/icons/bell'
+  import BellDotIcon from '@lucide/svelte/icons/bell-dot'
+  import DiscIcon from '@lucide/svelte/icons/disc-3'
+  import ListMusicIcon from '@lucide/svelte/icons/list-music'
+  import UserPlusIcon from '@lucide/svelte/icons/user-plus'
+
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Item from '@guillaumecatel/svelte/components/item'
@@ -8,11 +14,6 @@
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
-  import BellIcon from '@lucide/svelte/icons/bell'
-  import BellDotIcon from '@lucide/svelte/icons/bell-dot'
-  import DiscIcon from '@lucide/svelte/icons/disc-3'
-  import ListMusicIcon from '@lucide/svelte/icons/list-music'
-  import UserPlusIcon from '@lucide/svelte/icons/user-plus'
 
   import {
     MAX_AGE,

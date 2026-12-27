@@ -2,8 +2,6 @@
   lang="ts"
   module
 >
-  import * as DatePicker from '@guillaumecatel/svelte/components/date-picker'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import CalendarIcon from '@lucide/svelte/icons/calendar'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
@@ -11,6 +9,9 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as DatePicker from '@guillaumecatel/svelte/components/date-picker'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../translations/messages.js'
 

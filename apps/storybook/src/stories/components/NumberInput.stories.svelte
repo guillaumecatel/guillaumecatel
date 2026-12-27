@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
   import MinusIcon from '@lucide/svelte/icons/minus'
   import PlusIcon from '@lucide/svelte/icons/plus'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
 
   import { m } from '../../translations/messages.js'
 

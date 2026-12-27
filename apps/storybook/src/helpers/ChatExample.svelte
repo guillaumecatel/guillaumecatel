@@ -1,13 +1,14 @@
 <script lang="ts">
+  import ArrowDownIcon from '@lucide/svelte/icons/arrow-down'
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
+  import PaperclipIcon from '@lucide/svelte/icons/paperclip'
+  import SendIcon from '@lucide/svelte/icons/send'
+
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Chat from '@guillaumecatel/svelte/components/chat'
   import * as Textarea from '@guillaumecatel/svelte/components/textarea'
   import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
-  import ArrowDownIcon from '@lucide/svelte/icons/arrow-down'
-  import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
-  import PaperclipIcon from '@lucide/svelte/icons/paperclip'
-  import SendIcon from '@lucide/svelte/icons/send'
 
   import { m } from '../translations/messages.js'
 

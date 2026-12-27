@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Combobox from '@guillaumecatel/svelte/components/combobox'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
-  import ComboboxExample from '../../helpers/ComboboxExample.svelte'
 
+  import * as Combobox from '@guillaumecatel/svelte/components/combobox'
+
+  import ComboboxExample from '../../helpers/ComboboxExample.svelte'
   import { m } from '../../translations/messages.js'
 
   type Args = ComponentProps<typeof Combobox.Root>

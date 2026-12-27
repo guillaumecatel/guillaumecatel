@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as TagsInput from '@guillaumecatel/svelte/components/tags-input'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as TagsInput from '@guillaumecatel/svelte/components/tags-input'
 
   import { m } from '../../translations/messages.js'
 

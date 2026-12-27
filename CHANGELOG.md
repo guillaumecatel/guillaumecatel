@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Biome orders the imports in five blocks: external packages, `@guillaumecatel/*`,
+  the aliases `#/…`, relative paths, stylesheets. VS Code only runs Biome on save,
+  no longer the organizers of TypeScript, Astro and Svelte
 - A project created from the template no longer takes the theme editor of
   Storybook, its engine nor its dependency: it stays in this repository. The
   README of the project says how to make a theme by hand, and where the editor is

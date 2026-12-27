@@ -1,9 +1,10 @@
 <script lang="ts">
+  import CircleCheckIcon from '@lucide/svelte/icons/circle-check'
+  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert'
+
   import type { ContrastFailure } from '@guillaumecatel/design-tokens/theme'
   import * as Alert from '@guillaumecatel/svelte/components/alert'
   import * as Table from '@guillaumecatel/svelte/components/table'
-  import CircleCheckIcon from '@lucide/svelte/icons/circle-check'
-  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert'
 
   import { m } from '../translations/messages.js'
 

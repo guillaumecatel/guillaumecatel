@@ -1,6 +1,4 @@
 <script lang="ts">
-  import * as Badge from '@guillaumecatel/svelte/components/badge'
-  import * as Icon from '@guillaumecatel/svelte/components/icon'
   import type { LucideIcon } from '@lucide/svelte'
   import CheckIcon from '@lucide/svelte/icons/check'
   import FileTextIcon from '@lucide/svelte/icons/file-text'
@@ -8,6 +6,9 @@
   import HouseIcon from '@lucide/svelte/icons/house'
   import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw'
   import UsersIcon from '@lucide/svelte/icons/users'
+
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
 
   import { m } from '../../../translations/messages.js'
 

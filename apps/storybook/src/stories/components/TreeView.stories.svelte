@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as TreeView from '@guillaumecatel/svelte/components/tree-view'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as TreeView from '@guillaumecatel/svelte/components/tree-view'
 
   import { m } from '../../translations/messages.js'
 

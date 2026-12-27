@@ -2,8 +2,6 @@
   lang="ts"
   module
 >
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Swap from '@guillaumecatel/svelte/components/swap'
   import CheckIcon from '@lucide/svelte/icons/check'
   import MoonIcon from '@lucide/svelte/icons/moon'
   import PauseIcon from '@lucide/svelte/icons/pause'
@@ -15,6 +13,9 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
 
   import { m } from '../../translations/messages.js'
 

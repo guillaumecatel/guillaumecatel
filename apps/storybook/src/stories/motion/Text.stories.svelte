@@ -2,6 +2,10 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, waitFor } from 'storybook/test'
+  import { tick } from 'svelte'
+
   import { attach } from '@guillaumecatel/motion/attach'
   import {
     type RevealTextOptions,
@@ -11,9 +15,6 @@
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, waitFor } from 'storybook/test'
-  import { tick } from 'svelte'
 
   import { m } from '../../translations/messages.js'
 

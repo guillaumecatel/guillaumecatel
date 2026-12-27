@@ -2,7 +2,6 @@
   lang="ts"
   module
 >
-  import * as Carousel from '@guillaumecatel/svelte/components/carousel'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import PauseIcon from '@lucide/svelte/icons/pause'
@@ -10,6 +9,8 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Carousel from '@guillaumecatel/svelte/components/carousel'
 
   import { m } from '../../translations/messages.js'
 

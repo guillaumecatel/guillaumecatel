@@ -154,6 +154,14 @@ After a build, the browser tests: `bun run test:e2e` in `examples/music-streamin
 - Only add families whose license allows redistribution (SIL OFL).
 - Add a family by following "Adding a family" in `packages/fonts/README.md`.
 
+### Imports
+
+- Biome orders them (`biome.json`, `organizeImports`) in five blocks separated
+  by a blank line: external packages (`node:`, `bun:`, `astro:`, npm), the
+  workspaces (`@guillaumecatel/*`), the aliases of the app (`#/…`), relative paths,
+  then the stylesheets (`import './x.css'`). Never order them by hand: run
+  `bun biome check --write`, or save in VS Code (`source.organizeImports.biome`).
+
 ### Licenses
 
 - Before adding anything made by someone else (dependency, font, image, sound,

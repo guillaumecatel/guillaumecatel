@@ -1,10 +1,11 @@
 <script lang="ts">
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Swap from '@guillaumecatel/svelte/components/swap'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
+
+  import AppLocale from '#/components/AppLocale.svelte'
   import { playable } from '#/helpers'
   import type { CollectionTrack } from '#/lib/catalog/types'
   import { play, player, togglePlaying } from '#/lib/stores/player'

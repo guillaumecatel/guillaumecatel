@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Icon from '@guillaumecatel/svelte/components/icon'
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
   import StarIcon from '@lucide/svelte/icons/star'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
 
   import { m } from '../../translations/messages.js'
 

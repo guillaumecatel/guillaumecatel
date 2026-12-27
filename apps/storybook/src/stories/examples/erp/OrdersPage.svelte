@@ -1,4 +1,10 @@
 <script lang="ts">
+  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
+  import MinusIcon from '@lucide/svelte/icons/minus'
+  import PlusIcon from '@lucide/svelte/icons/plus'
+  import XIcon from '@lucide/svelte/icons/x'
+
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Card from '@guillaumecatel/svelte/components/card'
@@ -9,11 +15,7 @@
   import * as Pagination from '@guillaumecatel/svelte/components/pagination'
   import * as Progress from '@guillaumecatel/svelte/components/progress'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
-  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
-  import MinusIcon from '@lucide/svelte/icons/minus'
-  import PlusIcon from '@lucide/svelte/icons/plus'
-  import XIcon from '@lucide/svelte/icons/x'
+
   import { m } from '../../../translations/messages.js'
   import {
     formatCurrency,

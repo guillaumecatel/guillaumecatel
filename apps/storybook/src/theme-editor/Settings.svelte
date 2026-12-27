@@ -1,4 +1,7 @@
 <script lang="ts">
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import type { Snippet } from 'svelte'
+
   import { themes } from '@guillaumecatel/design-tokens/sources'
   import {
     BORDER_WIDTHS,
@@ -14,8 +17,6 @@
   } from '@guillaumecatel/design-tokens/theme'
   import { families } from '@guillaumecatel/fonts'
   import * as Accordion from '@guillaumecatel/svelte/components/accordion'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
-  import type { Snippet } from 'svelte'
 
   import { m } from '../translations/messages.js'
   import Choice from './Choice.svelte'

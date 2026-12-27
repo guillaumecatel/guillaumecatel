@@ -1,11 +1,12 @@
 <script lang="ts">
+  import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'
+  import { onMount, untrack } from 'svelte'
+
   import {
     durationsOf,
     type ThemeFiles,
   } from '@guillaumecatel/design-tokens/theme'
   import * as Button from '@guillaumecatel/svelte/components/button'
-  import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'
-  import { onMount, untrack } from 'svelte'
 
   import { m } from '../translations/messages.js'
   import Hint from './Hint.svelte'

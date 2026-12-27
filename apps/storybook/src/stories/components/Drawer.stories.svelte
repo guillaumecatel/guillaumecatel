@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../translations/messages.js'
 

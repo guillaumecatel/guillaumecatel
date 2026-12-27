@@ -2,13 +2,14 @@
   lang="ts"
   module
 >
-  import * as Badge from '@guillaumecatel/svelte/components/badge'
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert'
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check'
   import SparklesIcon from '@lucide/svelte/icons/sparkles'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
 
   import { m } from '../../translations/messages.js'
 

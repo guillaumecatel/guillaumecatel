@@ -1,7 +1,8 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte'
+
   import * as Tooltip from '@guillaumecatel/svelte/components/tooltip'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import type { ComponentProps } from 'svelte'
 
   import { uniqueId } from '#/lib/unique-id'
   import { getTextDirection } from '#/messages/runtime'

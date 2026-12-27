@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as NavigationMenu from '@guillaumecatel/svelte/components/navigation-menu'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as NavigationMenu from '@guillaumecatel/svelte/components/navigation-menu'
 
   import { m } from '../../translations/messages.js'
 

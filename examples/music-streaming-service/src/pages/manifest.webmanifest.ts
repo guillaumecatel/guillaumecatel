@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro'
 
 import { CONFIG } from '#/config'
-
 import { getLocale, getTextDirection, localizeHref } from '#/messages/runtime'
 
 export const GET: APIRoute = () => {

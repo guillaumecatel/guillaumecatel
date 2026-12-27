@@ -1,5 +1,10 @@
 import node from '@astrojs/node'
 import svelte from '@astrojs/svelte'
+import { paraglideVitePlugin } from '@inlang/paraglide-js'
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig, fontProviders } from 'astro/config'
+
 import {
   type FontFamily,
   fontFaces,
@@ -8,10 +13,6 @@ import {
   instrumentSans,
   instrumentSerif,
 } from '@guillaumecatel/fonts'
-import { paraglideVitePlugin } from '@inlang/paraglide-js'
-import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
-import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, fontProviders } from 'astro/config'
 
 import routes from './routes'
 

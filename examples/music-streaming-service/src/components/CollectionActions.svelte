@@ -1,17 +1,18 @@
 <script lang="ts">
   import { navigate } from 'astro:transitions/client'
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Menu from '@guillaumecatel/svelte/components/menu'
-  import * as Swap from '@guillaumecatel/svelte/components/swap'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
   import HeartIcon from '@lucide/svelte/icons/heart'
   import LinkIcon from '@lucide/svelte/icons/link'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
   import UserRoundIcon from '@lucide/svelte/icons/user-round'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Menu from '@guillaumecatel/svelte/components/menu'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
+
+  import AppLocale from '#/components/AppLocale.svelte'
   import { playable } from '#/helpers'
   import { type Collection, collectionItem } from '#/lib/catalog/types'
   import { isSaved, library } from '#/lib/stores/library'

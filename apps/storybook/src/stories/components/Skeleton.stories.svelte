@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Skeleton from '@guillaumecatel/svelte/components/skeleton'
-  import * as Grid from '@guillaumecatel/svelte/layout/grid'
-  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Skeleton from '@guillaumecatel/svelte/components/skeleton'
+  import * as Grid from '@guillaumecatel/svelte/layout/grid'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import { m } from '../../translations/messages.js'
 

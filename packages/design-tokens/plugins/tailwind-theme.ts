@@ -18,6 +18,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'
+
 import type { Plugin } from '../lib/plugin'
 
 export interface TailwindNamespace {

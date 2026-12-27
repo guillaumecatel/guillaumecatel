@@ -3,6 +3,7 @@
  * the compound variants of the recipes of `@guillaumecatel/svelte`.
  */
 import { describe, expect, test } from 'bun:test'
+
 import { figmaTokens } from '@guillaumecatel/design-tokens/figma'
 import { button as buttonRecipe } from '@guillaumecatel/svelte/recipes'
 

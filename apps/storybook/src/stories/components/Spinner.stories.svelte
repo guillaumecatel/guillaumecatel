@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Spinner from '@guillaumecatel/svelte/components/spinner'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Spinner from '@guillaumecatel/svelte/components/spinner'
 
   type Args = ComponentProps<typeof Spinner.Root>
 

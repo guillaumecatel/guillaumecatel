@@ -5,6 +5,7 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
   import { m } from '../../translations/messages.js'
   import ErpApp from './erp/ErpApp.svelte'
 

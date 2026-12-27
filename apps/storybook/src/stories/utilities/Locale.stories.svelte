@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Locale from '@guillaumecatel/svelte/utilities/locale'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Locale from '@guillaumecatel/svelte/utilities/locale'
 
   import { m } from '../../translations/messages.js'
   import {

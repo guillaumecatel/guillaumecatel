@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
 
   import { m } from '../../translations/messages.js'
 

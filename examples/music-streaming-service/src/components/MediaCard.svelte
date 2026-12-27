@@ -1,11 +1,12 @@
 <script lang="ts">
+  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Link from '@guillaumecatel/svelte/components/link'
   import * as MediaCard from '@guillaumecatel/svelte/components/media-card'
   import * as Swap from '@guillaumecatel/svelte/components/swap'
-  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
-  import PauseIcon from '@lucide/svelte/icons/pause'
-  import PlayIcon from '@lucide/svelte/icons/play'
 
   import type { CollectionSummary } from '#/lib/catalog/types'
   import { CARD_SIZES } from '#/lib/images'

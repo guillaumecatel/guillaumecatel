@@ -1,13 +1,14 @@
 <script lang="ts">
+  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import MinusIcon from '@lucide/svelte/icons/minus'
+  import PlusIcon from '@lucide/svelte/icons/plus'
+
   import * as Accordion from '@guillaumecatel/svelte/components/accordion'
   import * as Marquee from '@guillaumecatel/svelte/components/marquee'
   import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
   import * as Tabs from '@guillaumecatel/svelte/components/tabs'
   import { button, focusRing } from '@guillaumecatel/svelte/recipes'
-  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
-  import MinusIcon from '@lucide/svelte/icons/minus'
-  import PlusIcon from '@lucide/svelte/icons/plus'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

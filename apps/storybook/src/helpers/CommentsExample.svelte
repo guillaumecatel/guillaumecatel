@@ -1,12 +1,13 @@
 <script lang="ts">
+  import HeartIcon from '@lucide/svelte/icons/heart'
+  import MessageCircleIcon from '@lucide/svelte/icons/message-circle'
+  import { tick } from 'svelte'
+
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Comment from '@guillaumecatel/svelte/components/comment'
   import * as Textarea from '@guillaumecatel/svelte/components/textarea'
-  import HeartIcon from '@lucide/svelte/icons/heart'
-  import MessageCircleIcon from '@lucide/svelte/icons/message-circle'
-  import { tick } from 'svelte'
 
   import { m } from '../translations/messages.js'
 

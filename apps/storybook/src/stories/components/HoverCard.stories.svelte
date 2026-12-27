@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as HoverCard from '@guillaumecatel/svelte/components/hover-card'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as HoverCard from '@guillaumecatel/svelte/components/hover-card'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../translations/messages.js'
 

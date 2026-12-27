@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Image from '@guillaumecatel/svelte/components/image'
-  import * as Inline from '@guillaumecatel/svelte/layout/inline'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Image from '@guillaumecatel/svelte/components/image'
+  import * as Inline from '@guillaumecatel/svelte/layout/inline'
 
   import { m } from '../../translations/messages.js'
 

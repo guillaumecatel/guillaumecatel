@@ -2,13 +2,14 @@
   lang="ts"
   module
 >
-  import * as Timer from '@guillaumecatel/svelte/components/timer'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Timer from '@guillaumecatel/svelte/components/timer'
 
   import { m } from '../../translations/messages.js'
 

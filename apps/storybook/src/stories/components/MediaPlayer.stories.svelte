@@ -2,7 +2,6 @@
   lang="ts"
   module
 >
-  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
   import CaptionsIcon from '@lucide/svelte/icons/captions'
   import CaptionsOffIcon from '@lucide/svelte/icons/captions-off'
   import MaximizeIcon from '@lucide/svelte/icons/maximize'
@@ -16,6 +15,8 @@
   import VolumeXIcon from '@lucide/svelte/icons/volume-x'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, userEvent, waitFor, within } from 'storybook/test'
+
+  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
 
   import { m } from '../../translations/messages.js'
 

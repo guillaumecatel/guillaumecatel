@@ -1,11 +1,12 @@
 <script lang="ts">
+  import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/svelte'
+
   import * as Carousel from '@guillaumecatel/svelte/components/carousel'
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Icon from '@guillaumecatel/svelte/components/icon'
   import * as Section from '@guillaumecatel/svelte/components/section'
-  import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/svelte'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import type { CollectionSummary } from '#/lib/catalog/types'
   import { uniqueId } from '#/lib/unique-id'
   import { m } from '#/messages/messages'

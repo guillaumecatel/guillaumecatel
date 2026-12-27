@@ -2,8 +2,6 @@
   lang="ts"
   module
 >
-  import * as FloatingPanel from '@guillaumecatel/svelte/components/floating-panel'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import Maximize2Icon from '@lucide/svelte/icons/maximize-2'
   import MinusIcon from '@lucide/svelte/icons/minus'
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'
@@ -11,6 +9,9 @@
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as FloatingPanel from '@guillaumecatel/svelte/components/floating-panel'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../translations/messages.js'
 

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CheckIcon from '@lucide/svelte/icons/check'
+
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Card from '@guillaumecatel/svelte/components/card'
@@ -8,7 +10,6 @@
   import * as Progress from '@guillaumecatel/svelte/components/progress'
   import * as Switch from '@guillaumecatel/svelte/components/switch'
   import * as Tabs from '@guillaumecatel/svelte/components/tabs'
-  import CheckIcon from '@lucide/svelte/icons/check'
 
   import { m } from '../translations/messages.js'
 

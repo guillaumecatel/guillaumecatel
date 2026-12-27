@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Progress from '@guillaumecatel/svelte/components/progress'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Progress from '@guillaumecatel/svelte/components/progress'
 
   import { m } from '../../translations/messages.js'
   import { getLocale } from '../../translations/runtime.js'

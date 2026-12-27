@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Steps from '@guillaumecatel/svelte/components/steps'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Steps from '@guillaumecatel/svelte/components/steps'
 
   import { m } from '../../translations/messages.js'
 

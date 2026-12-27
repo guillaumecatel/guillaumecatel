@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Collapsible from '@guillaumecatel/svelte/components/collapsible'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Collapsible from '@guillaumecatel/svelte/components/collapsible'
 
   import { m } from '../../translations/messages.js'
 

@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Listbox from '@guillaumecatel/svelte/components/listbox'
   import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Listbox from '@guillaumecatel/svelte/components/listbox'
 
   import { m } from '../../translations/messages.js'
 

@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-
 import { Glob } from 'bun'
 
 const SRC = new URL('..', import.meta.url).pathname
