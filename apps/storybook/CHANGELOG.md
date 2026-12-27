@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The assembled fields (`Components/TextField`, `SelectField`, `NumberField`,
+  `CodeField`…) and `Utilities/Icons`
 - `Motion/Reveal` and `Motion/Sequence`: the animations of
   `@guillaumecatel/motion`, tested with full and reduced motion
 - `Motion/Text` and `Motion/Count`, and the animations that wait for the scroll

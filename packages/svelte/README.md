@@ -108,11 +108,15 @@ Available modules:
     `fieldset`, `file-upload`, `listbox`, `number-input`, `password-input`,
     `pin-input`, `radio-group`, `rating-group`, `segment-group`, `select`,
     `slider`, `switch`, `tags-input`, `toggle`, `toggle-group`
+  - **Assembled fields** — `text-field`, `textarea-field`, `select-field`,
+    `number-field`, `code-field`, `checkbox-field`, `checkbox-group-field`,
+    `segment-field`, `slider-field`, `switch-field`
   - **Display** — `avatar`, `carousel`, `image-cropper`, `marquee`,
     `media-player`, `pagination`, `progress`, `qr-code`, `splitter`, `swap`, `timer`,
     `tree-view`
 - **Utilities** (`utilities/`) — `portal`, `locale` (`Locale.Provider`:
-  locale and text direction of the components), `visually-hidden`,
+  locale and text direction of the components), `icons`
+  (`Icons.Provider`: the icons of the assembled fields), `visually-hidden`,
   `headroom` (a header that scrolls away with the page and comes back, stuck
   to the top, as it scrolls up)
 
@@ -294,6 +298,63 @@ import no component: avatars, buttons and fields go into their parts.
   or `outgoing`), `Avatar`, `Content`, `Sender`, `Message`, `Meta`, `Time`,
   `Typing` (a status, still with reduced motion) and `Composer` (Enter sends,
   Shift + Enter breaks the line; `sendOnEnter={false}` for Ctrl or ⌘ + Enter).
+
+## Assembled fields
+
+A form repeats the same parts: a label, a control, a message. The `*-field`
+modules assemble them in one component, from the parts of the others:
+
+```svelte
+<TextField.Root
+  label="Email"
+  type="email"
+  helper="We will never share it."
+  error={errors.email}
+  bind:value={email}
+/>
+```
+
+| Component              | Assembles               | Value                                   |
+| ---------------------- | ----------------------- | --------------------------------------- |
+| `text-field`           | `field`                 | text; takes the attributes of `<input>` |
+| `textarea-field`       | `field`                 | text; those of `<textarea>`             |
+| `select-field`         | `field`, `select`       | text, empty when nothing is chosen      |
+| `number-field`         | `field`, `number-input` | number, `undefined` when empty          |
+| `code-field`           | `field`, `pin-input`    | text, one string for all the digits     |
+| `checkbox-field`       | `checkbox`              | `checked`                               |
+| `checkbox-group-field` | `fieldset`, `checkbox`  | list of the values checked              |
+| `segment-field`        | `segment-group`         | text; the label is read, not shown      |
+| `slider-field`         | `slider`                | number, written by `format`             |
+| `switch-field`         | `switch`                | `checked`; `labelHidden` for a row      |
+
+The first five and `checkbox-group-field` take a `helper` and an `error`: the
+error takes the place of the helper and makes the field invalid. For anything
+else (an addon, a group of options, a range), compose the parts.
+
+They draw a few icons (the chevron of a select, the mark of a checkbox, the
+buttons of a number), which the application gives once:
+
+```svelte
+<Icons.Provider>
+  {#snippet expand()}
+    <ChevronDownIcon />
+  {/snippet}
+  {#snippet check()}
+    <CheckIcon />
+  {/snippet}
+  {#snippet increment()}
+    <PlusIcon />
+  {/snippet}
+  {#snippet decrement()}
+    <MinusIcon />
+  {/snippet}
+
+  <App />
+</Icons.Provider>
+```
+
+Each field also takes its own icon as a snippet. In Astro, each island needs its
+provider.
 
 ## Input with addons
 
