@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
   import { defineMeta } from '@storybook/svelte-vite'
   import { strFromU8, unzipSync } from 'fflate'
   import { expect, fireEvent, spyOn, waitFor, within } from 'storybook/test'
+
+  import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
 
   import { arrowsOf } from '../helpers/play'
   import ThemeEditor from '../theme-editor/ThemeEditor.svelte'

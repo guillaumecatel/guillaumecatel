@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as PinInput from '@guillaumecatel/svelte/components/pin-input'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as PinInput from '@guillaumecatel/svelte/components/pin-input'
 
   import { m } from '../../translations/messages.js'
 

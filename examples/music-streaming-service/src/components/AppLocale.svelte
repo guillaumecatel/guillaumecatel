@@ -1,6 +1,7 @@
 <script lang="ts">
-  import * as Locale from '@guillaumecatel/svelte/utilities/locale'
   import type { Snippet } from 'svelte'
+
+  import * as Locale from '@guillaumecatel/svelte/utilities/locale'
 
   import { getLocale } from '#/messages/runtime'
 

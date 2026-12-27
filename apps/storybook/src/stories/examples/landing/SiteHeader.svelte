@@ -1,12 +1,14 @@
 <script lang="ts">
+  import MenuIcon from '@lucide/svelte/icons/menu'
+  import OrbitIcon from '@lucide/svelte/icons/orbit'
+  import XIcon from '@lucide/svelte/icons/x'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Drawer from '@guillaumecatel/svelte/components/drawer'
   import * as Icon from '@guillaumecatel/svelte/components/icon'
   import { button, focusRing } from '@guillaumecatel/svelte/recipes'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import MenuIcon from '@lucide/svelte/icons/menu'
-  import OrbitIcon from '@lucide/svelte/icons/orbit'
-  import XIcon from '@lucide/svelte/icons/x'
+
   import { m } from '../../../translations/messages.js'
   import ModeToggle from '../shared/ModeToggle.svelte'
   import { NAVIGATION, PRODUCT } from './data'

@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Field from '@guillaumecatel/svelte/components/field'
-  import * as Fieldset from '@guillaumecatel/svelte/components/fieldset'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Field from '@guillaumecatel/svelte/components/field'
+  import * as Fieldset from '@guillaumecatel/svelte/components/fieldset'
 
   import { m } from '../../translations/messages.js'
 

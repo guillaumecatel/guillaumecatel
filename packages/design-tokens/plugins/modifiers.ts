@@ -8,7 +8,6 @@
  * `resolverInput` turns the choices into its input.
  */
 import type { Plugin } from '../lib/plugin'
-
 import {
   contrasts,
   DEFAULT_INPUT,

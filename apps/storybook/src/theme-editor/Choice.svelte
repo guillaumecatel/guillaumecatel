@@ -2,11 +2,12 @@
   lang="ts"
   generics="Value extends string"
 >
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+
   import * as Field from '@guillaumecatel/svelte/components/field'
   import * as Select from '@guillaumecatel/svelte/components/select'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import CheckIcon from '@lucide/svelte/icons/check'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
 
   interface Props {
     label: string

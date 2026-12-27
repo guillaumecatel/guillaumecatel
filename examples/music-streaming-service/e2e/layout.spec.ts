@@ -1,5 +1,6 @@
-import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
 import { expect, type Page, test } from '@playwright/test'
+
+import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
 
 import i18n from '../../../project.inlang/settings.json' with { type: 'json' }
 

@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Heading from '@guillaumecatel/svelte/components/heading'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Heading from '@guillaumecatel/svelte/components/heading'
 
   import { m } from '../../translations/messages.js'
 

@@ -2,16 +2,17 @@
   lang="ts"
   module
 >
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Image from '@guillaumecatel/svelte/components/image'
-  import * as Item from '@guillaumecatel/svelte/components/item'
-  import * as Link from '@guillaumecatel/svelte/components/link'
-  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
   import PlayIcon from '@lucide/svelte/icons/play'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Image from '@guillaumecatel/svelte/components/image'
+  import * as Item from '@guillaumecatel/svelte/components/item'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import { m } from '../../translations/messages.js'
 

@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Separator from '@guillaumecatel/svelte/components/separator'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Separator from '@guillaumecatel/svelte/components/separator'
 
   import { m } from '../../translations/messages.js'
 

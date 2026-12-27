@@ -1,10 +1,12 @@
 <script lang="ts">
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+
   import * as Collapsible from '@guillaumecatel/svelte/components/collapsible'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Grid from '@guillaumecatel/svelte/layout/grid'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+
   import AppLocale from '#/components/AppLocale.svelte'
   import { type Collection, minutes } from '#/lib/catalog/types'
   import { m } from '#/messages/messages'

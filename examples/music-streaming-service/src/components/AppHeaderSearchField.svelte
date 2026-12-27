@@ -1,5 +1,8 @@
 <script lang="ts">
   import { navigate } from 'astro:transitions/client'
+  import SearchIcon from '@lucide/svelte/icons/search'
+  import XIcon from '@lucide/svelte/icons/x'
+
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Combobox from '@guillaumecatel/svelte/components/combobox'
@@ -10,8 +13,6 @@
   import * as Show from '@guillaumecatel/svelte/layout/show'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import SearchIcon from '@lucide/svelte/icons/search'
-  import XIcon from '@lucide/svelte/icons/x'
 
   import { playable } from '#/helpers'
   import { searchCatalog } from '#/lib/catalog/client'

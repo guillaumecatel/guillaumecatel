@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Card from '@guillaumecatel/svelte/components/card'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Card from '@guillaumecatel/svelte/components/card'
 
   import { m } from '../../translations/messages.js'
 

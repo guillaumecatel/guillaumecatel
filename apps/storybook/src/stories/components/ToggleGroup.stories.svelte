@@ -2,13 +2,14 @@
   lang="ts"
   module
 >
-  import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
   import TextAlignCenterIcon from '@lucide/svelte/icons/text-align-center'
   import TextAlignEndIcon from '@lucide/svelte/icons/text-align-end'
   import TextAlignStartIcon from '@lucide/svelte/icons/text-align-start'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
 
   import { m } from '../../translations/messages.js'
 

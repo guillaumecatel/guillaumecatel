@@ -1,10 +1,11 @@
 <script lang="ts">
-  import * as Field from '@guillaumecatel/svelte/components/field'
-  import * as PasswordInput from '@guillaumecatel/svelte/components/password-input'
-  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import EyeIcon from '@lucide/svelte/icons/eye'
   import EyeOffIcon from '@lucide/svelte/icons/eye-off'
   import type { Snippet } from 'svelte'
+
+  import * as Field from '@guillaumecatel/svelte/components/field'
+  import * as PasswordInput from '@guillaumecatel/svelte/components/password-input'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import { m } from '#/messages/messages'
 

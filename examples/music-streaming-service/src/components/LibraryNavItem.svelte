@@ -1,13 +1,14 @@
 <script lang="ts">
+  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+
   import * as Item from '@guillaumecatel/svelte/components/item'
   import * as Link from '@guillaumecatel/svelte/components/link'
   import * as Swap from '@guillaumecatel/svelte/components/swap'
   import * as Shell from '@guillaumecatel/svelte/layout/shell'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
-  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
-  import PauseIcon from '@lucide/svelte/icons/pause'
-  import PlayIcon from '@lucide/svelte/icons/play'
 
   import type { MediaType } from '#/lib/catalog/types'
   import { playCollection } from '#/lib/player/collection'

@@ -2,14 +2,15 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, waitFor } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
   import * as Skeleton from '@guillaumecatel/svelte/components/skeleton'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import * as Headroom from '@guillaumecatel/svelte/utilities/headroom'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, waitFor } from 'storybook/test'
-  import type { ComponentProps } from 'svelte'
 
   import { m } from '../../translations/messages.js'
 

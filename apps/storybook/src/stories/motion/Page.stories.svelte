@@ -2,22 +2,24 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, waitFor } from 'storybook/test'
+  import { tick } from 'svelte'
+
   import {
     type ChangePageOptions,
     changePage,
   } from '@guillaumecatel/motion/page'
-  import '@guillaumecatel/motion/page.css'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Image from '@guillaumecatel/svelte/components/image'
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Grid from '@guillaumecatel/svelte/layout/grid'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, waitFor } from 'storybook/test'
-  import { tick } from 'svelte'
 
   import { m } from '../../translations/messages.js'
+
+  import '@guillaumecatel/motion/page.css'
 
   type Args = Pick<ChangePageOptions, 'effect'>
 

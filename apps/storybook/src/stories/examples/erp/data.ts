@@ -7,6 +7,7 @@ import PackageIcon from '@lucide/svelte/icons/package'
 import SettingsIcon from '@lucide/svelte/icons/settings'
 import ShoppingCartIcon from '@lucide/svelte/icons/shopping-cart'
 import UsersIcon from '@lucide/svelte/icons/users'
+
 import { m } from '../../../translations/messages.js'
 import { getLocale } from '../../../translations/runtime.js'
 

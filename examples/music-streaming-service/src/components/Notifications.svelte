@@ -1,8 +1,9 @@
 <script lang="ts">
-  import * as Toast from '@guillaumecatel/svelte/components/toast'
   import XIcon from '@lucide/svelte/icons/x'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import * as Toast from '@guillaumecatel/svelte/components/toast'
+
+  import AppLocale from '#/components/AppLocale.svelte'
   import { toaster } from '#/lib/toaster'
   import { m } from '#/messages/messages'
 

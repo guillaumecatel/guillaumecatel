@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Breadcrumb from '@guillaumecatel/svelte/components/breadcrumb'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps, Snippet } from 'svelte'
+
+  import * as Breadcrumb from '@guillaumecatel/svelte/components/breadcrumb'
 
   import { m } from '../../translations/messages.js'
 

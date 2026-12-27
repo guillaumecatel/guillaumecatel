@@ -1,11 +1,12 @@
 <script lang="ts">
-  import * as Icon from '@guillaumecatel/svelte/components/icon'
-  import * as Box from '@guillaumecatel/svelte/layout/box'
   /**
    * The mark of Tonal: three waves in ink on the accent color of the brand,
    * acid green, the same in the light and the dark mode.
    */
   import WavesVerticalIcon from '@lucide/svelte/icons/waves-vertical'
+
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
 
   interface Props {
     size?: 'sm' | 'md'

@@ -1,16 +1,17 @@
 <script lang="ts">
-  import * as Dialog from '@guillaumecatel/svelte/components/dialog'
-  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
-  import * as Select from '@guillaumecatel/svelte/components/select'
-  import * as Tabs from '@guillaumecatel/svelte/components/tabs'
-  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
-  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import MinusIcon from '@lucide/svelte/icons/minus'
   import PlusIcon from '@lucide/svelte/icons/plus'
   import XIcon from '@lucide/svelte/icons/x'
+
+  import * as Dialog from '@guillaumecatel/svelte/components/dialog'
+  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
+  import * as Select from '@guillaumecatel/svelte/components/select'
+  import * as Tabs from '@guillaumecatel/svelte/components/tabs'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

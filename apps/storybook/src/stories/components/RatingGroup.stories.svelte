@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as RatingGroup from '@guillaumecatel/svelte/components/rating-group'
   import StarIcon from '@lucide/svelte/icons/star'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as RatingGroup from '@guillaumecatel/svelte/components/rating-group'
 
   import { m } from '../../translations/messages.js'
 

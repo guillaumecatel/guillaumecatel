@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Switch from '@guillaumecatel/svelte/components/switch'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Switch from '@guillaumecatel/svelte/components/switch'
 
   import { m } from '../../translations/messages.js'
 

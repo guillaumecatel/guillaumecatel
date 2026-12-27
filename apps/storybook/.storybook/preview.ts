@@ -1,9 +1,9 @@
-import { defaults, modifiers } from '@guillaumecatel/design-tokens/modifiers'
 import type { Decorator, Preview } from '@storybook/svelte-vite'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { addons } from 'storybook/preview-api'
 
-import '../src/styles/preview.css'
+import { defaults, modifiers } from '@guillaumecatel/design-tokens/modifiers'
+
 import {
   baseLocale,
   getTextDirection,
@@ -14,6 +14,8 @@ import {
 } from '../src/translations/runtime.js'
 import { ThemedDocsContainer } from './ThemedDocsContainer'
 import ThemeRoot from './ThemeRoot.svelte'
+
+import '../src/styles/preview.css'
 
 const languageName = (locale: string) =>
   new Intl.DisplayNames([locale], { type: 'language' }).of(locale) ?? locale

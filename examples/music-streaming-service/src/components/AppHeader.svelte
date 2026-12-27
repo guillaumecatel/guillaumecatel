@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { ArrowLeftIcon } from '@lucide/svelte'
+  import CastIcon from '@lucide/svelte/icons/cast'
+  import type { Snippet } from 'svelte'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Icon from '@guillaumecatel/svelte/components/icon'
   import * as Box from '@guillaumecatel/svelte/layout/box'
@@ -6,9 +10,7 @@
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import * as Headroom from '@guillaumecatel/svelte/utilities/headroom'
   import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
-  import { ArrowLeftIcon } from '@lucide/svelte'
-  import CastIcon from '@lucide/svelte/icons/cast'
-  import type { Snippet } from 'svelte'
+
   import AppLocale from '#/components/AppLocale.svelte'
   import { cast } from '#/lib/player/cast'
   import { m } from '#/messages/messages'

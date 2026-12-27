@@ -2,13 +2,14 @@
   lang="ts"
   module
 >
-  import * as Editable from '@guillaumecatel/svelte/components/editable'
   import CheckIcon from '@lucide/svelte/icons/check'
   import PencilIcon from '@lucide/svelte/icons/pencil'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Editable from '@guillaumecatel/svelte/components/editable'
 
   import { m } from '../../translations/messages.js'
 

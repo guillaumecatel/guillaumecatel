@@ -1,9 +1,10 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte'
+
   import * as Card from '@guillaumecatel/svelte/components/card'
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Separator from '@guillaumecatel/svelte/components/separator'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import type { Snippet } from 'svelte'
 
   /** The frame of an account's form: its heading, the form, other pages under it. */
 

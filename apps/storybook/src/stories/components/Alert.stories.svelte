@@ -2,13 +2,14 @@
   lang="ts"
   module
 >
-  import * as Alert from '@guillaumecatel/svelte/components/alert'
-  import * as Button from '@guillaumecatel/svelte/components/button'
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert'
   import InfoIcon from '@lucide/svelte/icons/info'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Alert from '@guillaumecatel/svelte/components/alert'
+  import * as Button from '@guillaumecatel/svelte/components/button'
 
   import { m } from '../../translations/messages.js'
 

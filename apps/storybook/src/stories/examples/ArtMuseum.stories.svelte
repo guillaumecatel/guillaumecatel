@@ -4,6 +4,7 @@
 >
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, screen, waitFor, within } from 'storybook/test'
+
   import { m } from '../../translations/messages.js'
   import MuseumApp from './museum/MuseumApp.svelte'
   import { price } from './shared/format'

@@ -2,13 +2,14 @@
 
 // https://vite.dev/config/
 import path from 'node:path'
-import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vite'
+
+import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
 
 import i18n from '../../project.inlang/settings.json' with { type: 'json' }
 

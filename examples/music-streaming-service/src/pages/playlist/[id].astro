@@ -1,6 +1,5 @@
 ---
 import Collection from '#/layouts/Collection.astro'
-
 import { getCollection } from '#/lib/catalog/server'
 
 const collection = await getCollection('playlist', Astro.params.id ?? '')

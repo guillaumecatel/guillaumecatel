@@ -1,4 +1,8 @@
 <script lang="ts">
+  import ArrowDownUpIcon from '@lucide/svelte/icons/arrow-down-up'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import { tick } from 'svelte'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Menu from '@guillaumecatel/svelte/components/menu'
@@ -9,11 +13,8 @@
   import * as Inline from '@guillaumecatel/svelte/layout/inline'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import ArrowDownUpIcon from '@lucide/svelte/icons/arrow-down-up'
-  import CheckIcon from '@lucide/svelte/icons/check'
-  import { tick } from 'svelte'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import type { LibraryItem, MediaType } from '#/lib/catalog/types'
   import { enterResults } from '#/lib/entrances'
   import { CARD_SIZES } from '#/lib/images'

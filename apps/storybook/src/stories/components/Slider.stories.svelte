@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Slider from '@guillaumecatel/svelte/components/slider'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Slider from '@guillaumecatel/svelte/components/slider'
 
   import { arrowsOf } from '../../helpers/play'
   import { m } from '../../translations/messages.js'

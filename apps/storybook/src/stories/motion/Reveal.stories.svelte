@@ -2,14 +2,15 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect, waitFor } from 'storybook/test'
+
   import { attach } from '@guillaumecatel/motion/attach'
   import { type RevealOptions, reveal } from '@guillaumecatel/motion/reveal'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect, waitFor } from 'storybook/test'
 
   import { m } from '../../translations/messages.js'
 

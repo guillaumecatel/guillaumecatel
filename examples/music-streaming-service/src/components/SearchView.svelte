@@ -18,6 +18,9 @@
 
 <script lang="ts">
   import { navigate } from 'astro:transitions/client'
+  import SearchIcon from '@lucide/svelte/icons/search'
+  import { tick } from 'svelte'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Heading from '@guillaumecatel/svelte/components/heading'
   import * as Input from '@guillaumecatel/svelte/components/input'
@@ -28,10 +31,8 @@
   import * as Grid from '@guillaumecatel/svelte/layout/grid'
   import * as Show from '@guillaumecatel/svelte/layout/show'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import SearchIcon from '@lucide/svelte/icons/search'
-  import { tick } from 'svelte'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import type { CollectionSummary, SearchResults } from '#/lib/catalog/types'
   import { enterResults } from '#/lib/entrances'
   import { CARD_SIZES } from '#/lib/images'

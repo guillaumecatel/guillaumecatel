@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import UserIcon from '@lucide/svelte/icons/user'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
 
   import { m } from '../../translations/messages.js'
 

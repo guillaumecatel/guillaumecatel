@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as FileUpload from '@guillaumecatel/svelte/components/file-upload'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as FileUpload from '@guillaumecatel/svelte/components/file-upload'
 
   import { m } from '../../translations/messages.js'
 

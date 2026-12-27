@@ -13,8 +13,8 @@
   import * as Switch from '@guillaumecatel/svelte/components/switch'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import { setCookie } from '#/lib/cookies'
   import {
     CONTRASTS,

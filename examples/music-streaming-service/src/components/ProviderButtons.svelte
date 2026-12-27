@@ -1,5 +1,6 @@
 <script lang="ts">
   import { actions } from 'astro:actions'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Separator from '@guillaumecatel/svelte/components/separator'
   import * as Spinner from '@guillaumecatel/svelte/components/spinner'

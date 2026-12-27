@@ -4,6 +4,7 @@
 >
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, waitFor } from 'storybook/test'
+
   import { m } from '../../translations/messages.js'
   import FestivalSite from './festival/FestivalSite.svelte'
   import { price } from './shared/format'

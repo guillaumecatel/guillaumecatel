@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Accordion from '@guillaumecatel/svelte/components/accordion'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Accordion from '@guillaumecatel/svelte/components/accordion'
 
   import { m } from '../../translations/messages.js'
 

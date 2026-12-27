@@ -1,4 +1,14 @@
 <script lang="ts">
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+  import RepeatIcon from '@lucide/svelte/icons/repeat'
+  import Repeat1Icon from '@lucide/svelte/icons/repeat-1'
+  import ShuffleIcon from '@lucide/svelte/icons/shuffle'
+  import SkipBackIcon from '@lucide/svelte/icons/skip-back'
+  import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
+  import { onMount, untrack } from 'svelte'
+
   import { revealText } from '@guillaumecatel/motion/text'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Heading from '@guillaumecatel/svelte/components/heading'
@@ -10,16 +20,6 @@
   import * as Container from '@guillaumecatel/svelte/layout/container'
   import * as Inline from '@guillaumecatel/svelte/layout/inline'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
-  import PauseIcon from '@lucide/svelte/icons/pause'
-  import PlayIcon from '@lucide/svelte/icons/play'
-  import RepeatIcon from '@lucide/svelte/icons/repeat'
-  import Repeat1Icon from '@lucide/svelte/icons/repeat-1'
-  import ShuffleIcon from '@lucide/svelte/icons/shuffle'
-  import SkipBackIcon from '@lucide/svelte/icons/skip-back'
-  import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
-
-  import { onMount, untrack } from 'svelte'
 
   import { resized } from '#/lib/images'
   import { enterView } from '#/lib/player/opening'

@@ -2,10 +2,11 @@
   lang="ts"
   module
 >
-  import * as Toc from '@guillaumecatel/svelte/components/toc'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Toc from '@guillaumecatel/svelte/components/toc'
 
   import { m } from '../../translations/messages.js'
 

@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as EmptyState from '@guillaumecatel/svelte/components/empty-state'
   import FolderIcon from '@lucide/svelte/icons/folder'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as EmptyState from '@guillaumecatel/svelte/components/empty-state'
 
   import { m } from '../../translations/messages.js'
 

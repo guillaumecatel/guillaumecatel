@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Toggle from '@guillaumecatel/svelte/components/toggle'
   import LetterBIcon from '@lucide/svelte/icons/letter-b'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Toggle from '@guillaumecatel/svelte/components/toggle'
 
   import { m } from '../../translations/messages.js'
 

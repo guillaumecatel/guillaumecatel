@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
+
 import { contrastPairs } from '../../contrast.config'
 import { foundation, schemes, themes } from '../../dist/sources.js'
 import { resolver } from '../../dist/tokens.js'

@@ -1,4 +1,5 @@
 import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+
 import {
   type Motion,
   type RevealOptions,

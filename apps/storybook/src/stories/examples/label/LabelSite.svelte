@@ -1,10 +1,11 @@
 <script lang="ts">
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
-  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
+
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

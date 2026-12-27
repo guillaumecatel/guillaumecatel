@@ -1,4 +1,12 @@
 <script lang="ts">
+  import BellIcon from '@lucide/svelte/icons/bell'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import LogOutIcon from '@lucide/svelte/icons/log-out'
+  import MenuIcon from '@lucide/svelte/icons/menu'
+  import SettingsIcon from '@lucide/svelte/icons/settings'
+  import UserIcon from '@lucide/svelte/icons/user'
+  import XIcon from '@lucide/svelte/icons/x'
+
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Card from '@guillaumecatel/svelte/components/card'
@@ -7,13 +15,7 @@
   import * as Splitter from '@guillaumecatel/svelte/components/splitter'
   import * as Toast from '@guillaumecatel/svelte/components/toast'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
-  import BellIcon from '@lucide/svelte/icons/bell'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
-  import LogOutIcon from '@lucide/svelte/icons/log-out'
-  import MenuIcon from '@lucide/svelte/icons/menu'
-  import SettingsIcon from '@lucide/svelte/icons/settings'
-  import UserIcon from '@lucide/svelte/icons/user'
-  import XIcon from '@lucide/svelte/icons/x'
+
   import { m } from '../../../translations/messages.js'
   import ModeToggle from '../shared/ModeToggle.svelte'
   import { NAVIGATION, ORDERS, type Order, type PageId } from './data'

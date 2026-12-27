@@ -1,9 +1,10 @@
+import { strToU8, zipSync } from 'fflate'
+
 import {
   formatJson,
   resolverContext,
   type ThemeFiles,
 } from '@guillaumecatel/design-tokens/theme'
-import { strToU8, zipSync } from 'fflate'
 
 /** Zip of a theme folder, to extract in `packages/design-tokens/src/themes`. */
 export const themeArchive = (name: string, theme: ThemeFiles): Blob =>

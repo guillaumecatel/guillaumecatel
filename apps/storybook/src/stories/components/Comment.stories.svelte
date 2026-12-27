@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Comment from '@guillaumecatel/svelte/components/comment'
   import HeartIcon from '@lucide/svelte/icons/heart'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, userEvent, waitFor, within } from 'storybook/test'
+
+  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Comment from '@guillaumecatel/svelte/components/comment'
 
   import CommentsExample from '../../helpers/CommentsExample.svelte'
   import commentsSource from '../../helpers/CommentsExample.svelte?raw'

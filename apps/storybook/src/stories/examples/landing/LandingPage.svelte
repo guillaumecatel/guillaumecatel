@@ -1,4 +1,10 @@
 <script lang="ts">
+  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import OrbitIcon from '@lucide/svelte/icons/orbit'
+  import StarIcon from '@lucide/svelte/icons/star'
+
   import * as Accordion from '@guillaumecatel/svelte/components/accordion'
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
@@ -6,11 +12,7 @@
   import * as Icon from '@guillaumecatel/svelte/components/icon'
   import * as Marquee from '@guillaumecatel/svelte/components/marquee'
   import { button, focusRing } from '@guillaumecatel/svelte/recipes'
-  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
-  import CheckIcon from '@lucide/svelte/icons/check'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
-  import OrbitIcon from '@lucide/svelte/icons/orbit'
-  import StarIcon from '@lucide/svelte/icons/star'
+
   import { m } from '../../../translations/messages.js'
   import { pad } from '../shared/format'
   import CustomerLogo from './CustomerLogo.svelte'

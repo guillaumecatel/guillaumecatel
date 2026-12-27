@@ -1,10 +1,11 @@
 <script lang="ts">
-  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
-  import { focusRing } from '@guillaumecatel/svelte/recipes'
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
+
+  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
+  import { focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

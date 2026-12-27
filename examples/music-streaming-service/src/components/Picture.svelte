@@ -1,6 +1,7 @@
 <script lang="ts">
-  import * as Image from '@guillaumecatel/svelte/components/image'
   import type { ComponentProps } from 'svelte'
+
+  import * as Image from '@guillaumecatel/svelte/components/image'
 
   import { imageSources } from '#/lib/images'
 

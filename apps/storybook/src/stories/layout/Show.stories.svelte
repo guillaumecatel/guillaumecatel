@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect } from 'storybook/test'
+
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Inline from '@guillaumecatel/svelte/layout/inline'
   import * as Show from '@guillaumecatel/svelte/layout/show'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect } from 'storybook/test'
 
   import { m } from '../../translations/messages.js'
 

@@ -1,4 +1,3 @@
-import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
 import { Unstyled } from '@storybook/addon-docs/blocks'
 import {
   createContext,
@@ -8,6 +7,8 @@ import {
   useMemo,
   useState,
 } from 'react'
+
+import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
 
 import { type Token, tokensFor } from './tokens'
 

@@ -2,9 +2,10 @@
   lang="ts"
   module
 >
-  import * as Chat from '@guillaumecatel/svelte/components/chat'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, userEvent, waitFor, within } from 'storybook/test'
+
+  import * as Chat from '@guillaumecatel/svelte/components/chat'
 
   import ChatExample from '../../helpers/ChatExample.svelte'
   import chatSource from '../../helpers/ChatExample.svelte?raw'

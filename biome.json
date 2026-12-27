@@ -70,7 +70,31 @@
     "enabled": true,
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "sortBareImports": true,
+            "groups": [
+              [
+                ":URL:",
+                ":BUN:",
+                ":NODE:",
+                ":PACKAGE_WITH_PROTOCOL:",
+                ":PACKAGE:",
+                "!@guillaumecatel/**",
+                "!:STYLE:"
+              ],
+              ":BLANK_LINE:",
+              ["@guillaumecatel/**", "!:STYLE:"],
+              ":BLANK_LINE:",
+              [":ALIAS:", "!:STYLE:"],
+              ":BLANK_LINE:",
+              [":PATH:", "!:STYLE:"],
+              ":BLANK_LINE:",
+              ":STYLE:"
+            ]
+          }
+        }
       }
     }
   },

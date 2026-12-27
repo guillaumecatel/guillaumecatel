@@ -1,12 +1,13 @@
 <script lang="ts">
   import { actions } from 'astro:actions'
+
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Link from '@guillaumecatel/svelte/components/link'
   import * as Spinner from '@guillaumecatel/svelte/components/spinner'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import {
     type Errors,
     isValid,

@@ -1,8 +1,9 @@
 <script lang="ts">
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Swap from '@guillaumecatel/svelte/components/swap'
   import MoonIcon from '@lucide/svelte/icons/moon'
   import SunIcon from '@lucide/svelte/icons/sun'
+
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
 
   import { m } from '../../../translations/messages.js'
 

@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
-  import * as Button from '@guillaumecatel/svelte/components/button'
-  import * as Marquee from '@guillaumecatel/svelte/components/marquee'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
+
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Marquee from '@guillaumecatel/svelte/components/marquee'
 
   import { m } from '../../translations/messages.js'
 

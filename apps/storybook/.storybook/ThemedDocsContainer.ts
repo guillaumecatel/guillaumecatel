@@ -1,4 +1,3 @@
-import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
 import {
   DocsContainer,
   type DocsContainerProps,
@@ -9,6 +8,8 @@ import {
   useEffect,
   useState,
 } from 'react'
+
+import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
 
 import { createDocsTheme } from './docsTheme'
 

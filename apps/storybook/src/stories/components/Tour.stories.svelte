@@ -2,12 +2,13 @@
   lang="ts"
   module
 >
-  import * as Tour from '@guillaumecatel/svelte/components/tour'
   import { defineMeta } from '@storybook/svelte-vite'
   import { expect, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
-  import TourExample from '../../helpers/TourExample.svelte'
 
+  import * as Tour from '@guillaumecatel/svelte/components/tour'
+
+  import TourExample from '../../helpers/TourExample.svelte'
   import { m } from '../../translations/messages.js'
 
   type Args = ComponentProps<typeof Tour.Root>

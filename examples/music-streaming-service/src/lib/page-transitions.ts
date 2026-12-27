@@ -2,6 +2,7 @@ import type {
   TransitionBeforePreparationEvent,
   TransitionBeforeSwapEvent,
 } from 'astro:transitions/client'
+
 import { type SharedElement, shareElement } from '@guillaumecatel/motion/page'
 
 /**

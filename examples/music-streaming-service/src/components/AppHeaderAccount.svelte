@@ -1,6 +1,9 @@
 <script lang="ts">
   import { actions } from 'astro:actions'
   import { navigate } from 'astro:transitions/client'
+  import LogOutIcon from '@lucide/svelte/icons/log-out'
+  import SettingsIcon from '@lucide/svelte/icons/settings'
+
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Button from '@guillaumecatel/svelte/components/button'
@@ -8,10 +11,8 @@
   import * as Menu from '@guillaumecatel/svelte/components/menu'
   import * as Box from '@guillaumecatel/svelte/layout/box'
   import * as Stack from '@guillaumecatel/svelte/layout/stack'
-  import LogOutIcon from '@lucide/svelte/icons/log-out'
-  import SettingsIcon from '@lucide/svelte/icons/settings'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import type { Member, NotificationId } from '#/lib/account'
   import { initials, withRedirect } from '#/lib/auth'
   import { toaster } from '#/lib/toaster'

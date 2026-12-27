@@ -1,6 +1,7 @@
 <script lang="ts">
-  import * as Field from '@guillaumecatel/svelte/components/field'
   import type { HTMLInputAttributes } from 'svelte/elements'
+
+  import * as Field from '@guillaumecatel/svelte/components/field'
 
   interface Props {
     label: string

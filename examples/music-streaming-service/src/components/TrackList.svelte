@@ -1,4 +1,8 @@
 <script lang="ts">
+  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+
   import * as Item from '@guillaumecatel/svelte/components/item'
   import * as Link from '@guillaumecatel/svelte/components/link'
   import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
@@ -6,17 +10,15 @@
   import * as Table from '@guillaumecatel/svelte/components/table'
   import * as Text from '@guillaumecatel/svelte/components/text'
   import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
-  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
-  import PauseIcon from '@lucide/svelte/icons/pause'
-  import PlayIcon from '@lucide/svelte/icons/play'
-  import AppLocale from '#/components/AppLocale.svelte'
 
+  import AppLocale from '#/components/AppLocale.svelte'
   import { playable } from '#/helpers'
   import type { CollectionTrack } from '#/lib/catalog/types'
   import { initLiked } from '#/lib/stores/liked'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
+
   import LikeButton from './LikeButton.svelte'
   import Picture from './Picture.svelte'
 

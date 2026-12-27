@@ -2,11 +2,12 @@
   lang="ts"
   module
 >
+  import { defineMeta } from '@storybook/svelte-vite'
+  import { expect } from 'storybook/test'
+
   import * as Link from '@guillaumecatel/svelte/components/link'
   import * as Table from '@guillaumecatel/svelte/components/table'
   import * as Grid from '@guillaumecatel/svelte/layout/grid'
-  import { defineMeta } from '@storybook/svelte-vite'
-  import { expect } from 'storybook/test'
 
   import { m } from '../../translations/messages.js'
   import { getLocale } from '../../translations/runtime.js'

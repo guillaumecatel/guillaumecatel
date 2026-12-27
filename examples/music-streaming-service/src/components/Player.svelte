@@ -1,6 +1,7 @@
 <script lang="ts">
-  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
   import type { Snippet } from 'svelte'
+
+  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
 
   import { fetchPreview } from '#/lib/catalog/client'
   import { position, startOf } from '#/lib/player/position.svelte'
