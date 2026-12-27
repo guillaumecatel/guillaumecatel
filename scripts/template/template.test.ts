@@ -248,6 +248,32 @@ describe('a project', () => {
     expect(read('.github/workflows/ci.yml')).not.toContain('tonal')
   })
 
+  test('leaves the theme editor here, and nothing that needs it', async () => {
+    await create
+    for (const path of [
+      'apps/storybook/src/theme-editor',
+      'apps/storybook/src/stories/ThemeEditor.stories.svelte',
+      'packages/design-tokens/plugins/sources.ts',
+      'packages/design-tokens/lib/theme/create.ts',
+    ]) {
+      expect(existsSync(join(directory, path))).toBe(false)
+    }
+    const { exports } = JSON.parse(read('packages/design-tokens/package.json'))
+    expect(exports['./sources']).toBeUndefined()
+    expect(exports['./theme']).toBeDefined()
+    expect(read('apps/storybook/package.json')).not.toContain('fflate')
+    for (const path of [
+      'packages/design-tokens/terrazzo.config.ts',
+      'packages/design-tokens/lib/theme/index.ts',
+      'packages/design-tokens/README.md',
+      'apps/storybook/README.md',
+      'apps/storybook/src/stories/foundations/Themes.mdx',
+      'translations/fr.json',
+    ]) {
+      expect(read(path)).not.toMatch(/theme.?editor|sourcesPlugin|\.\/create/i)
+    }
+  })
+
   test('is not written over another one', async () => {
     await create
     expect(createProject(directory, smallest)).rejects.toThrow('not empty')

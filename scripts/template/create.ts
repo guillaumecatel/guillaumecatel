@@ -41,6 +41,8 @@ interface Manifest extends Json {
   version?: string
   workspaces?: string[]
   scripts?: Record<string, string>
+  exports?: Json
+  devDependencies?: Record<string, string>
 }
 
 const RESOLVER = 'packages/design-tokens/src/tokens.resolver.json'
@@ -181,10 +183,19 @@ function jsonEdits(
         scripts: others,
       }
     },
-    'packages/*/package.json': (manifest: Manifest) => ({
-      ...manifest,
-      ...version,
-    }),
+    'packages/*/package.json': ({ exports, ...manifest }: Manifest) => {
+      // The token files the theme editor reads, which stays here.
+      const { './sources': _sources, ...others } = exports ?? {}
+      return { ...manifest, ...version, ...(exports && { exports: others }) }
+    },
+    'apps/storybook/package.json': ({
+      devDependencies,
+      ...manifest
+    }: Manifest) => {
+      // It writes the archive of the theme editor.
+      const { fflate: _fflate, ...others } = devDependencies ?? {}
+      return { ...manifest, devDependencies: others }
+    },
     '.changeset/config.json': ({
       ignore,
       ...others

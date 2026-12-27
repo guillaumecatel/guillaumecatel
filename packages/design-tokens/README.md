@@ -149,6 +149,7 @@ apart.
 
 ### Adding a theme
 
+<!-- template:if repository -->
 The theme editor of Storybook (`Theme editor`) makes one without
 editing a token: start from a theme, change its colors, typefaces, corners,
 rhythm and pace, check the contrasts, then export the files for the steps
@@ -156,6 +157,7 @@ below. Its engine is `lib/theme` (`@guillaumecatel/design-tokens/theme`), on the
 sources of the themes (`@guillaumecatel/design-tokens/sources`).
 
 By hand:
+<!-- template:end -->
 
 1. Copy `src/themes/cherry-blossom/` to `src/themes/<name>/`. `identity.tokens.json` holds the
    neutral and accent ramps, the radii, the fonts, the tracking, the width of the lines, the focus indicator and the shadow of the cards;
@@ -356,8 +358,10 @@ are fluid; the headings and the interface text keep fixed sizes.
 
 Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
 `tokens.d.ts` (resolver of every theme × scheme × density), `modifiers.js` /
-`modifiers.d.ts`, `figma.js` / `figma.d.ts` (variables and styles for Figma) and
-`sources.js` / `sources.d.ts` (token files the theme editor starts from).
+`modifiers.d.ts`, `figma.js` / `figma.d.ts` (variables and styles for Figma).
+<!-- template:if repository -->
+The theme editor starts from `sources.js` / `sources.d.ts`, the token files.
+<!-- template:end -->
 
 ## How it is built
 
