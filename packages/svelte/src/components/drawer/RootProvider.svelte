@@ -1,17 +1,18 @@
 <script lang="ts">
   import { Drawer } from '@ark-ui/svelte/drawer'
-  import type { VariantProps } from 'tailwind-variants/lite'
+
+  import { drawer } from '@guillaumecatel/recipes/components/drawer'
+  import type { VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setDrawerVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends Drawer.RootProviderProps,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof drawer> {}
 
   let { children, size, ...props }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(drawer({ size }))
 
   setDrawerVariants({
     get slots() {

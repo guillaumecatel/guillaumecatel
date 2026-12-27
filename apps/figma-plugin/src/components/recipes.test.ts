@@ -1,11 +1,11 @@
 /**
  * The Figma components must follow the code: their colors are compared with
- * the compound variants of the recipes of `@guillaumecatel/svelte`.
+ * the compound variants of the recipes of `@guillaumecatel/recipes`.
  */
 import { describe, expect, test } from 'bun:test'
 
 import { figmaTokens } from '@guillaumecatel/design-tokens/figma'
-import { button as buttonRecipe } from '@guillaumecatel/svelte/recipes'
+import { button as buttonRecipe } from '@guillaumecatel/recipes/shared'
 
 import { BUTTON_AXES, BUTTON_COLORS, type ButtonColors } from './button'
 

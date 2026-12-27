@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { ratingGroup } from '@guillaumecatel/recipes/components/rating-group'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof ratingGroup>
 
 export const [getRatingGroupVariants, setRatingGroupVariants] = createContext<{
   readonly slots: Slots

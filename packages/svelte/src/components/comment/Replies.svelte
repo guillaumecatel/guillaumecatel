@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** The replies to a comment, tied to it by a line. Put it in the `Content` of the comment, and label it (`aria-label`: "Replies to Jane"). */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -24,7 +24,7 @@
   data-component="Comment.Replies"
   this={as}
   bind:this={ref}
-  class={cx(styles().replies(), className)}
+  class={cx(comment().replies(), className)}
   {...props}
 >
   {@render children?.()}

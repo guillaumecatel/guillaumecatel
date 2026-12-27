@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useCommentContext } from './context'
-  import { styles } from './styles'
 
   /** Name of the author, which names the comment for assistive technologies. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -28,7 +29,7 @@
   this={as}
   bind:this={ref}
   id={context?.authorId}
-  class={cx(styles().author(), className)}
+  class={cx(comment().author(), className)}
   {...props}
 >
   {@render children?.()}

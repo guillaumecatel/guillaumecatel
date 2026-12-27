@@ -1,9 +1,10 @@
 <script lang="ts">
   import { ImageCropper } from '@ark-ui/svelte/image-cropper'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { imageCropper } from '@guillaumecatel/recipes/components/image-cropper'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setImageCropperVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends ImageCropper.RootProviderProps {}
 
@@ -14,7 +15,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = imageCropper()
 
   setImageCropperVariants({ slots })
 </script>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Dialog } from '@ark-ui/svelte/dialog'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useDialogVariants } from './context'
 

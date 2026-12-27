@@ -4,10 +4,11 @@
 >
   import type { TreeNode } from '@ark-ui/svelte/collection'
   import { TreeView } from '@ark-ui/svelte/tree-view'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { treeView } from '@guillaumecatel/recipes/components/tree-view'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setTreeViewVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends TreeView.RootProviderProps<T> {}
 
@@ -18,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = treeView()
 
   setTreeViewVariants({ slots })
 </script>

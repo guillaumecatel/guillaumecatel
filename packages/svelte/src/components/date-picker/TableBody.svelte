@@ -1,6 +1,7 @@
 <script lang="ts">
   import { DatePicker } from '@ark-ui/svelte/date-picker'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useDatePickerVariants } from './context'
 

@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { tagsInput } from '@guillaumecatel/recipes/components/tags-input'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof tagsInput>
 
 export const [getTagsInputVariants, setTagsInputVariants] = createContext<{
   readonly slots: Slots

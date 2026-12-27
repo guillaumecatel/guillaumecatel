@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { shell } from '@guillaumecatel/recipes/layout/shell'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * Bottom of the frame (a player, a tab bar): always in view, the body
@@ -27,7 +27,7 @@
   data-component="Shell.Footer"
   bind:this={ref}
   data-expanded={expanded ? '' : undefined}
-  class={cx(styles({ expanded }).footer(), className)}
+  class={cx(shell({ expanded }).footer(), className)}
   {...props}
 >
   {@render children?.()}

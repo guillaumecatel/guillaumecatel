@@ -1,9 +1,10 @@
 <script lang="ts">
   import { NavigationMenu } from '@ark-ui/svelte/navigation-menu'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { navigationMenu } from '@guillaumecatel/recipes/components/navigation-menu'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setNavigationMenuVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends NavigationMenu.RootProps {}
 
@@ -15,7 +16,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = navigationMenu()
 
   setNavigationMenuVariants({ slots })
 </script>

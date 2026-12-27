@@ -89,8 +89,8 @@ git-ignored.
 
 ### Coverage
 
-`bun run test:coverage` measures the coverage of `packages/svelte/src` by the
-stories, in the default variant only: the others run the same play functions,
+`bun run test:coverage` measures the coverage of `packages/svelte` and
+`packages/recipes` by the stories, in the default variant only: the others run the same play functions,
 so they would double the time for the same figure. It fails under the thresholds of `vite.config.ts` (just under the
 current coverage). The HTML report is written to `coverage/`.
 

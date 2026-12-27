@@ -1,12 +1,12 @@
 <script lang="ts">
   import { Field } from '@ark-ui/svelte/field'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { field } from '@guillaumecatel/recipes/components/field'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setFieldVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends Field.RootProps, VariantProps<typeof styles> {}
+  interface Props extends Field.RootProps, VariantProps<typeof field> {}
 
   let {
     ref = $bindable(null),
@@ -16,7 +16,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(field({ size }))
 
   setFieldVariants({
     get slots() {

@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { HTMLTableAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { table } from '@guillaumecatel/recipes/components/table'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends HTMLTableAttributes,
-      Pick<VariantProps<typeof styles>, 'spaced'> {
+      Pick<VariantProps<typeof table>, 'spaced'> {
     ref?: HTMLTableElement | null
   }
 
@@ -19,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const classes = $derived(cx(styles({ spaced }).root(), className))
+  const classes = $derived(cx(table({ spaced }).root(), className))
 </script>
 
 <table

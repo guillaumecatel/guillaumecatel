@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Accordion } from '@ark-ui/svelte/accordion'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { accordion } from '@guillaumecatel/recipes/components/accordion'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setAccordionVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Accordion.RootProviderProps {}
 
@@ -23,7 +24,7 @@
       | 'vertical'
       | undefined,
   )
-  const slots = $derived(styles({ orientation }))
+  const slots = $derived(accordion({ orientation }))
 
   setAccordionVariants({
     get slots() {

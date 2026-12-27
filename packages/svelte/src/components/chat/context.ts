@@ -1,6 +1,6 @@
 import { createContext } from 'svelte'
 
-import type { Side } from './styles'
+import type { Side } from '@guillaumecatel/recipes/components/chat'
 
 interface GroupContext {
   readonly side: Side

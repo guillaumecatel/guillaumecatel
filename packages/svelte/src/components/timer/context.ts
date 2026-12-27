@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { timer } from '@guillaumecatel/recipes/components/timer'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof timer>
 
 export const [getTimerVariants, setTimerVariants] = createContext<{
   readonly slots: Slots

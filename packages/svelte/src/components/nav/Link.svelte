@@ -1,12 +1,11 @@
 <script lang="ts">
   import type { HTMLAnchorAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { nav } from '@guillaumecatel/recipes/components/nav'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   /** A link with an icon and a label; give it the `layout` of its list. */
-  interface Props extends HTMLAnchorAttributes, VariantProps<typeof styles> {
+  interface Props extends HTMLAnchorAttributes, VariantProps<typeof nav> {
     ref?: HTMLAnchorElement | null
     href: string
     /** The link leads to the current page (`aria-current="page"`). */
@@ -29,7 +28,7 @@
   bind:this={ref}
   {href}
   aria-current={current ? 'page' : undefined}
-  class={cx(styles({ layout }).link(), className)}
+  class={cx(nav({ layout }).link(), className)}
   {...props}
 >
   {@render children?.()}

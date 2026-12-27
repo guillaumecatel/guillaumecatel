@@ -1,6 +1,7 @@
 <script lang="ts">
   import { RadioGroup } from '@ark-ui/svelte/radio-group'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useRadioGroupVariants } from './context'
 

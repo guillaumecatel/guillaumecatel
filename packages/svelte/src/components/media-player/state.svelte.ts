@@ -1,4 +1,7 @@
-import type { Size, Variant } from './styles'
+import type {
+  Size,
+  Variant,
+} from '@guillaumecatel/recipes/components/media-player'
 
 /** Labels of the controls, for assistive technologies. */
 export interface MediaPlayerTranslations {

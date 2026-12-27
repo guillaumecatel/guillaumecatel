@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { chat, type Side } from '@guillaumecatel/recipes/components/chat'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setGroupContext } from './context'
-  import { type Side, styles } from './styles'
 
   /** Consecutive messages of one sender: `Avatar` and `Content`. */
   interface Props extends HTMLAttributes<HTMLDivElement> {
@@ -31,7 +32,7 @@
   data-component="Chat.Group"
   bind:this={ref}
   data-side={side}
-  class={cx(styles({ side }).group(), className)}
+  class={cx(chat({ side }).group(), className)}
   {...props}
 >
   {@render children?.()}

@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { groupStyles } from './styles'
+  import { inputGroup } from '@guillaumecatel/recipes/components/input'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * The input of a `Group`, bare: the group draws the box and the focus
@@ -24,6 +24,6 @@
   data-component="Input.Control"
   bind:this={ref}
   bind:value
-  class={cx(groupStyles().input(), className)}
+  class={cx(inputGroup().input(), className)}
   {...props}
 >

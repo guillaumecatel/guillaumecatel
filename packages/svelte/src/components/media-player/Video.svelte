@@ -1,10 +1,11 @@
 <script lang="ts">
   import { onDestroy, untrack } from 'svelte'
   import type { HTMLVideoAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { mediaPlayer } from '@guillaumecatel/recipes/components/media-player'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useMediaPlayer } from './context'
-  import { styles } from './styles'
 
   /**
    * The video, without its native controls. Its children are its sources
@@ -26,7 +27,9 @@
 
   const player = useMediaPlayer()
   player.kind = 'video'
-  const slots = $derived(styles({ variant: player.variant, size: player.size }))
+  const slots = $derived(
+    mediaPlayer({ variant: player.variant, size: player.size }),
+  )
 
   /**
    * An element removed while it loads says it paused once it is gone: that

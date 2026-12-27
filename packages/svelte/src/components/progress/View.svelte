@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Progress } from '@ark-ui/svelte/progress'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useProgressVariants } from './context'
 

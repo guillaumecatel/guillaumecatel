@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Toast } from '@ark-ui/svelte/toast'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useToastVariants } from './context'
 

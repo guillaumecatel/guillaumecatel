@@ -1,12 +1,12 @@
 <script lang="ts">
   import { Avatar } from '@ark-ui/svelte/avatar'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { avatar } from '@guillaumecatel/recipes/components/avatar'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setAvatarVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends Avatar.RootProps, VariantProps<typeof styles> {}
+  interface Props extends Avatar.RootProps, VariantProps<typeof avatar> {}
 
   let {
     ref = $bindable(null),
@@ -16,7 +16,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(avatar({ size }))
 
   setAvatarVariants({
     get slots() {

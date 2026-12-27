@@ -9,6 +9,7 @@
       "@guillaumecatel/design-tokens",
       "@guillaumecatel/fonts",
       "@guillaumecatel/motion",
+      "@guillaumecatel/recipes",
       "@guillaumecatel/svelte",
       "@guillaumecatel/tsconfigs"
     ]

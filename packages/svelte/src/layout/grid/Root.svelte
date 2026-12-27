@@ -1,8 +1,7 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import * as layout from '../../recipes/layout'
+  import { grid } from '@guillaumecatel/recipes/layout/grid'
   import {
     autoColumns,
     type Columns,
@@ -11,13 +10,14 @@
     type LayoutElement,
     type Space,
     space,
-  } from '../../utils/layout'
+  } from '@guillaumecatel/recipes/lib/layout'
   import {
     mergeVariables,
     type Responsive,
     responsiveVariable,
-  } from '../../utils/responsive'
-  import { styles } from './styles'
+  } from '@guillaumecatel/recipes/lib/responsive'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
+  import * as layout from '@guillaumecatel/recipes/shared/layout'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -70,7 +70,7 @@
   data-component="Grid.Root"
   this={as}
   bind:this={ref}
-  class={cx(styles(), variables.classes, className)}
+  class={cx(grid(), variables.classes, className)}
   style={joinStyle(variables.style, style)}
   {...props}
 >

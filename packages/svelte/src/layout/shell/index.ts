@@ -11,6 +11,8 @@ import type Panel from './Panel.svelte'
 import type Root from './Root.svelte'
 import type Sidebar from './Sidebar.svelte'
 
+export type { Breakpoint } from '@guillaumecatel/recipes/layout/shell'
+
 export { default as Body } from './Body.svelte'
 export { default as Content } from './Content.svelte'
 export { default as Expanded } from './Expanded.svelte'
@@ -21,7 +23,6 @@ export { default as Main } from './Main.svelte'
 export { default as Panel } from './Panel.svelte'
 export { default as Root } from './Root.svelte'
 export { default as Sidebar } from './Sidebar.svelte'
-export type { Breakpoint } from './styles'
 
 export type BodyProps = ComponentProps<typeof Body>
 export type ContentProps = ComponentProps<typeof Content>

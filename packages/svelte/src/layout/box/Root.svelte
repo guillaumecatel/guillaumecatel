@@ -1,26 +1,25 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import * as layout from '../../recipes/layout'
+  import { box } from '@guillaumecatel/recipes/layout/box'
   import {
     joinStyle,
     type LayoutElement,
     type Space,
     space,
-  } from '../../utils/layout'
+  } from '@guillaumecatel/recipes/lib/layout'
   import {
     mergeVariables,
     overrideAxis,
     type Responsive,
     responsiveVariable,
-  } from '../../utils/responsive'
-  import { styles } from './styles'
+  } from '@guillaumecatel/recipes/lib/responsive'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
+  import * as layout from '@guillaumecatel/recipes/shared/layout'
 
   interface Props
     extends HTMLAttributes<HTMLElement>,
-      VariantProps<typeof styles> {
+      VariantProps<typeof box> {
     ref?: HTMLElement | null
     /** Rendered element. */
     as?: LayoutElement
@@ -73,7 +72,7 @@
   this={as}
   bind:this={ref}
   class={cx(
-    styles({ surface, border, container, grow }),
+    box({ surface, border, container, grow }),
     variables.classes,
     className,
   )}

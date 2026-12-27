@@ -1,6 +1,7 @@
 <script lang="ts">
   import { TagsInput, useTagsInputItemContext } from '@ark-ui/svelte/tags-input'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useTagsInputVariants } from './context'
 

@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { treeView } from '@guillaumecatel/recipes/components/tree-view'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof treeView>
 
 export const [getTreeViewVariants, setTreeViewVariants] = createContext<{
   readonly slots: Slots

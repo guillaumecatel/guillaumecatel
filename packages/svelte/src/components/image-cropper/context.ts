@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { imageCropper } from '@guillaumecatel/recipes/components/image-cropper'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof imageCropper>
 
 export const [getImageCropperVariants, setImageCropperVariants] =
   createContext<{

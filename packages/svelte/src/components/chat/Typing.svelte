@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { chat } from '@guillaumecatel/recipes/components/chat'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * Someone is writing: three dots, and the text that says it ("Mira is
@@ -19,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = chat()
   const delays = ['0ms', '160ms', '320ms']
 </script>
 

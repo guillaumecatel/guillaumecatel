@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Collapsible } from '@ark-ui/svelte/collapsible'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { collapsible } from '@guillaumecatel/recipes/components/collapsible'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setCollapsibleVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Collapsible.RootProviderProps {}
 
@@ -15,7 +16,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = collapsible()
 
   setCollapsibleVariants({ slots })
 </script>

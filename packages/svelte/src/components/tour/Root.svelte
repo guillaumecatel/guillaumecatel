@@ -2,14 +2,15 @@
   import { Tour } from '@ark-ui/svelte/tour'
   import type { ComponentProps } from 'svelte'
 
+  import { tour } from '@guillaumecatel/recipes/components/tour'
+
   import { setTourVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends ComponentProps<typeof Tour.Root> {}
 
   let { children, ...props }: Props = $props()
 
-  const slots = styles()
+  const slots = tour()
 
   setTourVariants({ slots })
 </script>

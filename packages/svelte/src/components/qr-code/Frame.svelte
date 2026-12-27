@@ -1,6 +1,7 @@
 <script lang="ts">
   import { QrCode } from '@ark-ui/svelte/qr-code'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useQrCodeVariants } from './context'
 

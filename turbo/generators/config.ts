@@ -111,6 +111,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
 
   const componentsDir = join(packagesDir, 'svelte')
   const componentsSrcDir = join(componentsDir, 'src')
+  const recipesDir = join(packagesDir, 'recipes', 'src')
   const storiesDir = join(
     rootDir,
     'apps',
@@ -122,7 +123,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
 
   plop.setGenerator('svelte-component', {
     description:
-      'Wrap an Ark UI component in @guillaumecatel/svelte (parts, styles slots, context, index) with a Storybook story skeleton',
+      'Wrap an Ark UI component in @guillaumecatel/svelte (parts, context, index), with its recipe in @guillaumecatel/recipes and a Storybook story skeleton',
     prompts: [
       {
         type: 'list',
@@ -153,6 +154,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
           description,
           arkDir: arkComponentsDir(componentsDir),
           srcDir: componentsSrcDir,
+          recipesDir,
           storiesDir,
         })
         // Expose the new module in package.json.
@@ -165,7 +167,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
           cwd: rootDir,
           stdio: 'ignore',
         })
-        return `${written.length} files written in ${relative(rootDir, join(componentsSrcDir, 'components', component))}`
+        return `${written.length} files written for ${relative(rootDir, join(componentsSrcDir, 'components', component))}`
       },
     ],
   })

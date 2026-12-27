@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { accordion } from '@guillaumecatel/recipes/components/accordion'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof accordion>
 
 export const [getAccordionVariants, setAccordionVariants] = createContext<{
   readonly slots: Slots

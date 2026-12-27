@@ -1,14 +1,15 @@
 <script lang="ts">
   import { Menu } from '@ark-ui/svelte/menu'
 
+  import { menu } from '@guillaumecatel/recipes/components/menu'
+
   import { setMenuVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Menu.RootProviderProps {}
 
   let { children, ...props }: Props = $props()
 
-  const slots = styles()
+  const slots = menu()
 
   setMenuVariants({ slots })
 </script>

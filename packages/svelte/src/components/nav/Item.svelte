@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLLiAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { nav } from '@guillaumecatel/recipes/components/nav'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLLiAttributes {
     ref?: HTMLLIElement | null
@@ -19,7 +19,7 @@
 <li
   data-component="Nav.Item"
   bind:this={ref}
-  class={cx(styles().item(), className)}
+  class={cx(nav().item(), className)}
   {...props}
 >
   {@render children?.()}

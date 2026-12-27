@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { shell } from '@guillaumecatel/recipes/layout/shell'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * Content of the sidebar shown only while it is expanded (a brand name).
@@ -23,7 +23,7 @@
 <div
   data-component="Shell.Expanded"
   bind:this={ref}
-  class={cx(styles().expanded(), className)}
+  class={cx(shell().expanded(), className)}
   {...props}
 >
   {@render children?.()}

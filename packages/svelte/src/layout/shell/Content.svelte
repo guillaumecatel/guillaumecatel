@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { shell } from '@guillaumecatel/recipes/layout/shell'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** Column of the body between the sidebars: `Main` above a `Panel`. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -20,7 +20,7 @@
 <div
   data-component="Shell.Content"
   bind:this={ref}
-  class={cx(styles().content(), className)}
+  class={cx(shell().content(), className)}
   {...props}
 >
   {@render children?.()}

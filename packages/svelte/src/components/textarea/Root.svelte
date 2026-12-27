@@ -1,11 +1,12 @@
 <script lang="ts">
   import type { HTMLTextareaAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { textarea } from '@guillaumecatel/recipes/components/textarea'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
-  interface Props extends HTMLTextareaAttributes, VariantProps<typeof styles> {
+  interface Props
+    extends HTMLTextareaAttributes,
+      VariantProps<typeof textarea> {
     ref?: HTMLTextAreaElement | null
   }
 
@@ -22,6 +23,6 @@
   data-component="Textarea.Root"
   bind:this={ref}
   bind:value
-  class={cx(styles({ size }), className)}
+  class={cx(textarea({ size }), className)}
   {...props}
 ></textarea>

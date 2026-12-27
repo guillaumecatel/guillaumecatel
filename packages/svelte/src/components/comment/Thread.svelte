@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** A list of comments: the comments of a page, under a post. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -24,7 +24,7 @@
   data-component="Comment.Thread"
   this={as}
   bind:this={ref}
-  class={cx(styles().thread(), className)}
+  class={cx(comment().thread(), className)}
   {...props}
 >
   {@render children?.()}

@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** Text of the comment. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -24,7 +24,7 @@
   data-component="Comment.Body"
   this={as}
   bind:this={ref}
-  class={cx(styles().body(), className)}
+  class={cx(comment().body(), className)}
   {...props}
 >
   {@render children?.()}

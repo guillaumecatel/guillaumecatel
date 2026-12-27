@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { floatingPanel } from '@guillaumecatel/recipes/components/floating-panel'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof floatingPanel>
 
 export const [getFloatingPanelVariants, setFloatingPanelVariants] =
   createContext<{

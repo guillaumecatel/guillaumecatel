@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { skeleton } from '@guillaumecatel/recipes/components/skeleton'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   type Width = 'full' | 'lg' | 'md' | 'sm'
 
@@ -41,7 +41,7 @@
 
   const count = $derived(Math.max(1, Math.floor(lines)))
   const lastWidth = $derived<Width>(width ?? (count > 1 ? 'lg' : 'full'))
-  const slots = $derived(styles({ variant }))
+  const slots = $derived(skeleton({ variant }))
   /** Width of each line: the last one is `lastWidth` wide. */
   const widths = $derived(
     Array.from(
@@ -60,7 +60,7 @@
 >
   {#each widths as lineWidth, index (index)}
     <span class={slots.line()}>
-      <span class={styles({ width: lineWidth }).bar()}></span>
+      <span class={skeleton({ width: lineWidth }).bar()}></span>
     </span>
   {/each}
 </span>

@@ -1,11 +1,11 @@
 <script lang="ts">
   import CheckIcon from '@lucide/svelte/icons/check'
 
+  import { button } from '@guillaumecatel/recipes/shared'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Card from '@guillaumecatel/svelte/components/card'
   import * as Icon from '@guillaumecatel/svelte/components/icon'
   import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
-  import { button } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import { getLocale } from '../../../translations/runtime.js'

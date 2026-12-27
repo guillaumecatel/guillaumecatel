@@ -1,10 +1,11 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { mediaPlayer } from '@guillaumecatel/recipes/components/media-player'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useMediaPlayer } from './context'
   import { formatTime } from './state.svelte'
-  import { styles } from './styles'
 
   /**
    * A time of the media: the position, the duration, or the time remaining.
@@ -23,7 +24,9 @@
   }: Props = $props()
 
   const player = useMediaPlayer()
-  const slots = $derived(styles({ variant: player.variant, size: player.size }))
+  const slots = $derived(
+    mediaPlayer({ variant: player.variant, size: player.size }),
+  )
   const text = $derived.by(() => {
     if (type === 'current') return formatTime(player.currentTime)
     if (type === 'duration') return formatTime(player.duration)

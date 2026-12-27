@@ -1,5 +1,5 @@
 /**
- * Badge: `badge/styles.ts` of `@guillaumecatel/svelte`.
+ * Badge: `components/badge` of `@guillaumecatel/recipes`.
  */
 import { property } from '../draw'
 import { iconInstance } from './icon'

@@ -1,6 +1,12 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import {
+    mediaPlayer,
+    type Size,
+    type Variant,
+  } from '@guillaumecatel/recipes/components/media-player'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setMediaPlayerContext } from './context'
   import {
@@ -8,7 +14,6 @@
     MediaPlayerState,
     type MediaPlayerTranslations,
   } from './state.svelte'
-  import { type Size, styles, type Variant } from './styles'
 
   /**
    * An audio or video player, named by its `Title`. Holds the media
@@ -252,7 +257,7 @@
     if (handleShortcut(event)) event.preventDefault()
   }
 
-  const slots = $derived(styles({ variant, size }))
+  const slots = $derived(mediaPlayer({ variant, size }))
 </script>
 
 <section

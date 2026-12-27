@@ -1,9 +1,9 @@
 <script lang="ts">
   import { Toaster as ArkToaster } from '@ark-ui/svelte/toast'
   import type { ComponentProps } from 'svelte'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { toast } from '@guillaumecatel/recipes/components/toast'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends ComponentProps<typeof ArkToaster> {}
 
@@ -11,7 +11,7 @@
 
   // Toaster is rendered outside of Toast.Root, so it sits outside
   // the styles context and resolves its own slots.
-  const slots = styles()
+  const slots = toast()
 </script>
 
 <ArkToaster

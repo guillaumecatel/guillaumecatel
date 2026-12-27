@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { marquee } from '@guillaumecatel/recipes/components/marquee'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof marquee>
 
 export const [getMarqueeVariants, setMarqueeVariants] = createContext<{
   readonly slots: Slots

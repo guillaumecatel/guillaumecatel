@@ -1,10 +1,13 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { type Responsive, responsive } from '../../utils/responsive'
-  import type { Size } from './size'
-  import { sizes, styles } from './styles'
+  import { heading, sizes } from '@guillaumecatel/recipes/components/heading'
+  import type { Size } from '@guillaumecatel/recipes/lib/heading'
+  import {
+    type Responsive,
+    responsive,
+  } from '@guillaumecatel/recipes/lib/responsive'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLHeadingElement> {
     ref?: HTMLHeadingElement | null
@@ -40,7 +43,11 @@
   data-component="Heading.Root"
   this={`h${level}`}
   bind:this={ref}
-  class={cx(styles(), responsive(size, sizes, SIZE_BY_LEVEL[level]), className)}
+  class={cx(
+    heading(),
+    responsive(size, sizes, SIZE_BY_LEVEL[level]),
+    className,
+  )}
   {...props}
 >
   {@render children?.()}

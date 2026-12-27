@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { separator } from '@guillaumecatel/recipes/components/separator'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -26,7 +26,7 @@
     bind:this={ref}
     role="none"
     data-orientation={orientation}
-    class={cx(styles({ orientation }), className)}
+    class={cx(separator({ orientation }), className)}
     {...props}
   ></div>
 {:else}
@@ -36,7 +36,7 @@
     bind:this={ref}
     aria-orientation={orientation === 'vertical' ? 'vertical' : undefined}
     data-orientation={orientation}
-    class={cx(styles({ orientation }), className)}
+    class={cx(separator({ orientation }), className)}
     {...props}
   >
 {/if}

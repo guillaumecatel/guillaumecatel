@@ -1,8 +1,9 @@
 <script lang="ts">
   import type { HTMLButtonAttributes } from 'svelte/elements'
 
+  import { mediaPlayer } from '@guillaumecatel/recipes/components/media-player'
+
   import { useMediaPlayer } from './context'
-  import { styles } from './styles'
   import Trigger from './Trigger.svelte'
 
   /**
@@ -23,7 +24,9 @@
   }: Props = $props()
 
   const player = useMediaPlayer()
-  const slots = $derived(styles({ variant: player.variant, size: player.size }))
+  const slots = $derived(
+    mediaPlayer({ variant: player.variant, size: player.size }),
+  )
   const text = $derived(`${player.playbackRate}×`)
 
   const next = () => {

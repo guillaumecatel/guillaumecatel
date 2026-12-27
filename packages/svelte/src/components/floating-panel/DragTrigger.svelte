@@ -1,6 +1,7 @@
 <script lang="ts">
   import { FloatingPanel } from '@ark-ui/svelte/floating-panel'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useFloatingPanelVariants } from './context'
 

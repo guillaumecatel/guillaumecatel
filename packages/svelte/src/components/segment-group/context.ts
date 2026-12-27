@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { segmentGroup } from '@guillaumecatel/recipes/components/segment-group'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof segmentGroup>
 
 export const [getSegmentGroupVariants, setSegmentGroupVariants] =
   createContext<{

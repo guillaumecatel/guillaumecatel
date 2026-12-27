@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { fieldset } from '@guillaumecatel/recipes/components/fieldset'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof fieldset>
 
 export const [getFieldsetVariants, setFieldsetVariants] = createContext<{
   readonly slots: Slots

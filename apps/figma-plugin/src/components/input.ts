@@ -1,5 +1,5 @@
 /**
- * Input: `input` recipe of `@guillaumecatel/svelte` (`recipes/index.ts`).
+ * Input: `components/input` of `@guillaumecatel/recipes`.
  */
 import { property } from '../draw'
 import { iconInstance } from './icon'

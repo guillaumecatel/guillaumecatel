@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { type Breakpoint, shell } from '@guillaumecatel/recipes/layout/shell'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import ResizeHandle from './ResizeHandle.svelte'
-  import { type Breakpoint, styles } from './styles'
 
   /**
    * Side column, at the start (navigation, a file tree) or at the end
@@ -52,7 +53,7 @@
   }: Props = $props()
 
   const slots = $derived(
-    styles({ side, hideBelow: hideBelow === false ? 'none' : hideBelow }),
+    shell({ side, hideBelow: hideBelow === false ? 'none' : hideBelow }),
   )
   /** Collapsed to nothing: its content leaves the tab order. */
   const hidden = $derived(collapsedSize === 0 && size === 0)

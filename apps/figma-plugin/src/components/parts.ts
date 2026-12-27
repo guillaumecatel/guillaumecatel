@@ -1,6 +1,6 @@
 /**
  * Parts shared by several components, as the recipes of
- * `packages/svelte/src/recipes` share them: the field box of the inputs,
+ * `packages/recipes/src/shared` share them: the field box of the inputs,
  * the options of the lists, labels, and instances of built components.
  */
 import type { Draw } from '../draw'

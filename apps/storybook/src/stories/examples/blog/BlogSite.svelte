@@ -4,8 +4,8 @@
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
 
+  import { focusRing } from '@guillaumecatel/recipes/shared'
   import * as Pagination from '@guillaumecatel/svelte/components/pagination'
-  import { focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

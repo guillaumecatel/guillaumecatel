@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLFormAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { chat } from '@guillaumecatel/recipes/components/chat'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * Form to write a message: a field and its buttons (attach, send). Enter in
@@ -43,7 +43,7 @@
 <form
   data-component="Chat.Composer"
   bind:this={ref}
-  class={cx(styles().composer(), className)}
+  class={cx(chat().composer(), className)}
   onkeydown={(event) => {
     onkeydown?.(event)
     if (!event.defaultPrevented) sendOnKey(event)

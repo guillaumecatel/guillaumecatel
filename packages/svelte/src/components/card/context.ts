@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import { styles } from './styles'
+import { card } from '@guillaumecatel/recipes/components/card'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof card>
 
 const [getCardVariants, setCardVariants, hasCardVariants] = createContext<{
   readonly slots: Slots
@@ -16,4 +16,4 @@ export { getCardVariants, setCardVariants }
  * context of its parent) falls back to the default styles.
  */
 export const useCardVariants = (): { readonly slots: Slots } =>
-  hasCardVariants() ? getCardVariants() : { slots: styles() }
+  hasCardVariants() ? getCardVariants() : { slots: card() }

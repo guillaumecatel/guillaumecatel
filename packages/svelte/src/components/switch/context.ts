@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { switchRecipe } from '@guillaumecatel/recipes/components/switch'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof switchRecipe>
 
 export const [getSwitchVariants, setSwitchVariants] = createContext<{
   readonly slots: Slots

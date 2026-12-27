@@ -4,15 +4,15 @@
 >
   import type { CollectionItem } from '@ark-ui/svelte/collection'
   import { Combobox } from '@ark-ui/svelte/combobox'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { combobox } from '@guillaumecatel/recipes/components/combobox'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setComboboxVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends Combobox.RootProviderProps<T>,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof combobox> {}
 
   let {
     ref = $bindable(null),
@@ -23,7 +23,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size, variant }))
+  const slots = $derived(combobox({ size, variant }))
 
   setComboboxVariants({
     get slots() {

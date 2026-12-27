@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Tabs } from '@ark-ui/svelte/tabs'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useTabsVariants } from './context'
 

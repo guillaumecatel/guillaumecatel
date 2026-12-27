@@ -1,8 +1,11 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { type Size, styles } from './styles'
+  import {
+    type Size,
+    section,
+  } from '@guillaumecatel/recipes/components/section'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -21,7 +24,7 @@
     ...props
   }: Props = $props()
 
-  const classes = $derived(cx(styles({ size }).title(), className))
+  const classes = $derived(cx(section({ size }).title(), className))
 </script>
 
 <svelte:element

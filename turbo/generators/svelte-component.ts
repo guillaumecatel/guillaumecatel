@@ -4,7 +4,8 @@
  *
  * The anatomy is read from the installed Ark UI sources: each part of the
  * component namespace (`dist/components/<name>/<name>.d.ts`) is classified from
- * its Svelte source, then wrapped with the matching template.
+ * its Svelte source, then wrapped with the matching template. Its recipe goes to
+ * `packages/recipes`.
  */
 import {
   existsSync,
@@ -15,6 +16,8 @@ import {
 } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
+
+import { recipeName } from '../../packages/recipes/scripts/lib/style-rules'
 
 const VOID_ELEMENTS = new Set([
   'input',
@@ -74,7 +77,7 @@ type Kind = 'render' | 'root' | 'standalone' | 'element'
 
 /**
  * Variant props of every generated component. Sizes follow the density tokens;
- * remove the variant from `styles.ts` and the root when it makes no sense.
+ * remove the variant from the recipe and the root when it makes no sense.
  */
 const VARIANTS = ['size']
 
@@ -85,6 +88,10 @@ const pascal = (name: string) =>
     .join('')
 
 const camel = (name: string) => name.charAt(0).toLowerCase() + name.slice(1)
+
+/** Import path of the recipe of a component. */
+const recipePath = (component: string) =>
+  `@guillaumecatel/recipes/components/${component}`
 
 /** Resolves `@ark-ui/svelte/dist/components` from the components package. */
 export function arkComponentsDir(componentsPackageDir: string): string {
@@ -183,6 +190,7 @@ function script(generics: string, imports: string[], body: string): string {
 function generatePart(component: string, ns: string, part: Part): string {
   const partKind = kind(component, part)
   const hook = `use${ns}Variants`
+  const recipe = recipeName(component)
   const slot = partKind === 'root' ? 'root' : camel(part.name)
   const imports = [`  import { ${ns} } from '@ark-ui/svelte/${component}'`]
   if (!part.hasProps)
@@ -222,7 +230,7 @@ function generatePart(component: string, ns: string, part: Part): string {
 
   const extendsList =
     partKind === 'root'
-      ? `${propsType}, VariantProps<typeof styles>`
+      ? `${propsType}, VariantProps<typeof ${recipe}>`
       : propsType
   const lines = [`  interface Props extends ${extendsList} {}`, '']
   if (destructured.length <= 3 && destructured.join(', ').length < 50) {
@@ -237,29 +245,37 @@ function generatePart(component: string, ns: string, part: Part): string {
 
   let className: string
   if (partKind === 'root') {
-    imports.push("  import type { VariantProps } from 'tailwind-variants/lite'")
     imports.push(`  import { set${ns}Variants } from './context'`)
-    imports.push("  import { styles } from './styles'")
-    lines.push(`  const slots = $derived(styles({ ${VARIANTS.join(', ')} }))\n`)
+    imports.push(`  import { ${recipe} } from '${recipePath(component)}'`)
+    lines.push(
+      `  const slots = $derived(${recipe}({ ${VARIANTS.join(', ')} }))\n`,
+    )
     lines.push(
       `  set${ns}Variants({\n    get slots() {\n      return slots\n    },\n  })`,
     )
     className = 'slots.root()'
   } else if (partKind === 'standalone') {
-    imports.push("  import { styles } from './styles'")
+    imports.push(`  import { ${recipe} } from '${recipePath(component)}'`)
     lines.push(
       `  // ${ns}.${part.name} is rendered outside of ${ns}.Root, so it sits outside\n` +
         '  // the styles context and resolves its own slots.',
     )
-    lines.push('  const slots = styles()')
+    lines.push(`  const slots = ${recipe}()`)
     className = `slots.${slot}()`
   } else {
     imports.push(`  import { ${hook} } from './context'`)
     lines.push(`  const tw = ${hook}()`)
     className = `tw.slots.${slot}()`
   }
-  if (hasElement)
-    imports.splice(1, 0, "  import { cx } from 'tailwind-variants/utils'")
+  const helpers = [
+    ...(hasElement ? ['cx'] : []),
+    ...(partKind === 'root' ? ['type VariantProps'] : []),
+  ].join(', ')
+  if (helpers) {
+    imports.push(
+      `  import { ${helpers} } from '@guillaumecatel/recipes/lib/variants'`,
+    )
+  }
 
   const attributes: string[] = []
   // Names the element after the part (`Dialog.Trigger`), before the props, so
@@ -355,13 +371,17 @@ export interface GenerateOptions {
   description: string
   arkDir: string
   srcDir: string
+  /** `src` of the recipes package. */
+  recipesDir: string
   storiesDir: string
 }
 
-/** Writes the module and its story skeleton, and returns the written paths. */
+/** Writes the module, its recipe and its story skeleton, and returns the written paths. */
 export function generateComponent(options: GenerateOptions): string[] {
-  const { component, description, arkDir, srcDir, storiesDir } = options
+  const { component, description, arkDir, srcDir, recipesDir, storiesDir } =
+    options
   const ns = pascal(component)
+  const recipe = recipeName(component)
   const { parts, hooks } = analyze(arkDir, component)
   const dir = join(srcDir, 'components', component)
   mkdirSync(dir, { recursive: true })
@@ -393,16 +413,17 @@ export function generateComponent(options: GenerateOptions): string[] {
       ),
     ].sort(),
   ]
+  mkdirSync(join(recipesDir, 'components'), { recursive: true })
   write(
-    join(dir, 'styles.ts'),
+    join(recipesDir, 'components', `${component}.ts`),
     [
       "import { tv } from 'tailwind-variants/lite'",
       '',
       '// Design tokens only: semantic utilities (`bg-surface-raised`, `text-fg-muted`),',
-      '// component tokens (`h-(--ds-input-height-md)`) and the shared recipes',
-      "// (`import { input, listItem, popover } from '../../recipes'`).",
+      '// component tokens (`h-(--ds-input-height-md)`) and the shared looks',
+      "// (`import { input, listItem, popoverSurface } from '../shared'`).",
       '// `bun run test` in this package rejects anything else.',
-      'export const styles = tv({',
+      `export const ${recipe} = tv({`,
       '  slots: {',
       ...slots.map((slot) => `    ${slot}: '',`),
       '  },',
@@ -423,9 +444,9 @@ export function generateComponent(options: GenerateOptions): string[] {
     join(dir, 'context.ts'),
     `import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { ${recipe} } from '${recipePath(component)}'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof ${recipe}>
 
 export const [get${ns}Variants, set${ns}Variants] = createContext<{
   readonly slots: Slots

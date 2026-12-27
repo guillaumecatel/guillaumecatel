@@ -1,12 +1,12 @@
 <script lang="ts">
   import { Tabs } from '@ark-ui/svelte/tabs'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { tabs } from '@guillaumecatel/recipes/components/tabs'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setTabsVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends Tabs.RootProps, VariantProps<typeof styles> {}
+  interface Props extends Tabs.RootProps, VariantProps<typeof tabs> {}
 
   let {
     ref = $bindable(null),
@@ -17,7 +17,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(tabs({ size }))
 
   setTabsVariants({
     get slots() {

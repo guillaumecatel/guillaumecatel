@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { steps } from '@guillaumecatel/recipes/components/steps'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof steps>
 
 export const [getStepsVariants, setStepsVariants] = createContext<{
   readonly slots: Slots

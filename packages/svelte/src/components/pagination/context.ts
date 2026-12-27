@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { pagination } from '@guillaumecatel/recipes/components/pagination'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof pagination>
 
 export const [getPaginationVariants, setPaginationVariants] = createContext<{
   readonly slots: Slots

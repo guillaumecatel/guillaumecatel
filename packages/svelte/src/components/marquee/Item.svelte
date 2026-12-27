@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Marquee } from '@ark-ui/svelte/marquee'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useMarqueeVariants } from './context'
 

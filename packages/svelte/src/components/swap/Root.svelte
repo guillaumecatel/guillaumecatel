@@ -1,12 +1,12 @@
 <script lang="ts">
   import { Swap } from '@ark-ui/svelte/swap'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { swap } from '@guillaumecatel/recipes/components/swap'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setSwapVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends Swap.RootProps, VariantProps<typeof styles> {}
+  interface Props extends Swap.RootProps, VariantProps<typeof swap> {}
 
   let {
     ref = $bindable(null),
@@ -16,7 +16,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ effect }))
+  const slots = $derived(swap({ effect }))
 
   setSwapVariants({
     get slots() {

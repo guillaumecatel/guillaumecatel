@@ -1,12 +1,14 @@
 <script lang="ts">
   import { RatingGroup } from '@ark-ui/svelte/rating-group'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { ratingGroup } from '@guillaumecatel/recipes/components/rating-group'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setRatingGroupVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends RatingGroup.RootProps, VariantProps<typeof styles> {}
+  interface Props
+    extends RatingGroup.RootProps,
+      VariantProps<typeof ratingGroup> {}
 
   let {
     ref = $bindable(null),
@@ -17,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(ratingGroup({ size }))
 
   setRatingGroupVariants({
     get slots() {

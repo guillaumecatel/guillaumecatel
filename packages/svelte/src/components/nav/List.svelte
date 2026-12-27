@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { nav } from '@guillaumecatel/recipes/components/nav'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends HTMLAttributes<HTMLUListElement>,
-      VariantProps<typeof styles> {
+      VariantProps<typeof nav> {
     ref?: HTMLUListElement | null
   }
 
@@ -23,7 +22,7 @@
 <ul
   data-component="Nav.List"
   bind:this={ref}
-  class={cx(styles({ layout }).list(), className)}
+  class={cx(nav({ layout }).list(), className)}
   {...props}
 >
   {@render children?.()}

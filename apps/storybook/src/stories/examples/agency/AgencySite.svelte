@@ -1,6 +1,6 @@
 <script lang="ts">
+  import { focusRing } from '@guillaumecatel/recipes/shared'
   import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
-  import { focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

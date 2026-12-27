@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { numberInput } from '@guillaumecatel/recipes/components/number-input'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof numberInput>
 
 export const [getNumberInputVariants, setNumberInputVariants] = createContext<{
   readonly slots: Slots

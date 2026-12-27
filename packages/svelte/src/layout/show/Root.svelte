@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import type { Breakpoint } from '../../utils/responsive'
   import {
     above as aboveClasses,
     below as belowClasses,
-    styles,
-  } from './styles'
+    show,
+  } from '@guillaumecatel/recipes/layout/show'
+  import type { Breakpoint } from '@guillaumecatel/recipes/lib/responsive'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLDivElement> {
     ref?: HTMLDivElement | null
@@ -32,7 +32,7 @@
   data-component="Show.Root"
   bind:this={ref}
   class={cx(
-    styles({ visible: above === undefined }),
+    show({ visible: above === undefined }),
     above && aboveClasses[above],
     below && belowClasses[below],
     className,

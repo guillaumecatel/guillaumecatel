@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { shell } from '@guillaumecatel/recipes/layout/shell'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import ResizeHandle from './ResizeHandle.svelte'
-  import { styles } from './styles'
 
   /**
    * Panel under the `Main` area, in a `Content` column (a terminal, logs,
@@ -44,7 +45,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = shell()
   const hidden = $derived(collapsedSize === 0 && size === 0)
   const sizeStyle = $derived(
     size === undefined ? undefined : `--shell-panel-size: ${size}rem`,

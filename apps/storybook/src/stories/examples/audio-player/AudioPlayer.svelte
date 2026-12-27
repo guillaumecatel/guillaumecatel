@@ -20,6 +20,7 @@
   import XIcon from '@lucide/svelte/icons/x'
   import { SvelteSet } from 'svelte/reactivity'
 
+  import { button, focusRing } from '@guillaumecatel/recipes/shared'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Drawer from '@guillaumecatel/svelte/components/drawer'
   import * as Field from '@guillaumecatel/svelte/components/field'
@@ -30,7 +31,6 @@
   import * as Swap from '@guillaumecatel/svelte/components/swap'
   import * as Toggle from '@guillaumecatel/svelte/components/toggle'
   import * as Tooltip from '@guillaumecatel/svelte/components/tooltip'
-  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../../translations/messages.js'

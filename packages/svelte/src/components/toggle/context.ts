@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { toggle } from '@guillaumecatel/recipes/components/toggle'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof toggle>
 
 export const [getToggleVariants, setToggleVariants] = createContext<{
   readonly slots: Slots

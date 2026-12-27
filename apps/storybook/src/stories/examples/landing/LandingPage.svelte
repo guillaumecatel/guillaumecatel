@@ -5,13 +5,13 @@
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import StarIcon from '@lucide/svelte/icons/star'
 
+  import { button, focusRing } from '@guillaumecatel/recipes/shared'
   import * as Accordion from '@guillaumecatel/svelte/components/accordion'
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Card from '@guillaumecatel/svelte/components/card'
   import * as Icon from '@guillaumecatel/svelte/components/icon'
   import * as Marquee from '@guillaumecatel/svelte/components/marquee'
-  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import { pad } from '../shared/format'

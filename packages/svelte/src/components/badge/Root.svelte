@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { badge } from '@guillaumecatel/recipes/components/badge'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends HTMLAttributes<HTMLSpanElement>,
-      VariantProps<typeof styles> {
+      VariantProps<typeof badge> {
     ref?: HTMLSpanElement | null
   }
 
@@ -25,7 +24,7 @@
 <span
   data-component="Badge.Root"
   bind:this={ref}
-  class={cx(styles({ variant, tone, size }), className)}
+  class={cx(badge({ variant, tone, size }), className)}
   {...props}
 >
   {@render children?.()}

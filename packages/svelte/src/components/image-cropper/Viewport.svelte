@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ImageCropper } from '@ark-ui/svelte/image-cropper'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useImageCropperVariants } from './context'
 

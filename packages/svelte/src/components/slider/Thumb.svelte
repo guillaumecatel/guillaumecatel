@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Slider } from '@ark-ui/svelte/slider'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useSliderVariants } from './context'
 

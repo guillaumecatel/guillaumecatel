@@ -10,8 +10,8 @@ Component tokens alias a semantic token by default
 (`button.height.md → control.height.md`). Override one to restyle a single
 component family without touching the others.
 
-"Used by" lists the style files reading each family, found by scanning the
-component sources. A family nobody reads fails the components tests
-(`check-styles`).
+"Used by" lists the recipes (`packages/recipes`) reading each family; `shared`
+is what several components share. A family nobody reads fails the tests of the
+recipes (`check:styles`).
 
 <ComponentTokenFamilies />

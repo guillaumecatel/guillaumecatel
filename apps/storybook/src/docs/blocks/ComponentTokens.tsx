@@ -11,17 +11,17 @@ const families = Object.keys(
   .map((path) => path.split('/').at(-1)?.replace('.tokens.json', '') ?? path)
   .sort()
 
-// Sources of the component styles, scanned for `--ds-<family>-` references.
+// The recipes of the components, scanned for `--ds-<family>-` references.
 const sources = import.meta.glob<string>(
-  [
-    '../../../../../packages/svelte/src/recipes/index.ts',
-    '../../../../../packages/svelte/src/*/*/{styles,index}.ts',
-  ],
+  '../../../../../packages/recipes/src/*/*.ts',
   { query: '?raw', import: 'default', eager: true },
 )
 
 const files = Object.entries(sources).map(([path, source]) => ({
-  name: path.split('/').at(-2) ?? path,
+  // `shared/index.ts` holds the looks several components share.
+  name: path.endsWith('/shared/index.ts')
+    ? 'shared'
+    : (path.split('/').at(-1)?.replace('.ts', '') ?? path),
   source,
 }))
 

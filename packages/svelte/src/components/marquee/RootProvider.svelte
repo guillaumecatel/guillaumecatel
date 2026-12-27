@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Marquee } from '@ark-ui/svelte/marquee'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { marquee } from '@guillaumecatel/recipes/components/marquee'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setMarqueeVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Marquee.RootProviderProps {}
 
@@ -14,7 +15,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = marquee()
 
   setMarqueeVariants({ slots })
 </script>

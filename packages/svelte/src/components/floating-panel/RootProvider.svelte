@@ -1,14 +1,15 @@
 <script lang="ts">
   import { FloatingPanel } from '@ark-ui/svelte/floating-panel'
 
+  import { floatingPanel } from '@guillaumecatel/recipes/components/floating-panel'
+
   import { setFloatingPanelVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends FloatingPanel.RootProviderProps {}
 
   let { children, ...props }: Props = $props()
 
-  const slots = styles()
+  const slots = floatingPanel()
 
   setFloatingPanelVariants({ slots })
 </script>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Timer } from '@ark-ui/svelte/timer'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useTimerVariants } from './context'
 

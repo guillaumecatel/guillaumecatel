@@ -1,12 +1,12 @@
 <script lang="ts">
   import { PinInput } from '@ark-ui/svelte/pin-input'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { pinInput } from '@guillaumecatel/recipes/components/pin-input'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setPinInputVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends PinInput.RootProps, VariantProps<typeof styles> {}
+  interface Props extends PinInput.RootProps, VariantProps<typeof pinInput> {}
 
   let {
     ref = $bindable(null),
@@ -20,7 +20,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(pinInput({ size }))
 
   setPinInputVariants({
     get slots() {

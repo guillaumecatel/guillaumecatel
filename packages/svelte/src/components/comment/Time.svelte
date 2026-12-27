@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLTimeAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * When the comment was posted. Show a relative time ("2 h ago") and give
@@ -25,7 +25,7 @@
 <time
   data-component="Comment.Time"
   bind:this={ref}
-  class={cx(styles().time(), className)}
+  class={cx(comment().time(), className)}
   {...props}
 >
   {@render children?.()}

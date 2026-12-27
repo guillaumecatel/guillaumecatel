@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { listbox } from '@guillaumecatel/recipes/components/listbox'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof listbox>
 
 export const [getListboxVariants, setListboxVariants] = createContext<{
   readonly slots: Slots

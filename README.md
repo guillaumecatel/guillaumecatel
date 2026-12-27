@@ -21,7 +21,8 @@ performance, SEO, and code that AI agents can work with.
 | Workspace                                                                | What it is                                                                                                       |
 | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | [`packages/design-tokens`](./packages/design-tokens)                     | [DTCG](https://www.designtokens.org/) tokens built into CSS variables, a strict Tailwind v4 theme and JavaScript |
-| [`packages/svelte`](./packages/svelte)                                   | Svelte 5 components on top of [Ark UI](https://ark-ui.com), styled only with tokens                              |
+| [`packages/recipes`](./packages/recipes)                                 | The looks of the components, for any framework: Tailwind recipes styled only with tokens                         |
+| [`packages/svelte`](./packages/svelte)                                   | Svelte 5 components on top of [Ark UI](https://ark-ui.com), which take their look from the recipes               |
 | [`packages/fonts`](./packages/fonts)                                     | Self-hosted font files, generated `@font-face` stylesheets and a typed manifest                                  |
 | [`packages/motion`](./packages/motion)                                   | Animations and timelines for any framework, on [anime.js](https://animejs.com), at the pace of the tokens        |
 | [`packages/tsconfigs`](./packages/tsconfigs)                             | Shared TypeScript presets                                                                                        |

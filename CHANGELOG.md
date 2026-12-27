@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The looks of the components are in a package of their own, `packages/recipes`,
+  that a library for another framework can read. `bun run gen` writes the recipe of
+  a new component there
+- The report of the token changes in a pull request names the recipes that read each
+  token: it only read the shared ones
 - Biome orders the imports in five blocks: external packages, `@guillaumecatel/*`,
   the aliases `#/…`, relative paths, stylesheets. VS Code only runs Biome on save,
   no longer the organizers of TypeScript, Astro and Svelte

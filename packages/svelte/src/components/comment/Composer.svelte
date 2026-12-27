@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLFormAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * Form to write a comment or a reply: a field and its `ComposerActions`.
@@ -36,7 +36,7 @@
 <form
   data-component="Comment.Composer"
   bind:this={ref}
-  class={cx(styles().composer(), className)}
+  class={cx(comment().composer(), className)}
   onkeydown={(event) => {
     onkeydown?.(event)
     if (!event.defaultPrevented) sendOnShortcut(event)

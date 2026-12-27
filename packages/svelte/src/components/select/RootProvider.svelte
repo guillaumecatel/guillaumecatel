@@ -4,15 +4,15 @@
 >
   import type { CollectionItem } from '@ark-ui/svelte/collection'
   import { Select } from '@ark-ui/svelte/select'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { select } from '@guillaumecatel/recipes/components/select'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setSelectVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends Select.RootProviderProps<T>,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof select> {}
 
   let {
     ref = $bindable(null),
@@ -22,7 +22,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(select({ size }))
 
   setSelectVariants({
     get slots() {
