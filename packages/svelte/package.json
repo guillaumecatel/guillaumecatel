@@ -69,6 +69,21 @@
       "svelte": "./src/components/checkbox/index.ts",
       "default": "./src/components/checkbox/index.ts"
     },
+    "./components/checkbox-field": {
+      "types": "./src/components/checkbox-field/index.ts",
+      "svelte": "./src/components/checkbox-field/index.ts",
+      "default": "./src/components/checkbox-field/index.ts"
+    },
+    "./components/checkbox-group-field": {
+      "types": "./src/components/checkbox-group-field/index.ts",
+      "svelte": "./src/components/checkbox-group-field/index.ts",
+      "default": "./src/components/checkbox-group-field/index.ts"
+    },
+    "./components/code-field": {
+      "types": "./src/components/code-field/index.ts",
+      "svelte": "./src/components/code-field/index.ts",
+      "default": "./src/components/code-field/index.ts"
+    },
     "./components/collapsible": {
       "types": "./src/components/collapsible/index.ts",
       "svelte": "./src/components/collapsible/index.ts",
@@ -204,6 +219,11 @@
       "svelte": "./src/components/navigation-menu/index.ts",
       "default": "./src/components/navigation-menu/index.ts"
     },
+    "./components/number-field": {
+      "types": "./src/components/number-field/index.ts",
+      "svelte": "./src/components/number-field/index.ts",
+      "default": "./src/components/number-field/index.ts"
+    },
     "./components/number-input": {
       "types": "./src/components/number-input/index.ts",
       "svelte": "./src/components/number-input/index.ts",
@@ -259,6 +279,11 @@
       "svelte": "./src/components/section/index.ts",
       "default": "./src/components/section/index.ts"
     },
+    "./components/segment-field": {
+      "types": "./src/components/segment-field/index.ts",
+      "svelte": "./src/components/segment-field/index.ts",
+      "default": "./src/components/segment-field/index.ts"
+    },
     "./components/segment-group": {
       "types": "./src/components/segment-group/index.ts",
       "svelte": "./src/components/segment-group/index.ts",
@@ -268,6 +293,11 @@
       "types": "./src/components/select/index.ts",
       "svelte": "./src/components/select/index.ts",
       "default": "./src/components/select/index.ts"
+    },
+    "./components/select-field": {
+      "types": "./src/components/select-field/index.ts",
+      "svelte": "./src/components/select-field/index.ts",
+      "default": "./src/components/select-field/index.ts"
     },
     "./components/separator": {
       "types": "./src/components/separator/index.ts",
@@ -283,6 +313,11 @@
       "types": "./src/components/slider/index.ts",
       "svelte": "./src/components/slider/index.ts",
       "default": "./src/components/slider/index.ts"
+    },
+    "./components/slider-field": {
+      "types": "./src/components/slider-field/index.ts",
+      "svelte": "./src/components/slider-field/index.ts",
+      "default": "./src/components/slider-field/index.ts"
     },
     "./components/spinner": {
       "types": "./src/components/spinner/index.ts",
@@ -309,6 +344,11 @@
       "svelte": "./src/components/switch/index.ts",
       "default": "./src/components/switch/index.ts"
     },
+    "./components/switch-field": {
+      "types": "./src/components/switch-field/index.ts",
+      "svelte": "./src/components/switch-field/index.ts",
+      "default": "./src/components/switch-field/index.ts"
+    },
     "./components/table": {
       "types": "./src/components/table/index.ts",
       "svelte": "./src/components/table/index.ts",
@@ -329,10 +369,20 @@
       "svelte": "./src/components/text/index.ts",
       "default": "./src/components/text/index.ts"
     },
+    "./components/text-field": {
+      "types": "./src/components/text-field/index.ts",
+      "svelte": "./src/components/text-field/index.ts",
+      "default": "./src/components/text-field/index.ts"
+    },
     "./components/textarea": {
       "types": "./src/components/textarea/index.ts",
       "svelte": "./src/components/textarea/index.ts",
       "default": "./src/components/textarea/index.ts"
+    },
+    "./components/textarea-field": {
+      "types": "./src/components/textarea-field/index.ts",
+      "svelte": "./src/components/textarea-field/index.ts",
+      "default": "./src/components/textarea-field/index.ts"
     },
     "./components/timer": {
       "types": "./src/components/timer/index.ts",
@@ -414,6 +464,11 @@
       "types": "./src/utilities/headroom/index.ts",
       "svelte": "./src/utilities/headroom/index.ts",
       "default": "./src/utilities/headroom/index.ts"
+    },
+    "./utilities/icons": {
+      "types": "./src/utilities/icons/index.ts",
+      "svelte": "./src/utilities/icons/index.ts",
+      "default": "./src/utilities/icons/index.ts"
     },
     "./utilities/locale": {
       "types": "./src/utilities/locale/index.ts",
