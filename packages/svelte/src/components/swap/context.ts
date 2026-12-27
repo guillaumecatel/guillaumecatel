@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { swap } from '@guillaumecatel/recipes/components/swap'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof swap>
 
 export const [getSwapVariants, setSwapVariants] = createContext<{
   readonly slots: Slots

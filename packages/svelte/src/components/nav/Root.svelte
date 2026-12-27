@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { nav } from '@guillaumecatel/recipes/components/nav'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -23,7 +23,7 @@
   data-component="Nav.Root"
   bind:this={ref}
   aria-label={label}
-  class={cx(styles().root(), className)}
+  class={cx(nav().root(), className)}
   {...props}
 >
   {@render children?.()}

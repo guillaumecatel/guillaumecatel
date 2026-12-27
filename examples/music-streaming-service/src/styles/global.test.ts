@@ -6,7 +6,13 @@ const SRC = new URL('..', import.meta.url).pathname
 const MODULE =
   /@guillaumecatel\/svelte\/((?:components|layout|utilities)\/[a-z-]+)/g
 const SOURCE =
-  /@source "\.\.\/\.\.\/node_modules\/@guillaumecatel\/svelte\/src\/([a-z-/]+)";/g
+  /@source "\.\.\/\.\.\/node_modules\/@guillaumecatel\/recipes\/src\/([a-z-/]+)\.ts";/g
+const RECIPE =
+  /@guillaumecatel\/recipes\/((?:components|layout|utilities)\/[a-z-]+)/g
+const LIBRARY = new URL(
+  '../../node_modules/@guillaumecatel/svelte/src/',
+  import.meta.url,
+).pathname
 
 /** The design system's modules imported by the app's files. */
 const imported = () => {
@@ -22,13 +28,29 @@ const imported = () => {
   return [...modules].sort()
 }
 
-/** The modules Tailwind reads the classes of. */
+/**
+ * The recipes of these modules. A module without a look of its own (`locale`)
+ * has none; one that wraps another (`inline` over `stack`) needs its recipe.
+ */
+const recipes = () => {
+  const names = new Set<string>()
+  const visit = (module: string) => {
+    for (const file of new Glob('*.{svelte,ts}').scanSync(LIBRARY + module)) {
+      const source = readFileSync(`${LIBRARY}${module}/${file}`, 'utf8')
+      for (const [, name] of source.matchAll(RECIPE)) names.add(name)
+      for (const [, sibling] of source.matchAll(/'\.\.\/([a-z-]+)\//g)) {
+        visit(`${module.split('/')[0]}/${sibling}`)
+      }
+    }
+  }
+  for (const module of imported()) visit(module)
+  return [...names].sort()
+}
+
+/** The recipes Tailwind reads the classes of. */
 const sourced = () => {
   const css = readFileSync(new URL('global.css', import.meta.url), 'utf8')
-  return [...css.matchAll(SOURCE)]
-    .map(([, path]) => path)
-    .filter((path) => path !== 'recipes' && path !== 'utils')
-    .sort()
+  return [...css.matchAll(SOURCE)].map(([, path]) => path).sort()
 }
 
 describe('islands', () => {
@@ -54,7 +76,7 @@ describe('islands', () => {
 })
 
 describe('global.css', () => {
-  test('reads the classes of every module the app imports, and no other', () => {
-    expect(sourced()).toEqual(imported())
+  test('reads the recipe of every module the app imports, and no other', () => {
+    expect(sourced()).toEqual(recipes())
   })
 })

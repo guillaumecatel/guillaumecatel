@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Splitter } from '@ark-ui/svelte/splitter'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { splitter } from '@guillaumecatel/recipes/components/splitter'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setSplitterVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Splitter.RootProps {}
 
@@ -19,7 +20,7 @@
   // proxy) is not mutated while the machine derives its props.
   const panels = $derived(props.panels && [...props.panels])
 
-  const slots = styles()
+  const slots = splitter()
 
   setSplitterVariants({ slots })
 </script>

@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { table } from '@guillaumecatel/recipes/components/table'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends HTMLAttributes<HTMLElement>,
-      Pick<VariantProps<typeof styles>, 'captionHidden'> {
+      Pick<VariantProps<typeof table>, 'captionHidden'> {
     ref?: HTMLElement | null
   }
 
@@ -19,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const classes = $derived(cx(styles({ captionHidden }).caption(), className))
+  const classes = $derived(cx(table({ captionHidden }).caption(), className))
 </script>
 
 <caption

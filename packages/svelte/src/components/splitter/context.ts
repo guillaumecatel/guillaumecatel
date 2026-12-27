@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { splitter } from '@guillaumecatel/recipes/components/splitter'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof splitter>
 
 export const [getSplitterVariants, setSplitterVariants] = createContext<{
   readonly slots: Slots

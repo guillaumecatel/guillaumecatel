@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
+  import { visuallyHidden } from '@guillaumecatel/recipes/utilities/visually-hidden'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -23,7 +23,7 @@
   data-component="VisuallyHidden.Root"
   this={as}
   bind:this={ref}
-  class={cx(styles(), className)}
+  class={cx(visuallyHidden(), className)}
   {...props}
 >
   {@render children?.()}

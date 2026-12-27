@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { checkbox } from '@guillaumecatel/recipes/components/checkbox'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof checkbox>
 
 export const [getCheckboxVariants, setCheckboxVariants] = createContext<{
   readonly slots: Slots

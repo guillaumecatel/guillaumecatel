@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLTimeAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { chat } from '@guillaumecatel/recipes/components/chat'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** When a message was sent: the time shown, the exact one in `datetime`. */
   interface Props extends HTMLTimeAttributes {
@@ -22,7 +22,7 @@
 <time
   data-component="Chat.Time"
   bind:this={ref}
-  class={cx(styles().time(), className)}
+  class={cx(chat().time(), className)}
   {...props}
 >
   {@render children?.()}

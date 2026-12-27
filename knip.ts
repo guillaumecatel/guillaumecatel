@@ -34,6 +34,8 @@ const config: KnipConfig = {
     },
     // template:if part:tonal
     'examples/music-streaming-service': {
+      // Read by Tailwind only (`@source` in `src/styles/global.css`).
+      ignoreDependencies: ['@guillaumecatel/recipes'],
       ignoreUnresolved: [MESSAGES],
     },
     // template:end

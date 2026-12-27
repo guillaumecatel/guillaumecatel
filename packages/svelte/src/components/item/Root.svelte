@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { item } from '@guillaumecatel/recipes/components/item'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends HTMLAttributes<HTMLElement>,
-      Pick<VariantProps<typeof styles>, 'interactive' | 'current' | 'padding'> {
+      Pick<VariantProps<typeof item>, 'interactive' | 'current' | 'padding'> {
     ref?: HTMLElement | null
     /** Rendered element. */
     as?: 'div' | 'li' | 'article'
@@ -25,7 +24,7 @@
   }: Props = $props()
 
   const classes = $derived(
-    cx(styles({ interactive, current, padding }).root(), className),
+    cx(item({ interactive, current, padding }).root(), className),
   )
 </script>
 

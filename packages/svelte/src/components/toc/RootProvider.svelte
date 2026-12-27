@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Toc } from '@ark-ui/svelte/toc'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { toc } from '@guillaumecatel/recipes/components/toc'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setTocVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Toc.RootProviderProps {}
 
@@ -14,7 +15,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = toc()
 
   setTocVariants({ slots })
 </script>

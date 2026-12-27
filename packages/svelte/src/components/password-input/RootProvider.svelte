@@ -1,14 +1,14 @@
 <script lang="ts">
   import { PasswordInput } from '@ark-ui/svelte/password-input'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { passwordInput } from '@guillaumecatel/recipes/components/password-input'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setPasswordInputVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends PasswordInput.RootProviderProps,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof passwordInput> {}
 
   let {
     ref = $bindable(null),
@@ -18,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(passwordInput({ size }))
 
   setPasswordInputVariants({
     get slots() {

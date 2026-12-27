@@ -1,0 +1,46 @@
+{
+  "name": "@guillaumecatel/recipes",
+  "version": "0.1.1",
+  "description": "Tailwind recipes of the design system, for the components of any framework: their slots, variants and classes, styled only with the design tokens.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/recipes#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
+    "directory": "packages/recipes"
+  },
+  "files": [
+    "lib",
+    "src"
+  ],
+  "exports": {
+    "./*": "./src/*.ts",
+    "./lib/*": "./lib/*.ts",
+    "./package.json": "./package.json",
+    "./shared": "./src/shared/index.ts",
+    "./shared/layout": "./src/shared/layout.ts"
+  },
+  "scripts": {
+    "check:styles": "bun scripts/check-styles.ts",
+    "clean": "shx rm -rf {node_modules,.turbo,coverage}",
+    "test": "bun test && bun run check:styles",
+    "test:unit": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "tailwind-variants": "4.1.0"
+  },
+  "devDependencies": {
+    "@guillaumecatel/tsconfigs": "workspace:*",
+    "@types/bun": "1.4.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

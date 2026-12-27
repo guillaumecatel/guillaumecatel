@@ -5,6 +5,7 @@ const reports = {
   'design-tokens': 'packages/design-tokens/coverage/lcov.info',
   fonts: 'packages/fonts/coverage/lcov.info',
   motion: 'packages/motion/coverage/lcov.info',
+  recipes: 'packages/recipes/coverage/lcov.info',
   'svelte-unit': 'packages/svelte/coverage/lcov.info',
   'svelte-components': 'apps/storybook/coverage/lcov.info',
   'figma-plugin': 'apps/figma-plugin/coverage/lcov.info', // template:only part:figma-plugin

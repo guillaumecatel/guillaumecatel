@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import type { InputVariants } from '../../recipes'
-  import { styles } from './styles'
+  import { input } from '@guillaumecatel/recipes/components/input'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
+  import type { InputVariants } from '@guillaumecatel/recipes/shared'
 
   interface Props
     extends Omit<HTMLInputAttributes, 'size' | 'height'>,
@@ -25,6 +25,6 @@
   data-component="Input.Root"
   bind:this={ref}
   bind:value
-  class={cx(styles({ size, variant }), className)}
+  class={cx(input({ size, variant }), className)}
   {...props}
 >

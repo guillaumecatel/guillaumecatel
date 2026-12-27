@@ -1,9 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import * as layout from '../../recipes/layout'
-  import { withBase } from '../../utils/defaults'
+  import { stack } from '@guillaumecatel/recipes/layout/stack'
+  import { withBase } from '@guillaumecatel/recipes/lib/defaults'
   import {
     type Align,
     align as alignCss,
@@ -15,13 +14,14 @@
     type LayoutElement,
     type Space,
     space,
-  } from '../../utils/layout'
+  } from '@guillaumecatel/recipes/lib/layout'
   import {
     mergeVariables,
     type Responsive,
     responsiveVariable,
-  } from '../../utils/responsive'
-  import { styles } from './styles'
+  } from '@guillaumecatel/recipes/lib/responsive'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
+  import * as layout from '@guillaumecatel/recipes/shared/layout'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -77,7 +77,7 @@
   data-component="Stack.Root"
   this={as}
   bind:this={ref}
-  class={cx(styles({ wrap }), variables.classes, className)}
+  class={cx(stack({ wrap }), variables.classes, className)}
   style={joinStyle(variables.style, style)}
   {...props}
 >

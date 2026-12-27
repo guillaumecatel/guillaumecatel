@@ -1,14 +1,13 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import type { LayoutElement } from '../../utils/layout'
-  import { styles } from './styles'
+  import { container } from '@guillaumecatel/recipes/layout/container'
+  import type { LayoutElement } from '@guillaumecatel/recipes/lib/layout'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends HTMLAttributes<HTMLElement>,
-      VariantProps<typeof styles> {
+      VariantProps<typeof container> {
     ref?: HTMLElement | null
     /** Rendered element. */
     as?: LayoutElement
@@ -29,7 +28,7 @@
   data-component="Container.Root"
   this={as}
   bind:this={ref}
-  class={cx(styles({ width, gutter }), className)}
+  class={cx(container({ width, gutter }), className)}
   {...props}
 >
   {@render children?.()}

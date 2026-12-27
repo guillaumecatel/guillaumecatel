@@ -1,12 +1,12 @@
 <script lang="ts">
   import { TagsInput } from '@ark-ui/svelte/tags-input'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { tagsInput } from '@guillaumecatel/recipes/components/tags-input'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setTagsInputVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends TagsInput.RootProps, VariantProps<typeof styles> {}
+  interface Props extends TagsInput.RootProps, VariantProps<typeof tagsInput> {}
 
   let {
     ref = $bindable(null),
@@ -18,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(tagsInput({ size }))
 
   setTagsInputVariants({
     get slots() {

@@ -44,7 +44,7 @@
       "devDependencies": {
         "@figma/plugin-typings": "1.143.0",
         "@guillaumecatel/design-tokens": "workspace:*",
-        "@guillaumecatel/svelte": "workspace:*",
+        "@guillaumecatel/recipes": "workspace:*",
         "@guillaumecatel/tsconfigs": "workspace:*",
         "@types/bun": "1.4.5",
         "typescript": "6.0.3",
@@ -57,6 +57,7 @@
         "@guillaumecatel/design-tokens": "workspace:*",
         "@guillaumecatel/fonts": "workspace:*",
         "@guillaumecatel/motion": "workspace:*",
+        "@guillaumecatel/recipes": "workspace:*",
         "@guillaumecatel/svelte": "workspace:*",
       },
       "devDependencies": {
@@ -97,6 +98,7 @@
         "@guillaumecatel/design-tokens": "workspace:*",
         "@guillaumecatel/fonts": "workspace:*",
         "@guillaumecatel/motion": "workspace:*",
+        "@guillaumecatel/recipes": "workspace:*",
         "@guillaumecatel/svelte": "workspace:*",
         "@lucide/svelte": "1.91.0",
         "astro": "7.5.1",
@@ -156,25 +158,39 @@
         "typescript": "6.0.3",
       },
     },
-    "packages/svelte": {
-      "name": "@guillaumecatel/svelte",
+    "packages/recipes": {
+      "name": "@guillaumecatel/recipes",
       "version": "0.1.1",
       "dependencies": {
-        "@ark-ui/svelte": "5.25.4",
         "@guillaumecatel/design-tokens": "workspace:*",
         "tailwind-variants": "4.1.0",
       },
       "devDependencies": {
         "@guillaumecatel/tsconfigs": "workspace:*",
         "@types/bun": "1.4.5",
-        "svelte": "5.61.0",
-        "svelte-check": "4.8.0",
         "tailwindcss": "4.3.5",
         "typescript": "6.0.3",
       },
       "peerDependencies": {
-        "svelte": "^5.59.2",
         "tailwindcss": "^4.3.5",
+      },
+    },
+    "packages/svelte": {
+      "name": "@guillaumecatel/svelte",
+      "version": "0.1.1",
+      "dependencies": {
+        "@ark-ui/svelte": "5.25.4",
+        "@guillaumecatel/recipes": "workspace:*",
+      },
+      "devDependencies": {
+        "@guillaumecatel/tsconfigs": "workspace:*",
+        "@types/bun": "1.4.5",
+        "svelte": "5.61.0",
+        "svelte-check": "4.8.0",
+        "typescript": "6.0.3",
+      },
+      "peerDependencies": {
+        "svelte": "^5.59.2",
       },
     },
     "packages/tsconfigs": {
@@ -483,6 +499,8 @@
     "@guillaumecatel/motion": ["@guillaumecatel/motion@workspace:packages/motion"],
 
     "@guillaumecatel/music-streaming-service-example": ["@guillaumecatel/music-streaming-service-example@workspace:examples/music-streaming-service"],
+
+    "@guillaumecatel/recipes": ["@guillaumecatel/recipes@workspace:packages/recipes"],
 
     "@guillaumecatel/storybook": ["@guillaumecatel/storybook@workspace:apps/storybook"],
 
@@ -2159,6 +2177,8 @@
     "@guillaumecatel/music-streaming-service-example/svelte-check": ["svelte-check@4.8.0", "", { "dependencies": { "@jridgewell/trace-mapping": "^0.3.25", "@sveltejs/load-config": "^0.2.4", "chokidar": "^4.0.1", "fdir": "^6.2.0", "picocolors": "^1.0.0", "sade": "^1.7.4" }, "peerDependencies": { "svelte": "^4.0.0 || ^5.0.0", "typescript": "^5.0.0 || ^6.0.0 || ^7.1.0" }, "bin": { "svelte-check": "bin/svelte-check" } }, "sha512-ODLTE5asl7FuWP3C6pKnsYCaf+oGia/aMTVTFFH4prVHU+CKjKTNekdailb4ct8GWjMJJmacVEmyp7G59NaHdg=="],
 
     "@guillaumecatel/music-streaming-service-example/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
+
+    "@guillaumecatel/recipes/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "@guillaumecatel/storybook/svelte-check": ["svelte-check@4.8.0", "", { "dependencies": { "@jridgewell/trace-mapping": "^0.3.25", "@sveltejs/load-config": "^0.2.4", "chokidar": "^4.0.1", "fdir": "^6.2.0", "picocolors": "^1.0.0", "sade": "^1.7.4" }, "peerDependencies": { "svelte": "^4.0.0 || ^5.0.0", "typescript": "^5.0.0 || ^6.0.0 || ^7.1.0" }, "bin": { "svelte-check": "bin/svelte-check" } }, "sha512-ODLTE5asl7FuWP3C6pKnsYCaf+oGia/aMTVTFFH4prVHU+CKjKTNekdailb4ct8GWjMJJmacVEmyp7G59NaHdg=="],
 

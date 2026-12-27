@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Carousel } from '@ark-ui/svelte/carousel'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useCarouselVariants } from './context'
 

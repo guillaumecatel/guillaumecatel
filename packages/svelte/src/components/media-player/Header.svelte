@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { mediaPlayer } from '@guillaumecatel/recipes/components/media-player'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useMediaPlayer } from './context'
-  import { styles } from './styles'
 
   /** What plays: its `Artwork` and its `Info`. Over the top of the video in the `overlay` variant, hidden with the controls. */
   interface Props extends HTMLAttributes<HTMLDivElement> {
@@ -18,7 +19,9 @@
   }: Props = $props()
 
   const player = useMediaPlayer()
-  const slots = $derived(styles({ variant: player.variant, size: player.size }))
+  const slots = $derived(
+    mediaPlayer({ variant: player.variant, size: player.size }),
+  )
 </script>
 
 <div

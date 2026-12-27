@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useCardVariants } from './context'
 

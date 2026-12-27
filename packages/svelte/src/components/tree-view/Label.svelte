@@ -1,6 +1,7 @@
 <script lang="ts">
   import { TreeView } from '@ark-ui/svelte/tree-view'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useTreeViewVariants } from './context'
 

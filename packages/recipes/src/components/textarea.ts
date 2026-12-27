@@ -1,0 +1,1 @@
+export { textarea } from '../shared'

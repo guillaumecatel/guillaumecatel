@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { drawer } from '@guillaumecatel/recipes/components/drawer'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof drawer>
 
 export const [getDrawerVariants, setDrawerVariants] = createContext<{
   readonly slots: Slots

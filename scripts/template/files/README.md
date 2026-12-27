@@ -7,6 +7,7 @@ A design system, its components and the applications built with them.
 | Workspace                                                                | What it is                                                      |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------- |
 | [`packages/design-tokens`](./packages/design-tokens)                     | Colors, type, spacing and motion, built into CSS and JavaScript |
+| [`packages/recipes`](./packages/recipes)                                 | Looks of the components, for any framework                      |
 | [`packages/svelte`](./packages/svelte)                                   | Accessible Svelte 5 components, styled only with the tokens     |
 | [`packages/fonts`](./packages/fonts)                                     | Self-hosted fonts                                               |
 | [`packages/motion`](./packages/motion)                                   | Animations and timelines, at the pace of the tokens             |

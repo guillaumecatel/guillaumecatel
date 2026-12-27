@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { pinInput } from '@guillaumecatel/recipes/components/pin-input'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof pinInput>
 
 export const [getPinInputVariants, setPinInputVariants] = createContext<{
   readonly slots: Slots

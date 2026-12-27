@@ -37,11 +37,8 @@ const modulesIn = (folder: string) =>
     )
     .map((entry) => join(folder, entry.name))
 
-// The recipes, then the components, layout components and utilities
-// (`src/<group>/<name>`).
-const modules = ['', 'components', 'layout', 'utilities']
-  .flatMap(modulesIn)
-  .sort()
+// The components, layout components and utilities (`src/<group>/<name>`).
+const modules = ['components', 'layout', 'utilities'].flatMap(modulesIn).sort()
 
 const exports = exportsMap(modules)
 

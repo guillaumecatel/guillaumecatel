@@ -6,13 +6,13 @@
   import Volume2Icon from '@lucide/svelte/icons/volume-2'
   import VolumeXIcon from '@lucide/svelte/icons/volume-x'
 
+  import { focusRing } from '@guillaumecatel/recipes/shared'
   import * as Avatar from '@guillaumecatel/svelte/components/avatar'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Field from '@guillaumecatel/svelte/components/field'
   import * as Slider from '@guillaumecatel/svelte/components/slider'
   import * as Toggle from '@guillaumecatel/svelte/components/toggle'
   import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
-  import { focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

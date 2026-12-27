@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Steps } from '@ark-ui/svelte/steps'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useStepsVariants } from './context'
 

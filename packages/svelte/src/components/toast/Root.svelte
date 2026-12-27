@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Toast } from '@ark-ui/svelte/toast'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { toast } from '@guillaumecatel/recipes/components/toast'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setToastVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Toast.RootProps {}
 
@@ -14,7 +15,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = toast()
 
   setToastVariants({ slots })
 </script>

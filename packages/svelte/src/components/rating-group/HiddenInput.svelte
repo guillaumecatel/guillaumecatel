@@ -1,6 +1,7 @@
 <script lang="ts">
   import { RatingGroup } from '@ark-ui/svelte/rating-group'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useRatingGroupVariants } from './context'
 

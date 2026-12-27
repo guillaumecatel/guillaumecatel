@@ -1,12 +1,14 @@
 <script lang="ts">
   import { RadioGroup } from '@ark-ui/svelte/radio-group'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { radioGroup } from '@guillaumecatel/recipes/components/radio-group'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setRadioGroupVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends RadioGroup.RootProps, VariantProps<typeof styles> {}
+  interface Props
+    extends RadioGroup.RootProps,
+      VariantProps<typeof radioGroup> {}
 
   let {
     ref = $bindable(null),
@@ -17,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(radioGroup({ size }))
 
   setRadioGroupVariants({
     get slots() {

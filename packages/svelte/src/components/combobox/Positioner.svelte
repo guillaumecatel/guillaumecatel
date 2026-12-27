@@ -1,7 +1,8 @@
 <script lang="ts">
   import { Combobox } from '@ark-ui/svelte/combobox'
   import type { ComponentProps } from 'svelte'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useComboboxVariants } from './context'
 

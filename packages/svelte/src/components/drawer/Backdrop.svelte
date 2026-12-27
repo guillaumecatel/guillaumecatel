@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Drawer } from '@ark-ui/svelte/drawer'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useDrawerVariants } from './context'
 

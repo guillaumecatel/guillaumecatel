@@ -1,5 +1,5 @@
 /**
- * Avatar: `avatar/styles.ts` of `@guillaumecatel/svelte`, with its fallback
+ * Avatar: `components/avatar` of `@guillaumecatel/recipes`, with its fallback
  * (initials). An image goes in the fill of the root.
  */
 import { property } from '../draw'

@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
+  import { headroom } from '@guillaumecatel/recipes/utilities/headroom'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -102,7 +102,7 @@
   bind:this={ref}
   data-state={visible ? 'visible' : 'hidden'}
   data-scrolled={scrolled || undefined}
-  class={cx(styles(), className)}
+  class={cx(headroom(), className)}
   style:top="{offset}px"
   onfocusin={(event: FocusEvent & { currentTarget: HTMLElement }) => {
     // The keyboard reaches it while out of view: bring it back.

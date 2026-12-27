@@ -1,12 +1,12 @@
 <script lang="ts">
   import { Editable } from '@ark-ui/svelte/editable'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { editable } from '@guillaumecatel/recipes/components/editable'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setEditableVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends Editable.RootProps, VariantProps<typeof styles> {}
+  interface Props extends Editable.RootProps, VariantProps<typeof editable> {}
 
   let {
     ref = $bindable(null),
@@ -18,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(editable({ size }))
 
   setEditableVariants({
     get slots() {

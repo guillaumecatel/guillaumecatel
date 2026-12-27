@@ -1,0 +1,10 @@
+telemetry = false
+
+[test]
+# Unit tests of the rules of the style check (`scripts/lib`) and of the helpers (`lib`).
+root = "."
+coverage = true
+coverageThreshold = { lines = 0.9, functions = 0.9 }
+coverageSkipTestFiles = true
+coverageReporter = ['text', 'lcov']
+coverageDir = 'coverage'

@@ -1,14 +1,13 @@
 <script lang="ts">
   import type { HTMLThAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { table } from '@guillaumecatel/recipes/components/table'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends Omit<HTMLThAttributes, 'align'>,
       Pick<
-        VariantProps<typeof styles>,
+        VariantProps<typeof table>,
         'align' | 'fit' | 'hideBelow' | 'truncate'
       > {
     ref?: HTMLTableCellElement | null
@@ -27,7 +26,7 @@
   }: Props = $props()
 
   const classes = $derived(
-    cx(styles({ align, fit, hideBelow, truncate }).headerCell(), className),
+    cx(table({ align, fit, hideBelow, truncate }).headerCell(), className),
   )
 </script>
 

@@ -9,10 +9,10 @@ The Bun figure covers only files loaded by its unit tests.
 Svelte 5 component library of the design system.
 
 Components wrap [Ark UI](https://ark-ui.com/docs/overview/introduction) headless
-primitives: Ark UI owns behavior, state and accessibility, this package adds the
-design system styles and a consistent API. Every style comes from
-[`@guillaumecatel/design-tokens`](../design-tokens): changing a token restyles the
-components, in every theme.
+primitives: Ark UI owns behavior, state and accessibility, this package adds a
+consistent API and the looks of [`@guillaumecatel/recipes`](../recipes). Every style
+comes from [`@guillaumecatel/design-tokens`](../design-tokens): changing a token
+restyles the components, in every theme.
 
 ## Package status
 
@@ -31,25 +31,24 @@ Add it to another workspace package with:
 ```
 
 `svelte` (`^5.59.2`) is a peer dependency. The application must load the
-design tokens' Tailwind theme and scan the components:
+design tokens' Tailwind theme and scan the recipes, where the classes are (add
+`@guillaumecatel/recipes` to its dependencies too):
 
 ```css
 @import "@guillaumecatel/design-tokens/tailwind.css";
-@source "../node_modules/@guillaumecatel/svelte";
+@source "../node_modules/@guillaumecatel/recipes/src";
 ```
 
 ## Scripts
 
 - `bun run typecheck` — run `svelte-check`.
-- `bun run test` — unit tests of the scripts, export map check and style check
-  (see [Styling rules](#styling-rules)).
-- `bun run test:unit` — unit tests of the style and export rules
-  (`scripts/lib`) only.
+- `bun run test` — unit tests of the scripts and export map check.
+- `bun run test:unit` — unit tests (`scripts/lib`) only.
 - `bun run sync:exports` — regenerate the `exports` map from `src/`.
 
 Publishing it would mean adding a `svelte-package` build and pointing the
 `exports` to `dist/`: the components rely on nothing else from the monorepo
-than the design tokens.
+than the recipes and the design tokens.
 
 ## Icons
 
@@ -75,8 +74,8 @@ component anatomy. Modules live in the folder of their group in `src`, and
 their import path follows it: `src/components/button` is
 `@guillaumecatel/svelte/components/button`, `src/layout/box`
 `@guillaumecatel/svelte/layout/box`, `src/utilities/portal`
-`@guillaumecatel/svelte/utilities/portal`. The shared recipes are
-`@guillaumecatel/svelte/recipes`.
+`@guillaumecatel/svelte/utilities/portal`. Its look has the same path in
+[`@guillaumecatel/recipes`](../recipes).
 
 ```svelte
 <script lang="ts">
@@ -227,15 +226,14 @@ tokens set the default sizes; the size variables (`--shell-sidebar-size`,
 `<html>`, to restore stored sizes without a flash.
 
 Tailwind only generates the classes written out in full in the sources, so a
-responsive prop has one of two shapes (`src/utils/responsive.ts`):
+responsive prop has one of two shapes (`lib/responsive.ts` of the recipes):
 
 - **One CSS property** (`gap`, padding, alignment, columns): one fixed class
   per breakpoint reads a CSS variable (`md:gap-(--layout-gap-md)`, listed in
-  `src/recipes/layout.ts`) that the component sets inline
+  `src/shared/layout.ts` of the recipes) that the component sets inline
   (`--layout-gap-md: var(--ds-space-lg)`): `responsiveVariable()`.
 - **A bundle of properties** (`Heading` `size`, a typography style): the
-  component lists the class of every value at every breakpoint in its
-  `styles.ts` (a `ResponsiveClasses` map): `responsive()`.
+  recipe lists the class of every value at every breakpoint (a `ResponsiveClasses` map): `responsive()`.
 
 ## Navigation
 
@@ -275,7 +273,7 @@ are hidden from assistive technologies and pulse, still with reduced motion.
 Like the content components, its parts need no context: in Astro, a server
 island's fallback composes them with the layout components.
 
-Their parts need no context: each resolves its own slot of `styles.ts`, so
+Their parts need no context: each resolves its own slot of the recipe, so
 they also compose in an `.astro` file, where each component renders on its
 own. Clickable cards and rows use one overlay `Link` (in the title) instead of
 nesting links; actions sit above it (`z-(--ds-z-raised)`).
@@ -375,26 +373,18 @@ the theme's `color.media.*` (the colors around a video, whatever the theme).
 - Corners use a role (`rounded-control`, `rounded-surface`, `rounded-element`,
   `rounded-element-sm`, `rounded-full`) or a component token, never the radius
   scale (`rounded-md`).
-- Shared looks come from the recipes in `src/recipes` (also exported as
-  `@guillaumecatel/svelte/recipes`): `button`, `trigger`, `iconTrigger`,
-  `input`, `textarea`, `popover`, `listContent`, `listItem`, `backdrop`,
-  `label`, `helperText`, `errorText`…
+- Classes live in the recipes (`packages/recipes`), never in a component. Shared
+  looks come from `@guillaumecatel/recipes/shared`: `button`, `trigger`,
+  `iconTrigger`, `input`, `textarea`, `popoverSurface`, `listContent`, `listItem`,
+  `backdrop`, `label`, `helperText`, `errorText`…
 - States use the Ark UI data attributes (`data-[state=checked]:`,
   `data-highlighted:`, `data-disabled:`, `data-invalid:`).
 - Focus uses `focus-visible:focus-ring` (or `data-focus-visible:focus-ring`
   when Ark UI forwards focus to a hidden input).
 - Small controls use `target-min` so their hit area reaches 24px.
 
-`bun run check:styles` (`scripts/check-styles.ts`, rules in
-`scripts/lib/style-rules.ts`) enforces them: every class of
-`styles.ts` and the recipes must compile against the token theme (no typo, no
-removed token), arbitrary values cannot hard-code colors or lengths, CSS
-variables must be existing `--ds-*` tokens or Ark UI runtime variables, and
-numeric utilities (`opacity-50`, `z-10`) are rejected. It also resolves every
-recipe with every combination of variants and rejects two classes setting the
-same property in the same state (`border-transparent` + `border-accent-border`):
-`tailwind-variants/lite` does not merge classes, so the winner would depend on
-Tailwind's output order.
+`bun run check:styles` in `packages/recipes` enforces them: its README lists what
+it checks.
 
 ## Accessibility checklist
 
@@ -424,7 +414,7 @@ bun run gen  # then pick "svelte-component" and the Ark UI component
 
 It lists the Ark UI components not wrapped yet, reads their anatomy from the
 installed Ark UI sources, and writes the module (one wrapper per part,
-`styles.ts` with a `size` variant, `context.ts`, `index.ts`) following the
+`context.ts`, `index.ts`) and its recipe with a `size` variant following the
 conventions below, with a Storybook story skeleton (size control, accessibility
 checklist, play function) in `apps/storybook`. Then compose the anatomy in the
 story, add variants and play functions, and review the generated parts: a part
@@ -445,8 +435,8 @@ Every part follows the same contract, so new components should too:
   (`scripts/lib/parts.test.ts`) checks every part that renders an element.
 - **Bindable state** — roots forward every Ark UI `$bindable` prop (`open`,
   `checked`, `value`, `page`…) with `bind:`.
-- **Styles** — `styles.ts` declares one `tailwind-variants` slot per part and
-  the variants. The root (and the `RootProvider`) takes the variant props,
+- **Styles** — the recipe of the module (`packages/recipes`) declares one slot
+  per part and the variants. The root (and the `RootProvider`) takes the variant props,
   resolves the slots with `$derived` and shares them through the styles context
   in `context.ts` (a getter, so parts follow prop changes); parts read them with
   `use<Component>Variants()` and merge the user `class` with `cx()`.
@@ -455,7 +445,7 @@ Every part follows the same contract, so new components should too:
   take neither `class` nor `ref`.
 - **Parts outside the root** — parts rendered outside of their root
   (`Checkbox.Group`, `Drawer.Indent`, `Toast.Toaster`…) cannot read the styles
-  context: they resolve their own slots with `styles()`.
+  context: they resolve their own slots from the recipe.
 - **Parts without root** — an Astro page renders each component on its own,
   so a part written in an `.astro` file never sees its root's context. Parts
   whose styles do not depend on the root's variants fall back to the default

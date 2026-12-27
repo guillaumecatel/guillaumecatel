@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { chat } from '@guillaumecatel/recipes/components/chat'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** Who the conversation is with: avatar, name, presence, actions. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -19,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = chat()
 </script>
 
 <svelte:element

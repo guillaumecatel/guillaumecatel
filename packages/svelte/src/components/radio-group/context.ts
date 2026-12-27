@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { radioGroup } from '@guillaumecatel/recipes/components/radio-group'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof radioGroup>
 
 export const [getRadioGroupVariants, setRadioGroupVariants] = createContext<{
   readonly slots: Slots

@@ -436,14 +436,14 @@ jobs:
           cd packages/design-tokens
           bunx tz build
 
-      # Added, changed and removed tokens, and the components reading them,
+      # Added, changed and removed tokens, and the recipes reading them,
       # in the job summary of the pull request.
       - name: Report
         run: >
           bun packages/design-tokens/scripts/diff-tokens.ts
           "$RUNNER_TEMP/base/packages/design-tokens/dist"
           packages/design-tokens/dist
-          packages/svelte/src
+          packages/recipes/src
           >> "$GITHUB_STEP_SUMMARY"
 
   coverage-badges:

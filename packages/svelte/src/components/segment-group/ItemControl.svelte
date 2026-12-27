@@ -1,6 +1,7 @@
 <script lang="ts">
   import { SegmentGroup } from '@ark-ui/svelte/segment-group'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useSegmentGroupVariants } from './context'
 

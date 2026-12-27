@@ -1,14 +1,14 @@
 <script lang="ts">
   import { Progress } from '@ark-ui/svelte/progress'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { progress } from '@guillaumecatel/recipes/components/progress'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setProgressVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends Progress.RootProviderProps,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof progress> {}
 
   let {
     ref = $bindable(null),
@@ -19,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size, tone }))
+  const slots = $derived(progress({ size, tone }))
 
   setProgressVariants({
     get slots() {

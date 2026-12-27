@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { styles } from './styles'
+  import { shell } from '@guillaumecatel/recipes/layout/shell'
 
   /**
    * The handle of a resizable part (a window splitter, WAI-ARIA APG), on one
@@ -30,7 +30,7 @@
     label,
   }: Props = $props()
 
-  const slots = $derived(styles({ edge }))
+  const slots = $derived(shell({ edge }))
   const height = $derived(edge === 'top')
 
   let dragging = $state(false)

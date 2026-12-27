@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { mediaPlayer } from '@guillaumecatel/recipes/components/media-player'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useMediaPlayer } from './context'
-  import { styles } from './styles'
 
   /**
    * Title of what plays, which names the player (its region) for assistive
@@ -24,7 +25,9 @@
   }: Props = $props()
 
   const player = useMediaPlayer()
-  const slots = $derived(styles({ variant: player.variant, size: player.size }))
+  const slots = $derived(
+    mediaPlayer({ variant: player.variant, size: player.size }),
+  )
 </script>
 
 <svelte:element

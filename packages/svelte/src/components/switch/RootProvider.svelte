@@ -1,14 +1,14 @@
 <script lang="ts">
   import { Switch } from '@ark-ui/svelte/switch'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { switchRecipe } from '@guillaumecatel/recipes/components/switch'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setSwitchVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends Switch.RootProviderProps,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof switchRecipe> {}
 
   let {
     ref = $bindable(null),
@@ -18,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(switchRecipe({ size }))
 
   setSwitchVariants({
     get slots() {

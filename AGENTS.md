@@ -16,18 +16,19 @@ also work in a project without it.
 `guillaumecatel` is a Bun + Turborepo monorepo. At its center is a token-driven
 design system:
 
-| Workspace                          | What it is                                                                          |
-| ---------------------------------- | ----------------------------------------------------------------------------------- |
-| `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS |
-| `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with tokens                        |
-| `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                 |
-| `packages/motion`                  | Framework-agnostic animations and timelines on anime.js, paced by the tokens        |
-| `packages/tsconfigs`               | Shared TypeScript presets                                                           |
-| `apps/storybook`                   | Storybook 11: docs, tests in 6 schemes and 3 variants, visual baselines, i18n       |
-| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components   | <!-- template:only part:figma-plugin --> |
-| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components   | <!-- template:only part:tonal -->        |
-| `apps/cli`                         | `bunx guillaumecatel`: card in the terminal, creates projects from the template     | <!-- template:only repository -->        |
-| `turbo/generators`                 | `typescript-package` and `svelte-component` generators                              |
+| Workspace                          | What it is                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------ |
+| `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
+| `packages/recipes`                 | Looks of the components for any framework: Tailwind recipes, styled only with tokens |
+| `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with the recipes                    |
+| `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                  |
+| `packages/motion`                  | Framework-agnostic animations and timelines on anime.js, paced by the tokens         |
+| `packages/tsconfigs`               | Shared TypeScript presets                                                            |
+| `apps/storybook`                   | Storybook 11: docs, tests in 6 schemes and 3 variants, visual baselines, i18n        |
+| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components    | <!-- template:only part:figma-plugin --> |
+| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components    | <!-- template:only part:tonal -->        |
+| `apps/cli`                         | `bunx guillaumecatel`: card in the terminal, creates projects from the template      | <!-- template:only repository -->        |
+| `turbo/generators`                 | `typescript-package` and `svelte-component` generators                               |
 
 Each workspace has a README with the details: read it before changing that
 workspace.
@@ -63,7 +64,7 @@ After a build, the browser tests: `bun run test:e2e` in `examples/music-streamin
 - Components are styled with design tokens only: semantic utilities
   (`bg-surface`, `text-fg-muted`, `p-md`, `text-label-md`) and `--ds-*` CSS
   variables. No raw colors, lengths, numeric utilities or Tailwind palette;
-  `packages/svelte`: `bun run check:styles` enforces it.
+  `packages/recipes`: `bun run check:styles` enforces it.
 - A `text-<style>` utility sets the font family of its typography style: do not
   pair it with `font-sans`, `font-mono` or `font-display`.
 - A theme is an identity (`data-theme`), one folder of
@@ -103,9 +104,12 @@ After a build, the browser tests: `bun run test:e2e` in `examples/music-streamin
 ### Components
 
 - Follow the wrapper conventions of `packages/svelte/README.md` (props
-  extending Ark UI, bindable `ref` and state, `styles.ts` slots, context,
+  extending Ark UI, bindable `ref` and state, slots of the recipe, context,
   `data-component="<Name>.<Part>"` on the element of every part).
   Create new components with `bun run gen` → `svelte-component`.
+- The classes of a module live in its recipe
+  (`packages/recipes/src/<group>/<name>.ts`), exported under the name of the
+  module: never a class in a component, nor a framework in a recipe.
 - Components are icon-agnostic: they never import an icon set. Stories and
   examples use Lucide (`@lucide/svelte`).
 - Modules live in the folder of their group (`src/components/<name>`,

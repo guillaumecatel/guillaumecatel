@@ -1,9 +1,10 @@
 <script lang="ts">
   import { QrCode } from '@ark-ui/svelte/qr-code'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { qrCode } from '@guillaumecatel/recipes/components/qr-code'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setQrCodeVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends QrCode.RootProps {}
 
@@ -15,7 +16,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = qrCode()
 
   setQrCodeVariants({ slots })
 </script>

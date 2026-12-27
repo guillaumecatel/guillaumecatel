@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Field } from '@ark-ui/svelte/field'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useFieldVariants } from './context'
 

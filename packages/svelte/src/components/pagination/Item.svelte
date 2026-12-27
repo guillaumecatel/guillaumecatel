@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Pagination } from '@ark-ui/svelte/pagination'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { usePaginationVariants } from './context'
 

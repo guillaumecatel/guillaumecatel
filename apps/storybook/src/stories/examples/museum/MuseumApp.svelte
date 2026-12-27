@@ -6,11 +6,11 @@
   import PlusIcon from '@lucide/svelte/icons/plus'
   import XIcon from '@lucide/svelte/icons/x'
 
+  import { button, focusRing } from '@guillaumecatel/recipes/shared'
   import * as Dialog from '@guillaumecatel/svelte/components/dialog'
   import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
   import * as Select from '@guillaumecatel/svelte/components/select'
   import * as Tabs from '@guillaumecatel/svelte/components/tabs'
-  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
   import * as Portal from '@guillaumecatel/svelte/utilities/portal'
 
   import { m } from '../../../translations/messages.js'

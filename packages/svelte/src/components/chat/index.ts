@@ -14,6 +14,8 @@ import type Separator from './Separator.svelte'
 import type Time from './Time.svelte'
 import type Typing from './Typing.svelte'
 
+export type { Side } from '@guillaumecatel/recipes/components/chat'
+
 export { default as Avatar } from './Avatar.svelte'
 export { default as Composer } from './Composer.svelte'
 export { default as Content } from './Content.svelte'
@@ -25,7 +27,6 @@ export { default as Meta } from './Meta.svelte'
 export { default as Root } from './Root.svelte'
 export { default as Sender } from './Sender.svelte'
 export { default as Separator } from './Separator.svelte'
-export type { Side } from './styles'
 export { default as Time } from './Time.svelte'
 export { default as Typing } from './Typing.svelte'
 

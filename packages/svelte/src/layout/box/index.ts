@@ -7,7 +7,8 @@ export type {
   LayoutElement,
   Responsive,
   Space,
-} from '../../utils/layout'
+} from '@guillaumecatel/recipes/lib/layout'
+
 export { default as Root } from './Root.svelte'
 
 export type RootProps = ComponentProps<typeof Root>

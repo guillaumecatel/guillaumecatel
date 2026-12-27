@@ -1,6 +1,7 @@
 <script lang="ts">
   import { PasswordInput } from '@ark-ui/svelte/password-input'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { usePasswordInputVariants } from './context'
 

@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { progress } from '@guillaumecatel/recipes/components/progress'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof progress>
 
 export const [getProgressVariants, setProgressVariants] = createContext<{
   readonly slots: Slots

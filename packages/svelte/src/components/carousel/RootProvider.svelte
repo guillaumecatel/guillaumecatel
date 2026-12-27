@@ -1,14 +1,14 @@
 <script lang="ts">
   import { Carousel } from '@ark-ui/svelte/carousel'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { carousel } from '@guillaumecatel/recipes/components/carousel'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setCarouselVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends Carousel.RootProviderProps,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof carousel> {}
 
   let {
     ref = $bindable(null),
@@ -19,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ layout }))
+  const slots = $derived(carousel({ layout }))
 
   setCarouselVariants({
     get slots() {

@@ -1,12 +1,12 @@
 <script lang="ts">
   import { Toggle } from '@ark-ui/svelte/toggle'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { toggle } from '@guillaumecatel/recipes/components/toggle'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setToggleVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends Toggle.RootProps, VariantProps<typeof styles> {}
+  interface Props extends Toggle.RootProps, VariantProps<typeof toggle> {}
 
   let {
     ref = $bindable(null),
@@ -17,7 +17,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(toggle({ size }))
 
   setToggleVariants({
     get slots() {

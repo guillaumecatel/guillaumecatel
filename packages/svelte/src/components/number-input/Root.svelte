@@ -1,12 +1,14 @@
 <script lang="ts">
   import { NumberInput } from '@ark-ui/svelte/number-input'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { numberInput } from '@guillaumecatel/recipes/components/number-input'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setNumberInputVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends NumberInput.RootProps, VariantProps<typeof styles> {}
+  interface Props
+    extends NumberInput.RootProps,
+      VariantProps<typeof numberInput> {}
 
   let {
     ref = $bindable(null),
@@ -17,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(numberInput({ size }))
 
   setNumberInputVariants({
     get slots() {

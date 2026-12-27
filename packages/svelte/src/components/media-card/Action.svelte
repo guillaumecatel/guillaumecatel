@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { mediaCard } from '@guillaumecatel/recipes/components/media-card'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -18,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const classes = $derived(cx(styles().action(), className))
+  const classes = $derived(cx(mediaCard().action(), className))
 </script>
 
 <svelte:element

@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { avatar } from '@guillaumecatel/recipes/components/avatar'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof avatar>
 
 export const [getAvatarVariants, setAvatarVariants] = createContext<{
   readonly slots: Slots

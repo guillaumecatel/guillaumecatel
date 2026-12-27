@@ -1,7 +1,8 @@
 <script lang="ts">
   import { Collapsible } from '@ark-ui/svelte/collapsible'
   import type { Snippet } from 'svelte'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useCollapsibleVariants } from './context'
 

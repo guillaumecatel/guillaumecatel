@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { skeleton } from '@guillaumecatel/recipes/components/skeleton'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLSpanElement> {
     ref?: HTMLSpanElement | null
@@ -33,7 +33,7 @@
   }: Props = $props()
 
   const classes = $derived(
-    cx(styles({ ratio, size, shape }).block(), className),
+    cx(skeleton({ ratio, size, shape }).block(), className),
   )
 </script>
 

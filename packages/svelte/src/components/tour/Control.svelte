@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Tour } from '@ark-ui/svelte/tour'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useTourVariants } from './context'
 

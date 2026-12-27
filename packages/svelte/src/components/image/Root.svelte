@@ -1,11 +1,10 @@
 <script lang="ts">
   import type { HTMLImgAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { image } from '@guillaumecatel/recipes/components/image'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
-  interface Props extends HTMLImgAttributes, VariantProps<typeof styles> {
+  interface Props extends HTMLImgAttributes, VariantProps<typeof image> {
     ref?: HTMLImageElement | null
     src: string
     /**
@@ -37,6 +36,6 @@
   {alt}
   {loading}
   {decoding}
-  class={cx(styles({ ratio, size, shape, bordered }), className)}
+  class={cx(image({ ratio, size, shape, bordered }), className)}
   {...props}
 >

@@ -129,12 +129,15 @@ export default defineConfig({
     }),
   ],
   test: {
-    // Coverage of the component library by the stories' play functions.
+    // Coverage of the components and their recipes by the stories' play functions.
     coverage: {
       provider: 'v8',
-      // The library lives outside this app.
+      // The libraries live outside this app.
       allowExternal: true,
-      include: ['../../packages/svelte/src/**/*.{ts,svelte}'],
+      include: [
+        '../../packages/svelte/src/**/*.{ts,svelte}',
+        '../../packages/recipes/{src,lib}/**/*.ts',
+      ],
       reporter: ['text-summary', 'html', 'lcovonly'],
       // Just under the current coverage: a drop fails the run.
       thresholds: { lines: 80, statements: 80, functions: 78 },

@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { fileUpload } from '@guillaumecatel/recipes/components/file-upload'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof fileUpload>
 
 export const [getFileUploadVariants, setFileUploadVariants] = createContext<{
   readonly slots: Slots

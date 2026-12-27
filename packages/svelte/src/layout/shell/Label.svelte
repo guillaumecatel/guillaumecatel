@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { shell } from '@guillaumecatel/recipes/layout/shell'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * Text of the sidebar (a link label, a title): hidden visually once the
@@ -29,7 +29,7 @@
   data-component="Shell.Label"
   this={as}
   bind:this={ref}
-  class={cx(styles().label(), className)}
+  class={cx(shell().label(), className)}
   {...props}
 >
   {@render children?.()}

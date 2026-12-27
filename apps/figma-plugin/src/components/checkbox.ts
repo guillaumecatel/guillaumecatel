@@ -1,5 +1,5 @@
 /**
- * Checkbox: `checkbox/styles.ts` of `@guillaumecatel/svelte`.
+ * Checkbox: `components/checkbox` of `@guillaumecatel/recipes`.
  */
 import type { Draw } from '../draw'
 import { property } from '../draw'

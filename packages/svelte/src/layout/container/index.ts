@@ -2,7 +2,8 @@ import type { ComponentProps } from 'svelte'
 
 import type Root from './Root.svelte'
 
-export type { LayoutElement } from '../../utils/layout'
+export type { LayoutElement } from '@guillaumecatel/recipes/lib/layout'
+
 export { default as Root } from './Root.svelte'
 
 export type RootProps = ComponentProps<typeof Root>

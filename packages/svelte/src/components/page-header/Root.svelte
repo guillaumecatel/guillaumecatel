@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { pageHeader } from '@guillaumecatel/recipes/components/page-header'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -18,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const classes = $derived(cx(styles().root(), className))
+  const classes = $derived(cx(pageHeader().root(), className))
 </script>
 
 <!-- The root is the container; the layout inside it follows its width. -->
@@ -29,7 +29,7 @@
   class={classes}
   {...props}
 >
-  <div class={styles().layout()}>
+  <div class={pageHeader().layout()}>
     {@render children?.()}
   </div>
 </svelte:element>

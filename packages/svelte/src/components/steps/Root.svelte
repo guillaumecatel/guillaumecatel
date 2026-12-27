@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Steps } from '@ark-ui/svelte/steps'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { steps } from '@guillaumecatel/recipes/components/steps'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setStepsVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Steps.RootProps {}
 
@@ -15,7 +16,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = steps()
 
   setStepsVariants({ slots })
 </script>

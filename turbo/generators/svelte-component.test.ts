@@ -36,6 +36,7 @@ describe('availableComponents', () => {
 
 describe('generateComponent', () => {
   const srcDir = join(tmp, 'src')
+  const recipesDir = join(tmp, 'recipes')
   const storiesDir = join(tmp, 'stories')
   mkdirSync(storiesDir, { recursive: true })
   const written = generateComponent({
@@ -43,18 +44,19 @@ describe('generateComponent', () => {
     description: 'Shows and hides content.',
     arkDir,
     srcDir,
+    recipesDir,
     storiesDir,
   })
   const read = (path: string) => readFileSync(path, 'utf8')
   const dir = join(srcDir, 'components', 'collapsible')
 
-  test('writes one wrapper per part, the styles, context, index and story', () => {
+  test('writes one wrapper per part, the recipe, context, index and story', () => {
     const names = written.map((path) => basename(path))
     for (const file of [
       'Root.svelte',
       'Trigger.svelte',
       'Content.svelte',
-      'styles.ts',
+      'collapsible.ts',
       'context.ts',
       'index.ts',
       'Collapsible.stories.svelte',
@@ -64,8 +66,9 @@ describe('generateComponent', () => {
     for (const path of written) expect(existsSync(path)).toBe(true)
   })
 
-  test('styles have a root slot and a size variant', () => {
-    const styles = read(join(dir, 'styles.ts'))
+  test('the recipe has its name, a root slot and a size variant', () => {
+    const styles = read(join(recipesDir, 'components', 'collapsible.ts'))
+    expect(styles).toContain('export const collapsible = tv({')
     expect(styles).toContain("root: '',")
     expect(styles).toContain('trigger: ')
     expect(styles).toContain("defaultVariants: { size: 'md' }")
@@ -85,6 +88,9 @@ describe('generateComponent', () => {
     expect(root).toContain('ref = $bindable(null)')
     expect(root).toContain('bind:open')
     expect(root).toContain('setCollapsibleVariants')
+    expect(root).toContain(
+      "import { collapsible } from '@guillaumecatel/recipes/components/collapsible'",
+    )
   })
 
   test('elements are named after their part, before the props', () => {

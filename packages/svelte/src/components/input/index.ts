@@ -5,7 +5,11 @@ import type Control from './Control.svelte'
 import type Group from './Group.svelte'
 import type Root from './Root.svelte'
 
-export { type InputVariants, input as inputStyles } from '../../recipes'
+export {
+  type InputVariants,
+  input as inputStyles,
+} from '@guillaumecatel/recipes/shared'
+
 export { default as Addon } from './Addon.svelte'
 export { default as Control } from './Control.svelte'
 export { default as Group } from './Group.svelte'

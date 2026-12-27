@@ -1,6 +1,7 @@
 <script lang="ts">
   import { HoverCard } from '@ark-ui/svelte/hover-card'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useHoverCardVariants } from './context'
 

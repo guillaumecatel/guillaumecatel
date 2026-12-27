@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Timer } from '@ark-ui/svelte/timer'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { timer } from '@guillaumecatel/recipes/components/timer'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setTimerVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Timer.RootProviderProps {}
 
@@ -14,7 +15,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = timer()
 
   setTimerVariants({ slots })
 </script>

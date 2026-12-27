@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { editable } from '@guillaumecatel/recipes/components/editable'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof editable>
 
 export const [getEditableVariants, setEditableVariants] = createContext<{
   readonly slots: Slots

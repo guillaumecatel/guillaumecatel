@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { collapsible } from '@guillaumecatel/recipes/components/collapsible'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof collapsible>
 
 export const [getCollapsibleVariants, setCollapsibleVariants] = createContext<{
   readonly slots: Slots

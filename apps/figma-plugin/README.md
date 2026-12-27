@@ -126,7 +126,7 @@ What Figma cannot express:
 
 ## Add a component
 
-1. Read its `styles.ts` (or its recipe in `packages/svelte/src/recipes`).
+1. Read its recipe (`packages/recipes/src/components/<name>.ts`).
 2. Add `src/components/<name>.ts` exporting a `ComponentDefinition`: its axes
    are the variants of the recipe, and each class becomes a binding through
    `Draw` (`draw.bind(node, 'height', 'button.height.md')`,

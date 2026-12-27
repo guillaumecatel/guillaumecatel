@@ -14,9 +14,7 @@ const SRC = fileURLToPath(new URL('../../src', import.meta.url))
 const svelteFiles = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory()
-      ? entry.name === 'recipes'
-        ? []
-        : svelteFiles(join(dir, entry.name))
+      ? svelteFiles(join(dir, entry.name))
       : entry.name.endsWith('.svelte')
         ? [join(dir, entry.name)]
         : [],
@@ -47,6 +45,15 @@ describe('data-component', () => {
       .filter((part) => !part.markup.includes(`data-component="${part.name}"`))
       .map((part) => part.file)
     expect(missing).toEqual([])
+  })
+
+  // The style check and Tailwind read the recipes only: a class written here
+  // would be neither checked nor generated.
+  test('no part writes a class: it comes from its recipe', () => {
+    const written = parts
+      .filter((part) => /\bclass(=["']|=\{[^}]*["'`]|:)/.test(part.markup))
+      .map((part) => part.file)
+    expect(written).toEqual([])
   })
 
   test('the name comes before the props, so a wrapper can rename it', () => {

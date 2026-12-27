@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { passwordInput } from '@guillaumecatel/recipes/components/password-input'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof passwordInput>
 
 export const [getPasswordInputVariants, setPasswordInputVariants] =
   createContext<{

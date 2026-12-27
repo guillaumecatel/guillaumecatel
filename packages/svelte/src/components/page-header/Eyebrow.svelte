@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { pageHeader } from '@guillaumecatel/recipes/components/page-header'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -18,7 +18,7 @@
     ...props
   }: Props = $props()
 
-  const classes = $derived(cx(styles().eyebrow(), className))
+  const classes = $derived(cx(pageHeader().eyebrow(), className))
 </script>
 
 <svelte:element

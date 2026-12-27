@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** The author, the time and badges (author of the post, edited…). */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -24,7 +24,7 @@
   data-component="Comment.Header"
   this={as}
   bind:this={ref}
-  class={cx(styles().header(), className)}
+  class={cx(comment().header(), className)}
   {...props}
 >
   {@render children?.()}

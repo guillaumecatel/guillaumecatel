@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Popover } from '@ark-ui/svelte/popover'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { usePopoverVariants } from './context'
 

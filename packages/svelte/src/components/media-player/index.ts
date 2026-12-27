@@ -23,6 +23,11 @@ import type Video from './Video.svelte'
 import type Viewport from './Viewport.svelte'
 import type Volume from './Volume.svelte'
 
+export type {
+  Size,
+  Variant,
+} from '@guillaumecatel/recipes/components/media-player'
+
 export { default as Artwork } from './Artwork.svelte'
 export { default as Audio } from './Audio.svelte'
 export { default as Captions } from './Captions.svelte'
@@ -41,7 +46,6 @@ export { default as Seek } from './Seek.svelte'
 export { default as SeekTrigger } from './SeekTrigger.svelte'
 export { default as Spacer } from './Spacer.svelte'
 export { formatTime, type MediaPlayerTranslations } from './state.svelte'
-export type { Size, Variant } from './styles'
 export { default as Time } from './Time.svelte'
 export { default as Title } from './Title.svelte'
 export { default as Video } from './Video.svelte'

@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { listItem } from '@guillaumecatel/recipes/shared'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Icon from '@guillaumecatel/svelte/components/icon'
-  import { listItem } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import { NAVIGATION, type PageId } from './data'

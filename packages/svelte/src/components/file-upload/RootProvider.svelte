@@ -1,9 +1,10 @@
 <script lang="ts">
   import { FileUpload } from '@ark-ui/svelte/file-upload'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { fileUpload } from '@guillaumecatel/recipes/components/file-upload'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setFileUploadVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends FileUpload.RootProviderProps {}
 
@@ -14,7 +15,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = fileUpload()
 
   setFileUploadVariants({ slots })
 </script>

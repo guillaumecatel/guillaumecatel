@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { combobox } from '@guillaumecatel/recipes/components/combobox'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof combobox>
 
 export const [getComboboxVariants, setComboboxVariants] = createContext<{
   readonly slots: Slots

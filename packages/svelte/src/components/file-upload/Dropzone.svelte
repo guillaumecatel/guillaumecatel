@@ -1,6 +1,7 @@
 <script lang="ts">
   import { FileUpload } from '@ark-ui/svelte/file-upload'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useFileUploadVariants } from './context'
 

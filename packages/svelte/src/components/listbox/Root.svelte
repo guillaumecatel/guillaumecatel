@@ -4,10 +4,11 @@
 >
   import type { CollectionItem } from '@ark-ui/svelte/collection'
   import { Listbox } from '@ark-ui/svelte/listbox'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { listbox } from '@guillaumecatel/recipes/components/listbox'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setListboxVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Listbox.RootProps<T> {}
 
@@ -19,7 +20,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = listbox()
 
   setListboxVariants({ slots })
 </script>

@@ -1,9 +1,8 @@
 <script lang="ts">
   import type { HTMLButtonAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { item } from '@guillaumecatel/recipes/components/item'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * Content over the thumbnail of `Media` (a play button over a cover), on
@@ -12,7 +11,7 @@
    */
   interface Props
     extends HTMLButtonAttributes,
-      Pick<VariantProps<typeof styles>, 'shape' | 'visible'> {
+      Pick<VariantProps<typeof item>, 'shape' | 'visible'> {
     ref?: HTMLElement | null
     /** Rendered element. */
     as?: 'div' | 'button'
@@ -30,7 +29,7 @@
   }: Props = $props()
 
   const classes = $derived(
-    cx(styles({ shape, visible }).mediaOverlay(), className),
+    cx(item({ shape, visible }).mediaOverlay(), className),
   )
 </script>
 

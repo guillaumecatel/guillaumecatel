@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Switch } from '@ark-ui/svelte/switch'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useSwitchVariants } from './context'
 

@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { type InputVariants, input } from '../../recipes'
-  import { groupStyles } from './styles'
+  import { inputGroup } from '@guillaumecatel/recipes/components/input'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
+  import { type InputVariants, input } from '@guillaumecatel/recipes/shared'
 
   /**
    * The box of a field holding an `Input.Control` and its `Addon`s (a
@@ -41,7 +41,7 @@
 <div
   data-component="Input.Group"
   bind:this={ref}
-  class={cx(groupStyles().group(), input({ size, variant }), className)}
+  class={cx(inputGroup().group(), input({ size, variant }), className)}
   onclick={(event) => {
     onclick?.(event)
     if (event.defaultPrevented || isInteractive(event.target)) return

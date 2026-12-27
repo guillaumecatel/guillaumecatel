@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { qrCode } from '@guillaumecatel/recipes/components/qr-code'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof qrCode>
 
 export const [getQrCodeVariants, setQrCodeVariants] = createContext<{
   readonly slots: Slots

@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { chat } from '@guillaumecatel/recipes/components/chat'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useSide } from './context'
-  import { styles } from './styles'
 
   /** Sender, messages and meta of a group. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -20,7 +21,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles({ side: useSide() })
+  const slots = chat({ side: useSide() })
 </script>
 
 <svelte:element

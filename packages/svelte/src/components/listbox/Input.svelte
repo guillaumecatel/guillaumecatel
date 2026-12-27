@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Listbox } from '@ark-ui/svelte/listbox'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useListboxVariants } from './context'
 

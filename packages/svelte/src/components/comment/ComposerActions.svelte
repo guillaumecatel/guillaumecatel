@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** The buttons of the composer, at its end: cancel, send. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -24,7 +24,7 @@
   data-component="Comment.ComposerActions"
   this={as}
   bind:this={ref}
-  class={cx(styles().composerActions(), className)}
+  class={cx(comment().composerActions(), className)}
   {...props}
 >
   {@render children?.()}

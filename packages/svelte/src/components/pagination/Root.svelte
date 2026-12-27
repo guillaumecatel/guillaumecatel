@@ -1,12 +1,14 @@
 <script lang="ts">
   import { Pagination } from '@ark-ui/svelte/pagination'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { pagination } from '@guillaumecatel/recipes/components/pagination'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setPaginationVariants } from './context'
-  import { styles } from './styles'
 
-  interface Props extends Pagination.RootProps, VariantProps<typeof styles> {}
+  interface Props
+    extends Pagination.RootProps,
+      VariantProps<typeof pagination> {}
 
   let {
     ref = $bindable(null),
@@ -18,7 +20,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(pagination({ size }))
 
   setPaginationVariants({
     get slots() {

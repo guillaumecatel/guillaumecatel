@@ -1,14 +1,14 @@
 <script lang="ts">
   import { Checkbox } from '@ark-ui/svelte/checkbox'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { checkbox } from '@guillaumecatel/recipes/components/checkbox'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setCheckboxVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends Checkbox.RootProviderProps,
-      VariantProps<typeof styles> {}
+      VariantProps<typeof checkbox> {}
 
   let {
     ref = $bindable(null),
@@ -19,7 +19,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(checkbox({ size }))
 
   setCheckboxVariants({
     get slots() {

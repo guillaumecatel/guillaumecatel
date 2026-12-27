@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Fieldset } from '@ark-ui/svelte/fieldset'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { fieldset } from '@guillaumecatel/recipes/components/fieldset'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setFieldsetVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Fieldset.RootProps {}
 
@@ -14,7 +15,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = fieldset()
 
   setFieldsetVariants({ slots })
 </script>

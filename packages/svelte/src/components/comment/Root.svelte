@@ -1,9 +1,10 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { comment } from '@guillaumecatel/recipes/components/comment'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setCommentContext } from './context'
-  import { styles } from './styles'
 
   /**
    * A comment: an item of its list, holding an `article` named by its
@@ -30,7 +31,7 @@
   const authorId = `${uid}-author`
   setCommentContext({ authorId })
 
-  const slots = $derived(styles({ highlighted }))
+  const slots = $derived(comment({ highlighted }))
 </script>
 
 <svelte:element

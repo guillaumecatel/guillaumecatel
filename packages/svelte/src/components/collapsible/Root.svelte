@@ -1,9 +1,10 @@
 <script lang="ts">
   import { Collapsible } from '@ark-ui/svelte/collapsible'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { collapsible } from '@guillaumecatel/recipes/components/collapsible'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { setCollapsibleVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Collapsible.RootProps {}
 
@@ -17,7 +18,7 @@
   }: Props = $props()
 
   // A collapsed width animates the width, otherwise the height.
-  const slots = $derived(styles({ axis: collapsedWidth ? 'x' : 'y' }))
+  const slots = $derived(collapsible({ axis: collapsedWidth ? 'x' : 'y' }))
 
   setCollapsibleVariants({
     get slots() {

@@ -19,6 +19,7 @@
     "@guillaumecatel/design-tokens": "workspace:*",
     "@guillaumecatel/fonts": "workspace:*",
     "@guillaumecatel/motion": "workspace:*",
+    "@guillaumecatel/recipes": "workspace:*",
     "@guillaumecatel/svelte": "workspace:*"
   },
   "devDependencies": {

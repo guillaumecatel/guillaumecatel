@@ -3,9 +3,9 @@
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
 
+  import { button, focusRing } from '@guillaumecatel/recipes/shared'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
-  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

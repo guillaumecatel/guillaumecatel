@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Avatar } from '@ark-ui/svelte/avatar'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useAvatarVariants } from './context'
 

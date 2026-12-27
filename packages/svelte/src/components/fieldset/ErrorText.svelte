@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Fieldset } from '@ark-ui/svelte/fieldset'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useFieldsetVariants } from './context'
 

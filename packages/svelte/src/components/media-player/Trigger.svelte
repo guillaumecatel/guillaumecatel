@@ -1,9 +1,13 @@
 <script lang="ts">
   import type { HTMLButtonAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
+
+  import {
+    hideBelow,
+    mediaPlayer,
+  } from '@guillaumecatel/recipes/components/media-player'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useMediaPlayer } from './context'
-  import { hideBelow, styles } from './styles'
 
   /**
    * Internal: the button of every trigger, labelled for assistive
@@ -26,7 +30,9 @@
   }: Props = $props()
 
   const player = useMediaPlayer()
-  const slots = $derived(styles({ variant: player.variant, size: player.size }))
+  const slots = $derived(
+    mediaPlayer({ variant: player.variant, size: player.size }),
+  )
 </script>
 
 <button

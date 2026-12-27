@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { text } from '@guillaumecatel/recipes/components/text'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props
     extends HTMLAttributes<HTMLElement>,
-      VariantProps<typeof styles> {
+      VariantProps<typeof text> {
     ref?: HTMLElement | null
     /** Rendered element. */
     as?: 'p' | 'span' | 'div' | 'label' | 'strong' | 'em' | 'small' | 'code'
@@ -30,7 +29,7 @@
   data-component="Text.Root"
   this={as}
   bind:this={ref}
-  class={cx(styles({ variant, tone, truncate, numeric }), className)}
+  class={cx(text({ variant, tone, truncate, numeric }), className)}
   {...props}
 >
   {@render children?.()}

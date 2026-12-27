@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { groupStyles } from './styles'
+  import { inputGroup } from '@guillaumecatel/recipes/components/input'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * An icon (decorative: the input has its own label) or a button, before
@@ -23,7 +23,7 @@
 <span
   data-component="Input.Addon"
   bind:this={ref}
-  class={cx(groupStyles().addon(), className)}
+  class={cx(inputGroup().addon(), className)}
   {...props}
 >
   {@render children?.()}

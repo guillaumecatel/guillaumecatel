@@ -1,8 +1,8 @@
 import { createContext } from 'svelte'
 
-import type { styles } from './styles'
+import type { hoverCard } from '@guillaumecatel/recipes/components/hover-card'
 
-type Slots = ReturnType<typeof styles>
+type Slots = ReturnType<typeof hoverCard>
 
 export const [getHoverCardVariants, setHoverCardVariants] = createContext<{
   readonly slots: Slots

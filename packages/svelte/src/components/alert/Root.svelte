@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles, type Tone } from './styles'
+  import { alert, type Tone } from '@guillaumecatel/recipes/components/alert'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
@@ -21,7 +21,7 @@
     ...props
   }: Props = $props()
 
-  const classes = $derived(cx(styles({ tone }).root(), className))
+  const classes = $derived(cx(alert({ tone }).root(), className))
 </script>
 
 <svelte:element

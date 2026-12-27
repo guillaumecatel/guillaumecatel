@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ToggleGroup } from '@ark-ui/svelte/toggle-group'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useToggleGroupVariants } from './context'
 

@@ -410,11 +410,6 @@
       "default": "./src/layout/stack/index.ts"
     },
     "./package.json": "./package.json",
-    "./recipes": {
-      "types": "./src/recipes/index.ts",
-      "svelte": "./src/recipes/index.ts",
-      "default": "./src/recipes/index.ts"
-    },
     "./utilities/headroom": {
       "types": "./src/utilities/headroom/index.ts",
       "svelte": "./src/utilities/headroom/index.ts",
@@ -437,28 +432,24 @@
     }
   },
   "scripts": {
-    "check:styles": "bun scripts/check-styles.ts",
     "clean": "shx rm -rf {node_modules,.turbo,coverage}",
     "sync:exports": "bun scripts/sync-exports.ts",
-    "test": "bun test && bun scripts/sync-exports.ts --check && bun run check:styles",
+    "test": "bun test && bun scripts/sync-exports.ts --check",
     "test:unit": "bun test",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "peerDependencies": {
-    "svelte": "^5.59.2",
-    "tailwindcss": "^4.3.5"
+    "svelte": "^5.59.2"
   },
   "dependencies": {
     "@ark-ui/svelte": "5.25.4",
-    "@guillaumecatel/design-tokens": "workspace:*",
-    "tailwind-variants": "4.1.0"
+    "@guillaumecatel/recipes": "workspace:*"
   },
   "devDependencies": {
     "@guillaumecatel/tsconfigs": "workspace:*",
     "@types/bun": "1.4.5",
     "svelte": "5.61.0",
     "svelte-check": "4.8.0",
-    "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }
 }

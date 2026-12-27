@@ -1,14 +1,14 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { card } from '@guillaumecatel/recipes/components/card'
+  import { cx, type VariantProps } from '@guillaumecatel/recipes/lib/variants'
 
   import { setCardVariants } from './context'
-  import { styles } from './styles'
 
   interface Props
     extends HTMLAttributes<HTMLDivElement>,
-      VariantProps<typeof styles> {
+      VariantProps<typeof card> {
     ref?: HTMLDivElement | null
   }
 
@@ -21,7 +21,7 @@
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ variant, size }))
+  const slots = $derived(card({ variant, size }))
 
   setCardVariants({
     get slots() {

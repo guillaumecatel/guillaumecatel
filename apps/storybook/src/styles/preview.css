@@ -9,7 +9,7 @@
 /* template:end */
 @import "@guillaumecatel/design-tokens/tailwind.css";
 
-@source "../../node_modules/@guillaumecatel/svelte";
+@source "../../node_modules/@guillaumecatel/recipes/src";
 
 /*
  * "All modes side by side" on a docs page: the Foundations blocks lay out one

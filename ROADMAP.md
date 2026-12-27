@@ -142,9 +142,8 @@ Not planned yet, in no particular order.
       `themes.guillaumecatel.com`. Like the CLI, it stays in this repository: a
       project created with `bunx guillaumecatel` does not include it.
 - [ ] **React and Vue components**: only when a project needs them. The tokens
-      already work with any framework. The recipes (`packages/svelte/src/recipes`)
-      would move to a shared package, and one Storybook would bring together those
-      of each framework.
+      and the recipes (`packages/recipes`) already work with any framework; one
+      Storybook would bring together the components of each.
 - [ ] **Astro components**: shared between projects, such as Open Graph images
       generated on the server.
 - [ ] **More components**: drag and drop, sortable lists, kanban boards, when a

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Splitter } from '@ark-ui/svelte/splitter'
-  import { cx } from 'tailwind-variants/utils'
+
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   import { useSplitterVariants } from './context'
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Checkbox } from '@ark-ui/svelte/checkbox'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { checkbox } from '@guillaumecatel/recipes/components/checkbox'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   interface Props extends Checkbox.GroupProps {}
 
@@ -16,7 +16,7 @@
 
   // The group wraps the checkbox roots, so it sits outside their styles
   // context and resolves its own slots.
-  const slots = styles()
+  const slots = checkbox()
 </script>
 
 <Checkbox.Group

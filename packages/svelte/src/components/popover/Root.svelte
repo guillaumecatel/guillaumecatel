@@ -1,8 +1,9 @@
 <script lang="ts">
   import { Popover } from '@ark-ui/svelte/popover'
 
+  import { popover } from '@guillaumecatel/recipes/components/popover'
+
   import { setPopoverVariants } from './context'
-  import { styles } from './styles'
 
   interface Props extends Popover.RootProps {}
 
@@ -13,7 +14,7 @@
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = popover()
 
   setPopoverVariants({ slots })
 </script>

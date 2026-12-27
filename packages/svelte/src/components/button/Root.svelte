@@ -3,10 +3,10 @@
     HTMLAnchorAttributes,
     HTMLButtonAttributes,
   } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import type { ButtonVariants } from '../../recipes'
-  import { styles } from './styles'
+  import { button } from '@guillaumecatel/recipes/components/button'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
+  import type { ButtonVariants } from '@guillaumecatel/recipes/shared'
 
   interface ButtonProps extends HTMLButtonAttributes {
     href?: undefined
@@ -36,7 +36,7 @@
   }: Props = $props()
 
   const classes = $derived(
-    cx(styles({ variant, tone, size, iconOnly }), className),
+    cx(button({ variant, tone, size, iconOnly }), className),
   )
 </script>
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { shell } from '@guillaumecatel/recipes/layout/shell'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /** Main area: it scrolls on its own. */
   interface Props extends HTMLAttributes<HTMLElement> {
@@ -20,7 +20,7 @@
 <main
   data-component="Shell.Main"
   bind:this={ref}
-  class={cx(styles().main(), className)}
+  class={cx(shell().main(), className)}
   {...props}
 >
   {@render children?.()}

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
-  import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
+  import { chat } from '@guillaumecatel/recipes/components/chat'
+  import { cx } from '@guillaumecatel/recipes/lib/variants'
 
   /**
    * The messages, in a `log` live region: screen readers announce the new
@@ -79,7 +79,7 @@
   aria-live="polite"
   aria-relevant="additions"
   {...scrollable}
-  class={cx(styles().log(), className)}
+  class={cx(chat().log(), className)}
   {...props}
 >
   {@render children?.()}
