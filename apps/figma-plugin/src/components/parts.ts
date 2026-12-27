@@ -139,6 +139,20 @@ export function variantValues(name: string): Record<string, string> {
 }
 
 /**
+ * A component kept from an earlier version of the plugin lacks what another
+ * one needs of it: it has to be drawn again.
+ */
+export class OutdatedComponent extends Error {
+  constructor(
+    /** Name of the component to draw again. */
+    readonly component: string,
+    missing: string,
+  ) {
+    super(`${component}: ${missing}. Run "Regenerate components".`)
+  }
+}
+
+/**
  * The variant of a set matching `values` (missing axes take the first value),
  * or the component itself.
  */
@@ -155,14 +169,40 @@ export function variantOf(
     return Object.entries(values).every(([axis, value]) => own[axis] === value)
   })
   if (!match) {
-    throw new Error(`${node.name}: no variant ${JSON.stringify(values)}`)
+    throw new OutdatedComponent(
+      node.name,
+      `no variant ${JSON.stringify(values)}`,
+    )
   }
   return match
 }
 
 /**
+ * Sets a property on the layers it is linked to, as a designer would by hand:
+ * the value of the property follows.
+ */
+function overrideLayers(
+  instance: InstanceNode,
+  key: string,
+  value: string | boolean,
+): boolean {
+  const field = typeof value === 'boolean' ? 'visible' : 'characters'
+  const layers = instance.findAll(
+    (node) => node.componentPropertyReferences?.[field] === key,
+  )
+  for (const layer of layers) {
+    if (typeof value === 'boolean') layer.visible = value
+    else if (layer.type === 'TEXT') layer.characters = value
+  }
+  return layers.length > 0
+}
+
+/**
  * Instance of a component variant, with component properties set by their
  * name (`{ Label: 'Save', 'Leading icon': true }`).
+ *
+ * The names are read from the component, not from the instance: an instance
+ * made right after its component may not list the properties just added to it.
  */
 export function instanceOf(
   node: ComponentNode | ComponentSetNode,
@@ -170,19 +210,28 @@ export function instanceOf(
   properties: Record<string, string | boolean> = {},
 ): InstanceNode {
   const instance = variantOf(node, values).createInstance()
-  const keys = Object.keys(instance.componentProperties)
-  const update: Record<string, string | boolean> = {}
+  const keys = Object.keys(node.componentPropertyDefinitions)
   for (const [name, value] of Object.entries(properties)) {
     const key = keys.find((k) => k.split('#')[0] === name)
     if (!key) {
       const known = keys.map((k) => k.split('#')[0]).join(', ') || 'none'
-      throw new Error(
-        `${node.name}: no "${name}" property (has: ${known}). Run "Regenerate components".`,
+      throw new OutdatedComponent(
+        node.name,
+        `no "${name}" property (has: ${known})`,
       )
     }
-    update[key] = value
+    try {
+      instance.setProperties({ [key]: value })
+    } catch (error) {
+      // Only the property the instance does not list yet has another way in.
+      if (key in instance.componentProperties) throw error
+      if (!overrideLayers(instance, key, value)) {
+        throw new Error(
+          `${node.name}: "${name}" could not be set, no layer is linked to it (${error})`,
+        )
+      }
+    }
   }
-  if (Object.keys(update).length > 0) instance.setProperties(update)
   return instance
 }
 

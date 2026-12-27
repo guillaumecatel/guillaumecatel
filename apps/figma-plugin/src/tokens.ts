@@ -79,10 +79,89 @@ function figmaColor({ r, g, b, a }: FigmaRGBA): RGBA {
   return { r, g, b, a }
 }
 
+/** A value of a token as Figma takes it: an alias needs its target made. */
+function toFigma(
+  value: FigmaValue,
+  variables: Map<string, Variable>,
+): VariableValue | undefined {
+  switch (value.type) {
+    case 'ALIAS': {
+      const target = variables.get(value.id)
+      return target ? figma.variables.createVariableAlias(target) : undefined
+    }
+    case 'COLOR':
+      return figmaColor(value.value)
+    default:
+      return value.value
+  }
+}
+
+/** The value of a variable in each mode of its collection. */
+function setValues(
+  variable: Variable,
+  spec: FigmaTokens['variables'][number],
+  {
+    variables,
+    modes,
+    warnings,
+  }: {
+    variables: Map<string, Variable>
+    modes: Map<string, string>
+    warnings: string[]
+  },
+) {
+  for (const [mode, value] of Object.entries(spec.values)) {
+    const modeId = modes.get(`${spec.collection}/${mode}`)
+    const figmaValue = toFigma(value, variables)
+    if (!modeId || figmaValue === undefined) continue
+    try {
+      variable.setValueForMode(modeId, figmaValue)
+    } catch (error) {
+      // A text of the file uses a font this computer does not have.
+      if (!String(error).includes('unloaded font')) throw error
+      warnings.push(
+        `${spec.name} (${mode}): not updated, a font of the file is missing (${error}). Install it, restart Figma, then run the plugin again.`,
+      )
+    }
+  }
+}
+
+const isText = (value: unknown): value is string => typeof value === 'string'
+
+/**
+ * Loads every style of the families the file uses and of those the tokens
+ * bring. The text styles of a previous run are bound to the variables: a new
+ * family, weight or size draws their text again at once, which Figma refuses
+ * when a font, the one before or the one after, is not loaded.
+ */
+async function loadFamilies(
+  tokens: FigmaTokens,
+  variables: Map<string, Variable>,
+  fonts: Map<string, string[]>,
+) {
+  const textStyles = await figma.getLocalTextStylesAsync()
+  // A text that is no family has no font listed: nothing is loaded for it.
+  const families = new Set([
+    ...textStyles.map((style) => style.fontName.family),
+    ...[...variables.values()].flatMap((v) => Object.values(v.valuesByMode)),
+    ...tokens.variables.flatMap((spec) =>
+      Object.values(spec.values).map((v) => v.type === 'STRING' && v.value),
+    ),
+  ])
+  await Promise.all(
+    [...families]
+      .filter(isText)
+      .flatMap((family) =>
+        (fonts.get(family) ?? []).map((style) => tryLoad({ family, style })),
+      ),
+  )
+}
+
 async function syncVariables(
   tokens: FigmaTokens,
   collections: Map<string, VariableCollection>,
   modes: Map<string, string>,
+  fonts: Map<string, string[]>,
   warnings: string[],
 ) {
   const existing = await figma.variables.getLocalVariablesAsync()
@@ -117,38 +196,22 @@ async function syncVariables(
   }
 
   // Second pass: values, aliases included.
-  const toFigma = (value: FigmaValue): VariableValue | undefined => {
-    switch (value.type) {
-      case 'ALIAS': {
-        const target = variables.get(value.id)
-        return target ? figma.variables.createVariableAlias(target) : undefined
-      }
-      case 'COLOR':
-        return figmaColor(value.value)
-      default:
-        return value.value
-    }
-  }
+  await loadFamilies(tokens, variables, fonts)
   for (const spec of tokens.variables) {
     const variable = variables.get(spec.id)
-    if (!variable) continue
-    for (const [mode, value] of Object.entries(spec.values)) {
-      const modeId = modes.get(`${spec.collection}/${mode}`)
-      const figmaValue = toFigma(value)
-      if (modeId && figmaValue !== undefined) {
-        variable.setValueForMode(modeId, figmaValue)
-      }
-    }
+    if (variable) setValues(variable, spec, { variables, modes, warnings })
   }
 
   const managed = new Set(collections.values())
   const stale = [...byKey.values()].filter((v) =>
     [...managed].some((c) => c.id === v.variableCollectionId),
   )
+  const collectionName = (v: Variable) =>
+    [...managed].find((c) => c.id === v.variableCollectionId)?.name
   if (stale.length > 0) {
     warnings.push(
       `${stale.length} variable(s) no longer match a token: ${stale
-        .map((v) => v.name)
+        .map((v) => `${collectionName(v)}/${v.name}`)
         .slice(0, 10)
         .join(', ')}${stale.length > 10 ? '…' : ''}`,
     )
@@ -207,10 +270,10 @@ async function loadFont(
 async function syncTextStyles(
   tokens: FigmaTokens,
   variables: Map<string, Variable>,
+  fonts: Map<string, string[]>,
   warnings: string[],
 ) {
   const existing = await figma.getLocalTextStylesAsync()
-  const fonts = fontIndex(await figma.listAvailableFontsAsync())
   const styles = new Map<string, TextStyle>()
   const bind = (
     style: TextStyle,
@@ -298,8 +361,15 @@ export async function syncTokens(
   const warnings: string[] = []
   const refusedModes: string[] = []
   const { collections, modes } = await syncCollections(tokens, refusedModes)
-  const variables = await syncVariables(tokens, collections, modes, warnings)
-  const textStyles = await syncTextStyles(tokens, variables, warnings)
+  const fonts = fontIndex(await figma.listAvailableFontsAsync())
+  const variables = await syncVariables(
+    tokens,
+    collections,
+    modes,
+    fonts,
+    warnings,
+  )
+  const textStyles = await syncTextStyles(tokens, variables, fonts, warnings)
   const effectStyles = await syncEffectStyles(tokens, variables)
 
   const resolveStyle = (id: string) => {

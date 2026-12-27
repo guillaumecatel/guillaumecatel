@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The plugin runs again on a file it already filled: it loads the fonts before it
+  changes the variables its text styles are bound to ("unloaded font"). A font of
+  the file that is not installed is reported, and the rest is still updated
+- `Generate components` draws again a component of an older version that another
+  one needs, where it stopped ("no "Label" property")
+- The properties of a component are read from the component, not from its
+  instance: an instance made right after its component may not list them
+- The variables that no longer match a token are listed with their collection
+- `Regenerate components` no longer reads the height of a component it has just
+  removed
+- `Generate components` loads every page before it updates the instances of a
+  component a failed run left unfinished
+
 ## [0.1.1] - 2026-12-16
 
 No changes in this release.

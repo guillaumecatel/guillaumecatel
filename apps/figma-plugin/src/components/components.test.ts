@@ -86,6 +86,9 @@ function node(type: string, extra: Partial<Fake> = {}): Fake {
     async setEffectStyleIdAsync(id: string) {
       self.effectStyleId = id
     },
+    get componentPropertyDefinitions() {
+      return self.properties
+    },
     createInstance() {
       const instance = node('INSTANCE', { mainComponent: self })
       for (const child of self.children) instance.appendChild(clone(child))
