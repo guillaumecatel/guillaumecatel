@@ -7,12 +7,16 @@
     children: Snippet
   }
 
-  const { children, expand, check, increment, decrement }: Props = $props()
+  const { children, back, expand, check, increment, decrement }: Props =
+    $props()
 
   // A provider inside another one changes only the icons it is given.
   const parent = useIcons()
 
   setIcons({
+    get back() {
+      return back ?? parent.back
+    },
     get expand() {
       return expand ?? parent.expand
     },

@@ -5,6 +5,8 @@ import { getContext, hasContext, type Snippet, setContext } from 'svelte'
  * sized by the part around it.
  */
 export interface Icons {
+  /** Leads back to the screen before; mirrored from right to left. */
+  back?: Snippet
   /** Opens a list: the chevron of a select. */
   expand?: Snippet
   /** Marks what is chosen: an option of a list, a checkbox. */
