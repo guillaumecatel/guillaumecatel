@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `audit.yml` looks for known vulnerabilities in the dependencies (`bun audit`),
   every Monday and on each change of the lockfile
+- Knip (`bun run knip`, in `bun run check` and the CI): unused files,
+  dependencies and exports across the workspaces, configured in `knip.ts`. It
+  removed two Terrazzo packages nothing imported
+- Biome warns on a function whose cognitive complexity passes 15
+  (`noExcessiveCognitiveComplexity`)
 
 ### Changed
 

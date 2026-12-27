@@ -103,6 +103,9 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "warn"
+      },
       "correctness": {
         "noUnusedVariables": "error",
         "noUnusedImports": "error"

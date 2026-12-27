@@ -5,7 +5,6 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
-
 import { $ } from 'bun'
 
 const ROOT = join(import.meta.dir, '..')
@@ -34,6 +33,7 @@ export function steps(stories: boolean): Record<string, string> {
   return {
     lint: 'bun biome ci .',
     packages: 'bun syncpack format --check && bun syncpack lint',
+    unused: 'bun run knip',
     translations: 'bun run check:i18n',
     types: `${turbo('typecheck')} && bun run typecheck:root`,
     tests: `${tests} && bun run test:root`,
