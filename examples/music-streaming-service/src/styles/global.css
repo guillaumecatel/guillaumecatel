@@ -1,4 +1,4 @@
-@import "@guillaumecatel/design-tokens/tailwind.css";
+@import "@guillaumecatel/design-tokens/tailwind.css" source(none);
 @import "@guillaumecatel/motion/page.css";
 
 /*
@@ -38,7 +38,11 @@
  * share: Tailwind writes only the classes of these, not those of the whole
  * library (a third of the stylesheet). Importing another module means adding
  * its recipe here: `global.test.ts` checks the list.
+ *
+ * `source(none)` above, and the files of the app here: when Tailwind looks for
+ * the files by itself, a `@source` of one file makes it read its whole folder.
  */
+@source "..";
 @source "../../node_modules/@guillaumecatel/recipes/src/shared";
 @source "../../node_modules/@guillaumecatel/recipes/src/components/accordion.ts";
 @source "../../node_modules/@guillaumecatel/recipes/src/components/avatar.ts";

@@ -15,7 +15,7 @@ test.use({ serviceWorkers: 'block' })
 const KB = 1000
 const BUDGET = {
   document: 25 * KB,
-  stylesheet: 35 * KB,
+  stylesheet: 31 * KB,
   script: 290 * KB,
   font: 100 * KB,
 }
