@@ -201,15 +201,11 @@ a changeset nor a tag:
 2. Once it is merged and the CI of `main` passed, publish from `main`:
 
    ```bash
-   cd apps/cli && npm publish --tag beta   # without --tag for a stable version
+   cd apps/cli && npm publish   # with --tag beta for a preview
    ```
 
-3. `bunx guillaumecatel` takes the `latest` tag. Until a stable version is out,
-   move it to the new beta:
-
-   ```bash
-   npm dist-tag add guillaumecatel@<version> latest
-   ```
+`bunx guillaumecatel` takes the `latest` tag, which `npm publish` moves to the new
+version. With `--tag beta`, it stays on the last stable one.
 
 The published CLI downloads the last [version](#releases) of the template, the
 highest tag: what changes in the template reaches it once tagged, what changes

@@ -26,7 +26,7 @@
     },
     "apps/cli": {
       "name": "guillaumecatel",
-      "version": "3.0.0-beta.2",
+      "version": "3.0.0",
       "bin": {
         "guillaumecatel": "bin/guillaumecatel.js",
       },

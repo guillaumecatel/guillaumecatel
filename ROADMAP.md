@@ -107,7 +107,7 @@ the CI in one command.
 ## 5. CLI
 
 ```bash
-bunx guillaumecatel@latest   # a beta for now
+bunx guillaumecatel
 ```
 
 A command that is also my business card: a full-screen terminal interface, in
@@ -128,7 +128,8 @@ the colors of the themes.
       agent skills in development
 - [x] Publish a beta, `3.0.0-beta.0`: npm never accepts again the versions of my
       old `guillaumecatel` package (0.0.0 to 2.4.0)
-- [ ] Publish 3.0.0, once my website is online
+- [x] Publish 3.0.0, without waiting for my website: until it is online, the
+      portfolio and the resume of the card open addresses that do not answer
 
 **Done when** a client project starts in a few minutes, under its own name.
 
