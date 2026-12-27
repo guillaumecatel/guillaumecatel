@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- 1ba21dd: Add `duration.long`, which each theme sets (`motion.long`): for what plays once on a
+  page (a count, a large entrance), never for a component.
+
+### Patch Changes
+
+- d29a266: Removed development dependencies nothing imports: `@terrazzo/plugin-tailwind` and
+  `@terrazzo/token-tools`.
+
 ## 0.1.1
 
 No changes in this release.

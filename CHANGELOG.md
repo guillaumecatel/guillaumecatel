@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Added
 
 - `audit.yml` looks for known vulnerabilities in the dependencies (`bun audit`),
@@ -158,5 +160,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Biome no longer formats `.changeset/*.md` (it broke their front matter)
 - `nuke` no longer fails without a lockfile
 
-[Unreleased]: https://github.com/guillaumecatel/guillaumecatel/compare/v0.1.0...main
+[Unreleased]: https://github.com/guillaumecatel/guillaumecatel/compare/v0.2.0...main
+[0.2.0]: https://github.com/guillaumecatel/guillaumecatel/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/guillaumecatel/guillaumecatel/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/guillaumecatel/guillaumecatel/releases/tag/v0.1.0

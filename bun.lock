@@ -123,7 +123,7 @@
     },
     "packages/design-tokens": {
       "name": "@guillaumecatel/design-tokens",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "dependencies": {
         "@terrazzo/token-types": "2.11.0",
       },
@@ -141,7 +141,7 @@
     },
     "packages/fonts": {
       "name": "@guillaumecatel/fonts",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "devDependencies": {
         "@guillaumecatel/tsconfigs": "workspace:*",
         "@types/bun": "1.4.5",
@@ -150,7 +150,7 @@
     },
     "packages/motion": {
       "name": "@guillaumecatel/motion",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "dependencies": {
         "animejs": "5.1.0",
       },
@@ -162,7 +162,7 @@
     },
     "packages/recipes": {
       "name": "@guillaumecatel/recipes",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "dependencies": {
         "@guillaumecatel/design-tokens": "workspace:*",
         "tailwind-variants": "4.1.0",
@@ -179,7 +179,7 @@
     },
     "packages/svelte": {
       "name": "@guillaumecatel/svelte",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "dependencies": {
         "@ark-ui/svelte": "5.25.4",
         "@guillaumecatel/recipes": "workspace:*",
@@ -197,7 +197,7 @@
     },
     "packages/tsconfigs": {
       "name": "@guillaumecatel/tsconfigs",
-      "version": "0.1.1",
+      "version": "0.2.0",
     },
   },
   "patchedDependencies": {

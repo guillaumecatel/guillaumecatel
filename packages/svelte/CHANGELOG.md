@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- 977aabf: **Breaking**: the looks of the components are in a package of their own,
+  `@guillaumecatel/recipes`, and the components hold no class any more. To upgrade an
+  application:
+  1. Add `"@guillaumecatel/recipes": "workspace:*"` to its dependencies.
+  2. In its stylesheet, replace the components by the recipes in the Tailwind sources.
+     Without it, the components have no style:
+
+     ```diff
+     - @source "../node_modules/@guillaumecatel/svelte";
+     + @source "../node_modules/@guillaumecatel/recipes/src";
+     ```
+
+  3. Import the shared looks from `@guillaumecatel/recipes/shared` instead of
+     `@guillaumecatel/svelte/recipes`. `popover` is called `popoverSurface` there.
+- b4ebaab: Add ten assembled fields: a label, a control and its message in one component, from
+  the parts of the others. `TextField`, `TextareaField`, `SelectField`, `NumberField`,
+  `CodeField`, `CheckboxField`, `CheckboxGroupField`, `SegmentField`, `SliderField` and
+  `SwitchField`. `Icons.Provider` gives them their icons, once for the application.
+- cc4d487: Add nine components of content and navigation: `List`, `DataList`, `FeatureList`,
+  `TaskList`, `Stat`, `StepBar`, `AppBar`, `SegmentNav` and `SkipLink`.
+  `Icons.Provider` takes a `back` icon, for `AppBar.Back`.
+
+### Patch Changes
+
+- 300a393: One disabled state for every control. A disabled field, checkbox, radio or slider
+  fades as a whole (`--ds-opacity-disabled`), as a button and a switch already did,
+  and its label beside it turns muted. A disabled option inside a list, a tree, a set
+  of tabs or a calendar keeps `fg-disabled`, so the rest of the list keeps its
+  contrast. The tags of a disabled `TagsInput` say so (`aria-disabled`).
+- 300a393: `PinInput.Root` shows a filled dot (`●`) in each empty cell by default, in place of
+  the ring of Ark UI (`○`) that drew a circle inside the cell; `placeholder` still
+  overrides it.
+- 300a393: The menu separator, the guides of a tree and the resize handles of the shell take
+  the line width of the theme (`--ds-separator-thickness`) instead of one pixel.
+  `check:styles` now rejects `h-px`, `w-px` and `border-px`.
+- Updated dependencies [b4ebaab]
+- Updated dependencies [cc4d487]
+- Updated dependencies [b4ebaab]
+- Updated dependencies [977aabf]
+  - @guillaumecatel/recipes@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes
