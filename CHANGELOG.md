@@ -37,6 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The nine alerts of `bun audit`, two of them high, all brought by `svgo`:
   `overrides` forces the fixed versions of `css-select` and `css-what`
+- `bun run check:i18n` and the messages no longer need the network: the two inlang
+  plugins are development dependencies, no longer files of a CDN that a job could
+  fail to download
 
 ## [0.1.1] - 2026-12-16
 

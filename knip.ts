@@ -22,7 +22,12 @@ const config: KnipConfig = {
     '.': {
       // The generator resolves Ark UI from `packages/svelte`, and runs the
       // script of that package in its folder.
-      ignoreDependencies: ['@ark-ui/svelte'],
+      ignoreDependencies: [
+        '@ark-ui/svelte',
+        // Loaded by their path in `project.inlang/settings.json`.
+        '@inlang/plugin-m-function-matcher',
+        '@inlang/plugin-message-format',
+      ],
       ignoreUnresolved: ['scripts/sync-exports.ts'],
     },
     'apps/storybook': {
