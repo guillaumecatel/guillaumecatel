@@ -39,7 +39,9 @@ They can all run again at any time:
   layers bound to them keep their binding. A variable whose token was removed
   is reported, never deleted;
 - `Generate components` **keeps** a component already on the `Components` page
-  (its bindings follow the tokens anyway);
+  (its bindings follow the tokens anyway), unless a component to draw needs a
+  property or a variant it lacks, being drawn by an older version of the plugin:
+  it is then drawn again;
 - `Regenerate components` draws them all again, after a change of the plugin
   (structure, variants, interactions): every instance, in every page, points to
   the new component, on the variant of the same name. Figma keeps the
