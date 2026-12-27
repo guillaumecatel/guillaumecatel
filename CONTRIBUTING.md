@@ -249,6 +249,7 @@ its options, and add the new ones to what `--list` gives.
 ├── AGENTS.md                # Instructions for AI coding agents (imported by CLAUDE.md)
 ├── biome.json               # Linter / formatter configuration
 ├── commitlint.config.ts     # Conventional Commits rules
+├── knip.ts                  # What Knip cannot see: entries, dependencies used from CSS
 ├── lefthook.yml             # Git hooks
 ├── meta.json                # Project metadata (scope, author, license...) used by generators
 ├── patches/                 # Bun patches of third-party packages (see below)
@@ -301,6 +302,7 @@ All scripts are run from the repository root.
 | `bun run lint:fix`         | Lint and apply fixes                                     |
 | `bun run format`           | Check formatting (Biome and Syncpack)                    |
 | `bun run format:fix`       | Apply formatting (Biome and Syncpack)                    |
+| `bun run knip`             | Unused files, dependencies and exports (Knip)            |
 | `bun run gen`              | Run a generator, then install                            |
 | `bun run template`         | Create a project (see [Template](#template))             | <!-- template:only repository --> |
 | `bun run cli`              | Run the CLI from its source                              | <!-- template:only repository --> |
@@ -311,6 +313,14 @@ All scripts are run from the repository root.
 
 `check:i18n` fails on missing or inconsistent translations. Its unused-message
 analysis is currently incomplete where source usages cannot be resolved.
+
+`knip` fails on an unused file or dependency, an unlisted one or an import that
+does not resolve. An unused export is a warning: a project takes the whole design
+system, and may use only a part of it. What Knip cannot follow (a CLI config, a
+package used from CSS) is declared in `knip.ts`, with the reason.
+
+`lint` warns on a function whose cognitive complexity passes 15
+(`noExcessiveCognitiveComplexity`): split it when you change it, and add none.
 
 ### Tests
 

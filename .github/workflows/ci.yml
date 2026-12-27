@@ -90,6 +90,9 @@ jobs:
       - name: Syncpack
         run: bun syncpack format --check && bun syncpack lint
 
+      - name: Knip
+        run: bun run knip
+
       - name: Check translations
         run: bun run check:i18n
 
@@ -268,6 +271,7 @@ jobs:
         run: |
           bun biome ci .
           bun syncpack format --check && bun syncpack lint
+          bun run knip
           bun run check:i18n
 
       - name: Typecheck, unit tests and build
